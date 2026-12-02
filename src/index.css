@@ -1,0 +1,41 @@
+@import 'tailwindcss';
+
+@theme {
+	--font-sans: 'Golos Text', ui-sans-serif, system-ui, sans-serif;
+	--font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+	font-family: var(--font-sans);
+	color: #17233c;
+	background: #f6f7f9;
+	font-synthesis: none;
+	text-rendering: optimizeLegibility;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+* {
+	box-sizing: border-box;
+}
+html,
+body,
+#root {
+	min-width: 320px;
+	min-height: 100%;
+	margin: 0;
+}
+button,
+input,
+select,
+textarea {
+	font: inherit;
+}
+input[type='date'],
+input[type='number'],
+input[type='tel'] {
+	font-family: var(--font-mono);
+}
+button {
+	cursor: pointer;
+}

@@ -1,0 +1,35 @@
+@reference "../index.css";
+
+@layer components {
+	.ui-card {
+		@apply bg-white border border-slate-200 rounded-xl;
+	}
+
+	.ui-card-padded {
+		@apply bg-white p-5 border border-slate-200 rounded-xl;
+	}
+
+	.ui-primary-button {
+		@apply inline-flex justify-center items-center gap-2 bg-[#1E3A8A] hover:bg-[#172554] disabled:opacity-50 shadow-sm px-4 rounded-lg h-10 font-semibold text-white text-sm transition-colors disabled:cursor-not-allowed;
+	}
+
+	.ui-secondary-button {
+		@apply inline-flex justify-center items-center gap-2 bg-white hover:bg-slate-50 px-3 border border-slate-200 rounded-lg h-10 font-medium text-slate-600 text-sm transition-colors;
+	}
+
+	.ui-input {
+		@apply bg-white px-3 border border-slate-200 focus:border-[#1E3A8A] rounded-lg outline-none focus:ring-2 focus:ring-[#1E3A8A]/15 w-full h-10 text-slate-800 text-sm transition;
+	}
+
+	.ui-page-title {
+		@apply font-bold text-slate-900 text-2xl;
+	}
+
+	.ui-section-title {
+		@apply font-semibold text-slate-900;
+	}
+
+	.ui-table-header {
+		@apply bg-slate-50 font-semibold text-slate-500 text-xs uppercase;
+	}
+}
