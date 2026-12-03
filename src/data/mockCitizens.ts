@@ -60,6 +60,21 @@ const cities = [
 	'Екатеринбург',
 	'Краснодар',
 ];
+const citizenships = [
+	'Российская Федерация',
+	'Республика Казахстан',
+	'Республика Беларусь',
+	'Кыргызская Республика',
+	'Республика Армения',
+];
+const nationalities = [
+	'Русская',
+	'Татарская',
+	'Казахская',
+	'Белорусская',
+	'Армянская',
+	'Кыргызская',
+];
 const streets = [
 	'Ленина',
 	'Мира',
@@ -81,6 +96,30 @@ const organizations = [
 	'ТрастБанк',
 	'ИнфоСистема',
 	'СтройГрад',
+];
+const specialties = [
+	'Информационные системы',
+	'Юриспруденция',
+	'Экономика и управление',
+	'Строительство',
+	'Медицина',
+	'Логистика',
+];
+const industries = [
+	'Информационные технологии',
+	'Финансы и банковский сектор',
+	'Строительство и девелопмент',
+	'Государственное управление',
+	'Здравоохранение',
+	'Логистика',
+];
+const comments = [
+	'Данные подготовлены для демонстрации интерфейса.',
+	'Сведения проверены при последнем обращении.',
+	'Требуется плановое обновление документов.',
+	'Контактные данные подтверждены гражданином.',
+	'Запись включена в демонстрационную выборку.',
+	'Дополнительные сведения ожидают уточнения.',
 ];
 const maritalStatuses = [
 	'Не женат / не замужем',
@@ -217,7 +256,7 @@ export function generateCitizens(count = 48, offset = 0): Citizen[] {
 					level === 'Высшее' || level === 'Аспирантура' ?
 						'Государственный университет'
 					:	'Городской колледж',
-				specialty: 'Информационные системы',
+				specialty: specialties[recordIndex % specialties.length],
 				qualification: level === 'Высшее' ? 'Бакалавр' : 'Специалист',
 				enrollmentYear: String(birthYear + 17),
 				graduationYear: String(birthYear + (level === 'Высшее' ? 23 : 20)),
@@ -229,7 +268,7 @@ export function generateCitizens(count = 48, offset = 0): Citizen[] {
 				id: `emp-${recordIndex}-1`,
 				organization: organizations[recordIndex % organizations.length],
 				position: positions[recordIndex % positions.length],
-				industry: 'Информационные технологии',
+				industry: industries[recordIndex % industries.length],
 				startDate: `${2020 + (recordIndex % 4)}-04-01`,
 				endDate: '',
 				current: true,
@@ -265,7 +304,7 @@ export function generateCitizens(count = 48, offset = 0): Citizen[] {
 				];
 
 		citizens[index] = {
-			id: `CIV-${String(10001 + recordIndex).padStart(5, '0')}`,
+			id: `REG-${String(10001 + recordIndex).padStart(5, '0')}`,
 			personal: {
 				lastName,
 				firstName,
@@ -273,16 +312,16 @@ export function generateCitizens(count = 48, offset = 0): Citizen[] {
 				birthDate: `${birthYear}-${twoDigitStrings[birthMonth]}-${twoDigitStrings[birthDay]}`,
 				gender,
 				birthPlace: city,
-				citizenship: 'Российская Федерация',
+				citizenship: citizenships[recordIndex % citizenships.length],
 				maritalStatus: maritalStatuses[recordIndex % maritalStatuses.length],
-				nationality: 'Русская',
+				nationality: nationalities[recordIndex % nationalities.length],
 			},
 			documents: [
 				{
 					id: `doc-${recordIndex}-1`,
 					type: 'Паспорт гражданина РФ',
 					series: passportSeries[recordIndex % passportSeries.length],
-					number: String(100000 + recordIndex * 37),
+					number: String(100000 + ((recordIndex * 37) % 900000)),
 					issueDate: `${birthYear + 14}-08-15`,
 					issuer: `ОУФМС России по городу ${city}`,
 					departmentCode: departmentCodes[recordIndex % departmentCodes.length],
@@ -305,7 +344,7 @@ export function generateCitizens(count = 48, offset = 0): Citizen[] {
 					recordIndex % 3 === 0 ? ['Русский', 'Английский'] : ['Русский'],
 				qualifications: recordIndex % 4 === 0 ? ['Управление проектами'] : [],
 				driverCategories: recordIndex % 5 === 0 ? ['B'] : [],
-				comments: 'Данные подготовлены для демонстрации интерфейса.',
+				comments: comments[recordIndex % comments.length],
 				createdAt: dates[recordIndex % dates.length],
 				updatedAt: dates[recordIndex % 20],
 			},

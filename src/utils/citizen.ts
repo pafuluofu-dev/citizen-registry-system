@@ -5,7 +5,8 @@ export function getCitizenFullName(citizen: Citizen) {
 }
 
 export function calculateAge(birthDate: string) {
-	const birth = new Date(birthDate);
+	const [year = 0, month = 1, day = 1] = birthDate.split('-').map(Number);
+	const birth = new Date(year, month - 1, day);
 	const today = new Date();
 	let age = today.getFullYear() - birth.getFullYear();
 	if (

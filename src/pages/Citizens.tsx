@@ -73,6 +73,11 @@ export const Citizens = memo(function Citizens() {
 						Сгенерировано за {generationDuration} мс
 					</span>
 				)}
+				{citizens.length > 500 && (
+					<span className='text-slate-500 text-xs'>
+						Наборы свыше 500 записей хранятся только в памяти текущей вкладки
+					</span>
+				)}
 			</div>
 			{storageError && (
 				<div

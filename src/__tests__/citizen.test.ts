@@ -64,6 +64,82 @@ test('citizen form schema rejects an empty documents array', () => {
 	assert.equal(citizenFormSchema.safeParse(withoutDocuments).success, false);
 });
 
+test('generated citizens pass form validation', () => {
+	const citizens = generateCitizens(100);
+	const finalCitizens = generateCitizens(50, 99_950);
+
+	assert.equal(
+		citizens.every((citizen) => citizenFormSchema.safeParse(citizen).success),
+		true,
+	);
+	assert.equal(
+		finalCitizens.every(
+			(citizen) => citizenFormSchema.safeParse(citizen).success,
+		),
+		true,
+	);
+});
+
+test('citizen form schema validates identifiers, dates, and employment periods', () => {
+	const invalidSeries = createValidFormData();
+	invalidSeries.documents[0]!.series = '123';
+	assert.equal(citizenFormSchema.safeParse(invalidSeries).success, false);
+
+	const invalidDocumentNumber = createValidFormData();
+	invalidDocumentNumber.documents[0]!.number = '12345';
+	assert.equal(
+		citizenFormSchema.safeParse(invalidDocumentNumber).success,
+		false,
+	);
+
+	const invalidPostalCode = createValidFormData();
+	invalidPostalCode.addresses[0]!.postalCode = '12500';
+	assert.equal(citizenFormSchema.safeParse(invalidPostalCode).success, false);
+
+	const futureBirthDate = createValidFormData();
+	futureBirthDate.personal.birthDate = '9999-12-31';
+	assert.equal(citizenFormSchema.safeParse(futureBirthDate).success, false);
+
+	const graduationBeforeEnrollment = createValidFormData();
+	graduationBeforeEnrollment.education[0]!.graduationYear = '2007';
+	assert.equal(
+		citizenFormSchema.safeParse(graduationBeforeEnrollment).success,
+		false,
+	);
+
+	const missingEmploymentEndDate = createValidFormData();
+	missingEmploymentEndDate.employments.push({
+		id: 'employment-1',
+		organization: 'Компания',
+		position: 'Специалист',
+		industry: 'Услуги',
+		startDate: '2020-01-01',
+		endDate: '',
+		current: false,
+		workPhone: '',
+	});
+	assert.equal(
+		citizenFormSchema.safeParse(missingEmploymentEndDate).success,
+		false,
+	);
+
+	const employmentEndingTooEarly = createValidFormData();
+	employmentEndingTooEarly.employments.push({
+		id: 'employment-2',
+		organization: 'Компания',
+		position: 'Специалист',
+		industry: 'Услуги',
+		startDate: '2020-01-02',
+		endDate: '2020-01-01',
+		current: false,
+		workPhone: '',
+	});
+	assert.equal(
+		citizenFormSchema.safeParse(employmentEndingTooEarly).success,
+		false,
+	);
+});
+
 test('citizen record creation preserves existing identity and creation date', () => {
 	const existing = generateCitizens(1)[0];
 	assert.ok(existing);
@@ -88,11 +164,11 @@ test('chunked citizen generation keeps IDs unique across offsets', async () => {
 
 	assert.deepEqual(
 		citizens.map((citizen) => citizen.id),
-		['CIV-10001', 'CIV-10002', 'CIV-10003', 'CIV-10004', 'CIV-10005'],
+		['REG-10001', 'REG-10002', 'REG-10003', 'REG-10004', 'REG-10005'],
 	);
 	assert.deepEqual(
 		generateCitizens(2, 2).map((citizen) => citizen.id),
-		['CIV-10003', 'CIV-10004'],
+		['REG-10003', 'REG-10004'],
 	);
 });
 

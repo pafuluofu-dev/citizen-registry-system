@@ -13,7 +13,7 @@ import { generateCitizens, generateCitizensAsync } from '../data/mockCitizens';
 import { citizenFormSchema } from '../features/citizen-form/schema';
 import type { Citizen, CitizenBenefits } from '../types/citizen';
 
-const storageKey = 'civis-citizens';
+const storageKey = 'registry-citizens';
 const persistenceLimit = 500;
 
 interface InitialCitizensState {
@@ -99,13 +99,23 @@ export function CitizensProvider({ children }: { children: ReactNode }) {
 	const [isGenerating, setIsGenerating] = useState(false);
 
 	useEffect(() => {
-		if (
-			typeof window === 'undefined' ||
-			storageBlocked ||
-			citizens.length > persistenceLimit
-		) {
+		if (typeof window === 'undefined') return;
+		if (citizens.length > persistenceLimit) {
+			try {
+				window.localStorage.removeItem(storageKey);
+			} catch (error) {
+				const detail =
+					error instanceof Error ?
+						error.message
+					:	'Неизвестная ошибка удаления.';
+				setStorageError(
+					`Не удалось удалить большой набор из хранилища: ${detail}`,
+				);
+				setStorageBlocked(true);
+			}
 			return;
 		}
+		if (storageBlocked) return;
 		try {
 			window.localStorage.setItem(storageKey, JSON.stringify(citizens));
 		} catch (error) {

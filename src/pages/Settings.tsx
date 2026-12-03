@@ -7,7 +7,7 @@ import { Input } from '../components/ui/Input';
 import { Select } from '../components/ui/Select';
 import { useCitizens } from '../context/CitizensContext';
 
-const settingsKey = 'civis-settings';
+const settingsKey = 'registry-settings';
 const regions = [
 	'Центральный федеральный округ',
 	'Северо-Западный федеральный округ',
@@ -16,7 +16,12 @@ const regions = [
 interface GeneralSettings {
 	organization: string;
 	region: (typeof regions)[number];
+	notifications: boolean;
 }
+
+type StoredGeneralSettings = Omit<GeneralSettings, 'notifications'> & {
+	notifications?: boolean;
+};
 
 interface LoadedSettings {
 	settings: GeneralSettings;
@@ -26,9 +31,10 @@ interface LoadedSettings {
 const defaultSettings: GeneralSettings = {
 	organization: 'Управление по учёту граждан',
 	region: regions[0],
+	notifications: true,
 };
 
-function isGeneralSettings(value: unknown): value is GeneralSettings {
+function isGeneralSettings(value: unknown): value is StoredGeneralSettings {
 	if (typeof value !== 'object' || value === null || Array.isArray(value)) {
 		return false;
 	}
@@ -36,7 +42,8 @@ function isGeneralSettings(value: unknown): value is GeneralSettings {
 	if (!('organization' in value) || !('region' in value)) return false;
 	return (
 		typeof value.organization === 'string' &&
-		regions.some((region) => region === value.region)
+		regions.some((region) => region === value.region) &&
+		(!('notifications' in value) || typeof value.notifications === 'boolean')
 	);
 }
 
@@ -50,7 +57,10 @@ function loadSettings(): LoadedSettings {
 			throw new Error('Сохранённые параметры имеют неверный формат.');
 		}
 
-		return { settings: parsed, error: null };
+		return {
+			settings: { ...parsed, notifications: parsed.notifications ?? true },
+			error: null,
+		};
 	} catch (error) {
 		const detail =
 			error instanceof Error ? error.message : 'Неизвестная ошибка чтения.';
@@ -67,6 +77,9 @@ export function Settings() {
 		loadedSettings.settings.organization,
 	);
 	const [region, setRegion] = useState(loadedSettings.settings.region);
+	const [notifications, setNotifications] = useState(
+		loadedSettings.settings.notifications,
+	);
 	const [saved, setSaved] = useState(false);
 	const [settingsError, setSettingsError] = useState(loadedSettings.error);
 	const [resetDialogOpen, setResetDialogOpen] = useState(false);
@@ -83,8 +96,9 @@ export function Settings() {
 		try {
 			window.localStorage.setItem(
 				settingsKey,
-				JSON.stringify({ organization, region }),
+				JSON.stringify({ organization, region, notifications }),
 			);
+			window.dispatchEvent(new Event('registry-settings-updated'));
 			setSettingsError(null);
 			setSaved(true);
 		} catch (error) {
@@ -137,7 +151,11 @@ export function Settings() {
 					<label className='flex items-center gap-2 text-slate-700 text-sm'>
 						<input
 							type='checkbox'
-							defaultChecked
+							checked={notifications}
+							onChange={(event) => {
+								setNotifications(event.target.checked);
+								setSaved(false);
+							}}
 						/>
 						Уведомлять о новых заявлениях
 					</label>

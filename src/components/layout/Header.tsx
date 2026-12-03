@@ -2,6 +2,27 @@ import { memo, useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { NavLink, useNavigate, useSearchParams } from 'react-router-dom';
 import { ChevronDown, Menu, Search, Settings } from 'lucide-react';
 
+const organizationFallback = 'Система управления картотекой';
+
+function readOrganization() {
+	try {
+		const stored = window.localStorage.getItem('registry-settings');
+		if (!stored) return organizationFallback;
+		const parsed: unknown = JSON.parse(stored);
+		if (
+			typeof parsed !== 'object' ||
+			parsed === null ||
+			!('organization' in parsed) ||
+			typeof parsed.organization !== 'string'
+		) {
+			return organizationFallback;
+		}
+		return parsed.organization.trim() || organizationFallback;
+	} catch {
+		return organizationFallback;
+	}
+}
+
 interface Props {
 	title: string;
 	onOpenMobile: () => void;
@@ -14,10 +35,18 @@ export const Header = memo(function Header({
 	onToggleSidebar,
 }: Props) {
 	const [userOpen, setUserOpen] = useState(false);
+	const [organization, setOrganization] = useState(readOrganization);
 	const [searchParams] = useSearchParams();
 	const [searchValue, setSearchValue] = useState(searchParams.get('q') ?? '');
 	const menuRef = useRef<HTMLDivElement>(null);
 	const navigate = useNavigate();
+
+	useEffect(() => {
+		const updateOrganization = () => setOrganization(readOrganization());
+		window.addEventListener('registry-settings-updated', updateOrganization);
+		return () =>
+			window.removeEventListener('registry-settings-updated', updateOrganization);
+	}, []);
 
 	useEffect(() => {
 		setSearchValue(searchParams.get('q') ?? '');
@@ -70,9 +99,7 @@ export const Header = memo(function Header({
 					<Menu size={19} />
 				</button>
 				<div className='hidden sm:block'>
-					<p className='text-slate-400 text-xs'>
-						Система управления картотекой
-					</p>
+					<p className='text-slate-400 text-xs'>{organization}</p>
 					<p className='font-semibold text-slate-800 text-sm'>{title}</p>
 				</div>
 			</div>

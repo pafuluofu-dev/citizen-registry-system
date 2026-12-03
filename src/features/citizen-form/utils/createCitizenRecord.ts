@@ -1,15 +1,15 @@
 import type { Citizen } from '../../../types/citizen';
-import { getLocalDateString } from '../../../utils/citizen.ts';
+import { getLocalDateString } from '../../../utils/citizen';
 import type { CitizenFormData } from '../schema';
 
 let fallbackIdCounter = 0;
 
 function createCitizenId() {
 	const uuid = globalThis.crypto?.randomUUID?.();
-	if (uuid) return `CIV-${uuid.slice(0, 8).toUpperCase()}`;
+	if (uuid) return `REG-${uuid.slice(0, 8).toUpperCase()}`;
 
 	fallbackIdCounter += 1;
-	return `CIV-${Date.now().toString(36).toUpperCase()}-${fallbackIdCounter.toString(36).toUpperCase()}`;
+	return `REG-${Date.now().toString(36).toUpperCase()}-${fallbackIdCounter.toString(36).toUpperCase()}`;
 }
 
 export function createCitizenRecord(

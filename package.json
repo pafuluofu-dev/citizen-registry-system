@@ -8,7 +8,7 @@
     "dev:host": "vite --host 127.0.0.1",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "test": "node --test",
+    "test": "node --experimental-strip-types --import ./scripts/register-typescript-loader.mjs --test",
     "preview": "vite preview"
   },
   "dependencies": {

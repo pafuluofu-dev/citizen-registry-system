@@ -1,13 +1,18 @@
 import { z } from 'zod';
 import type { Citizen } from '../../types/citizen';
-import { getLocalDateString } from '../../utils/citizen.ts';
+import { getLocalDateString } from '../../utils/citizen';
 
 export const citizenFormSchema = z.object({
 	personal: z.object({
 		lastName: z.string().trim().min(2, 'Укажите фамилию'),
 		firstName: z.string().trim().min(2, 'Укажите имя'),
 		middleName: z.string().trim().min(2, 'Укажите отчество'),
-		birthDate: z.string().min(1, 'Укажите дату рождения'),
+		birthDate: z
+			.string()
+			.min(1, 'Укажите дату рождения')
+			.refine((value) => value <= getLocalDateString(), {
+				message: 'Дата рождения не может быть в будущем',
+			}),
 		gender: z.enum(['Мужской', 'Женский']),
 		birthPlace: z.string().trim().min(2, 'Укажите место рождения'),
 		citizenship: z.string().trim().min(2, 'Укажите гражданство'),
@@ -19,8 +24,8 @@ export const citizenFormSchema = z.object({
 			z.object({
 				id: z.string(),
 				type: z.string().trim().min(2, 'Укажите тип документа'),
-				series: z.string().trim().min(2, 'Укажите серию документа'),
-				number: z.string().trim().min(2, 'Укажите номер документа'),
+				series: z.string().regex(/^\d{4}$/, 'Серия: 4 цифры'),
+				number: z.string().regex(/^\d{6}$/, 'Номер: 6 цифр'),
 				issueDate: z.string().min(1, 'Укажите дату выдачи'),
 				issuer: z.string().trim().min(2, 'Укажите, кем выдан документ'),
 				departmentCode: z.string().trim().min(2, 'Укажите код подразделения'),
@@ -31,7 +36,7 @@ export const citizenFormSchema = z.object({
 	contacts: z.object({
 		primaryPhone: z.string().min(6, 'Укажите основной телефон'),
 		secondaryPhone: z.string(),
-		email: z.string().email('Некорректный адрес электронной почты'),
+		email: z.email('Некорректный адрес электронной почты'),
 		preferredContact: z.enum(['Телефон', 'Email', 'Сообщение']),
 	}),
 	addresses: z
@@ -46,10 +51,7 @@ export const citizenFormSchema = z.object({
 				house: z.string().trim().min(1, 'Укажите номер дома'),
 				building: z.string(),
 				apartment: z.string(),
-				postalCode: z
-					.string()
-					.trim()
-					.min(5, 'Укажите индекс (минимум 5 символов)'),
+				postalCode: z.string().regex(/^\d{6}$/, 'Индекс: 6 цифр'),
 			}),
 		)
 		.min(1, 'Добавьте хотя бы один адрес'),
@@ -65,29 +67,57 @@ export const citizenFormSchema = z.object({
 	),
 	education: z
 		.array(
-			z.object({
-				id: z.string(),
-				level: z.string().trim().min(2, 'Укажите уровень образования'),
-				institution: z.string().trim().min(2, 'Укажите учебное заведение'),
-				specialty: z.string().trim().min(2, 'Укажите специальность'),
-				qualification: z.string().trim().min(2, 'Укажите квалификацию'),
-				enrollmentYear: z.string().trim().min(4, 'Укажите год поступления'),
-				graduationYear: z.string().trim().min(4, 'Укажите год окончания'),
-				status: z.enum(['Учится', 'Завершено', 'Отчислен']),
-			}),
+			z
+				.object({
+					id: z.string(),
+					level: z.string().trim().min(2, 'Укажите уровень образования'),
+					institution: z.string().trim().min(2, 'Укажите учебное заведение'),
+					specialty: z.string().trim().min(2, 'Укажите специальность'),
+					qualification: z.string().trim().min(2, 'Укажите квалификацию'),
+					enrollmentYear: z.string().trim().min(4, 'Укажите год поступления'),
+					graduationYear: z.string().trim().min(4, 'Укажите год окончания'),
+					status: z.enum(['Учится', 'Завершено', 'Отчислен']),
+				})
+				.refine(
+					(education) =>
+						Number(education.graduationYear) >=
+						Number(education.enrollmentYear),
+					{
+						path: ['graduationYear'],
+						message: 'Год окончания должен быть не раньше года поступления',
+					},
+				),
 		)
 		.min(1, 'Добавьте хотя бы одну запись об образовании'),
 	employments: z.array(
-		z.object({
-			id: z.string(),
-			organization: z.string().trim().min(2, 'Укажите организацию'),
-			position: z.string().trim().min(2, 'Укажите должность'),
-			industry: z.string().trim().min(2, 'Укажите сферу деятельности'),
-			startDate: z.string().min(1, 'Укажите дату трудоустройства'),
-			endDate: z.string(),
-			current: z.boolean(),
-			workPhone: z.string(),
-		}),
+		z
+			.object({
+				id: z.string(),
+				organization: z.string().trim().min(2, 'Укажите организацию'),
+				position: z.string().trim().min(2, 'Укажите должность'),
+				industry: z.string().trim().min(2, 'Укажите сферу деятельности'),
+				startDate: z.string().min(1, 'Укажите дату трудоустройства'),
+				endDate: z.string(),
+				current: z.boolean(),
+				workPhone: z.string(),
+			})
+			.superRefine((employment, context) => {
+				if (employment.current) return;
+				if (!employment.endDate) {
+					context.addIssue({
+						code: 'custom',
+						path: ['endDate'],
+						message: 'Укажите дату увольнения',
+					});
+				} else if (employment.endDate < employment.startDate) {
+					context.addIssue({
+						code: 'custom',
+						path: ['endDate'],
+						message:
+							'Дата увольнения должна быть не раньше даты трудоустройства',
+					});
+				}
+			}),
 	),
 	additional: z.object({
 		languages: z.array(z.string()),

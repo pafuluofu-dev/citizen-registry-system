@@ -1,8 +1,5 @@
 import type { Citizen } from '../../../types/citizen';
-import {
-	getCitizenFullName,
-	getLocalDateString,
-} from '../../../utils/citizen.ts';
+import { getCitizenFullName, getLocalDateString } from '../../../utils/citizen';
 
 const columns: Array<[string, (citizen: Citizen) => string]> = [
 	['ID', (citizen) => citizen.id],
@@ -42,7 +39,7 @@ export function downloadCitizensCsv(citizens: Citizen[]) {
 	const url = URL.createObjectURL(blob);
 	const link = document.createElement('a');
 	link.href = url;
-	link.download = `civis-citizens-${getLocalDateString()}.csv`;
+	link.download = `registry-citizens-${getLocalDateString()}.csv`;
 	document.body.appendChild(link);
 	link.click();
 	link.remove();

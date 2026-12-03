@@ -54,7 +54,10 @@ function EmploymentFields({
 					{...register(`employments.${index}.startDate`)}
 				/>
 			</FormField>
-			<FormField label='Дата увольнения'>
+			<FormField
+				label='Дата увольнения'
+				required={!current}
+				error={formState.errors.employments?.[index]?.endDate?.message}>
 				<Input
 					type='date'
 					disabled={current}
