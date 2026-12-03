@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { FormProvider } from 'react-hook-form';
 import { ArrowLeft } from 'lucide-react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Breadcrumbs } from '../components/layout/Breadcrumbs';
 import { useCitizens } from '../context/CitizensContext';
 import { CitizenFormSteps } from '../features/citizen-form/components/CitizenFormSteps';
@@ -56,6 +56,21 @@ export function CitizenForm() {
 			setStep((current) => Math.min(current + 1, formSteps.length - 1));
 		}
 	};
+
+	if (id && !existing) {
+		return (
+			<div className='bg-white p-10 border border-slate-200 rounded-xl text-center'>
+				<h1 className='font-semibold text-slate-900 text-lg'>
+					Гражданин не найден
+				</h1>
+				<Link
+					to='/citizens'
+					className='inline-block mt-4 text-[#1E3A8A] text-sm'>
+					Вернуться к картотеке
+				</Link>
+			</div>
+		);
+	}
 
 	return (
 		<FormProvider {...form}>

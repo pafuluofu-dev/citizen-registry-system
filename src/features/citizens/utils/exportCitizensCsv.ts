@@ -1,5 +1,8 @@
 import type { Citizen } from '../../../types/citizen';
-import { getCitizenFullName } from '../../../utils/citizen';
+import {
+	getCitizenFullName,
+	getLocalDateString,
+} from '../../../utils/citizen.ts';
 
 const columns: Array<[string, (citizen: Citizen) => string]> = [
 	['ID', (citizen) => citizen.id],
@@ -20,17 +23,17 @@ const columns: Array<[string, (citizen: Citizen) => string]> = [
 ];
 
 function escapeCsvValue(value: string) {
-	const safeValue = /^[=+\-@]/.test(value) ? `'${value}` : value;
+	const safeValue = /^[\s\t\r]*[=+\-@]/.test(value) ? `'${value}` : value;
 	return `"${safeValue.replaceAll('"', '""')}"`;
 }
 
 export function downloadCitizensCsv(citizens: Citizen[]) {
 	const csv = [
-		columns.map(([label]) => escapeCsvValue(label)).join(','),
+		columns.map(([label]) => escapeCsvValue(label)).join(';'),
 		...citizens.map((citizen) =>
 			columns
 				.map(([, getValue]) => escapeCsvValue(getValue(citizen)))
-				.join(','),
+				.join(';'),
 		),
 	].join('\r\n');
 	const blob = new Blob([`\uFEFF${csv}`], {
@@ -39,7 +42,7 @@ export function downloadCitizensCsv(citizens: Citizen[]) {
 	const url = URL.createObjectURL(blob);
 	const link = document.createElement('a');
 	link.href = url;
-	link.download = `civis-citizens-${new Date().toISOString().slice(0, 10)}.csv`;
+	link.download = `civis-citizens-${getLocalDateString()}.csv`;
 	document.body.appendChild(link);
 	link.click();
 	link.remove();

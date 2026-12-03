@@ -72,6 +72,7 @@ test('citizen record creation preserves existing identity and creation date', ()
 	assert.equal(record.id, existing.id);
 	assert.equal(record.additional.createdAt, existing.additional.createdAt);
 	assert.equal(record.personal.lastName, 'Иванова');
+	assert.equal(record.familyStatus, record.personal.maritalStatus);
 	assert.notEqual(record.additional.updatedAt, '');
 });
 

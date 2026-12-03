@@ -8,15 +8,13 @@ import {
 	useState,
 	type ReactNode,
 } from 'react';
+import { z } from 'zod';
 import { generateCitizens, generateCitizensAsync } from '../data/mockCitizens';
+import { citizenFormSchema } from '../features/citizen-form/schema';
 import type { Citizen, CitizenBenefits } from '../types/citizen';
 
 const storageKey = 'civis-citizens';
 const persistenceLimit = 500;
-
-interface StoredCitizen extends Omit<Citizen, 'benefits'> {
-	benefits?: CitizenBenefits;
-}
 
 interface InitialCitizensState {
 	citizens: Citizen[];
@@ -47,31 +45,6 @@ const emptyBenefits: CitizenBenefits = {
 	pensioner: false,
 };
 
-function isRecord(value: unknown): value is Record<string, unknown> {
-	return typeof value === 'object' && value !== null;
-}
-
-function isStoredCitizen(value: unknown): value is StoredCitizen {
-	if (!isRecord(value)) return false;
-	return (
-		typeof value.id === 'string' &&
-		isRecord(value.personal) &&
-		typeof value.personal.firstName === 'string' &&
-		Array.isArray(value.documents) &&
-		isRecord(value.contacts) &&
-		Array.isArray(value.addresses) &&
-		Array.isArray(value.relatives) &&
-		Array.isArray(value.education) &&
-		Array.isArray(value.employments) &&
-		isRecord(value.additional) &&
-		Array.isArray(value.additional.languages) &&
-		Array.isArray(value.additional.qualifications) &&
-		Array.isArray(value.additional.driverCategories) &&
-		typeof value.status === 'string' &&
-		typeof value.registeredAt === 'string'
-	);
-}
-
 function readInitialCitizens(): InitialCitizensState {
 	if (typeof window === 'undefined') {
 		return { citizens: generateCitizens(), storageError: null };
@@ -81,17 +54,29 @@ function readInitialCitizens(): InitialCitizensState {
 		const stored = window.localStorage.getItem(storageKey);
 		if (!stored) return { citizens: generateCitizens(), storageError: null };
 		const parsed: unknown = JSON.parse(stored);
-		if (!Array.isArray(parsed) || !parsed.every(isStoredCitizen)) {
+		const result = z
+			.array(
+				citizenFormSchema.extend({
+					id: z.string(),
+					benefits: citizenFormSchema.shape.benefits.optional(),
+				}),
+			)
+			.safeParse(parsed);
+		if (!result.success) {
 			throw new Error('Сохранённые данные имеют неверный формат.');
 		}
 		return {
-			citizens: parsed.map((citizen) => ({
+			citizens: result.data.map((citizen) => ({
 				...citizen,
 				benefits: { ...(citizen.benefits ?? emptyBenefits) },
 			})),
 			storageError: null,
 		};
 	} catch (error) {
+		console.warn(
+			'Повреждённые или недоступные локальные данные картотеки.',
+			error,
+		);
 		const detail =
 			error instanceof Error ? error.message : 'Неизвестная ошибка чтения.';
 		return {

@@ -1,4 +1,5 @@
 import type { Citizen } from '../../../types/citizen';
+import { getLocalDateString } from '../../../utils/citizen.ts';
 import type { CitizenFormData } from '../schema';
 
 let fallbackIdCounter = 0;
@@ -18,9 +19,10 @@ export function createCitizenRecord(
 	return {
 		id: existing?.id ?? createCitizenId(),
 		...data,
+		familyStatus: data.personal.maritalStatus,
 		additional: {
 			...data.additional,
-			updatedAt: new Date().toISOString().slice(0, 10),
+			updatedAt: getLocalDateString(),
 			createdAt: existing?.additional.createdAt ?? data.additional.createdAt,
 		},
 	};

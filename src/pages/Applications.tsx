@@ -42,6 +42,7 @@ export function Applications() {
 			<PageHeader
 				eyebrow='Документооборот'
 				title='Заявления'
+				description='Демонстрационный журнал обращений граждан'
 			/>
 			<div className='bg-white border border-slate-200 rounded-xl'>
 				<div className='p-4 border-slate-100 border-b'>

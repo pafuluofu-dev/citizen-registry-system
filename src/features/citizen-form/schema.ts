@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import type { Citizen } from '../../types/citizen';
+import { getLocalDateString } from '../../utils/citizen.ts';
 
 export const citizenFormSchema = z.object({
 	personal: z.object({
@@ -125,7 +126,7 @@ export const citizenFormSchema = z.object({
 export type CitizenFormData = z.infer<typeof citizenFormSchema>;
 
 export function getCitizenFormDefaults(citizen?: Citizen): CitizenFormData {
-	const today = new Date().toISOString().slice(0, 10);
+	const today = getLocalDateString();
 	if (citizen) {
 		return {
 			personal: citizen.personal,

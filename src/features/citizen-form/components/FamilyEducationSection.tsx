@@ -13,16 +13,6 @@ export function FamilyEducationSection() {
 	const education = useFieldArray({ control: form.control, name: 'education' });
 	return (
 		<div className='space-y-6'>
-			<FormField
-				label='Семейное положение'
-				error={form.formState.errors.familyStatus?.message}>
-				<Select {...form.register('familyStatus')}>
-					<option>Не женат / не замужем</option>
-					<option>Женат / замужем</option>
-					<option>В разводе</option>
-					<option>Вдовец / вдова</option>
-				</Select>
-			</FormField>
 			<section>
 				<FormSectionHeader
 					title='Родственники'
