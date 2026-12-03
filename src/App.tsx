@@ -17,6 +17,7 @@ import { Settings } from './pages/Settings';
 
 function EditCitizenFormRoute() {
 	const { id } = useParams();
+
 	return <CitizenForm key={id} />;
 }
 
@@ -30,34 +31,42 @@ function App() {
 							index
 							element={<Dashboard />}
 						/>
+
 						<Route
 							path='/citizens'
 							element={<Citizens />}
 						/>
+
 						<Route
 							path='/citizens/new'
 							element={<CitizenForm key='new' />}
 						/>
+
 						<Route
 							path='/citizens/:id'
 							element={<CitizenDetails />}
 						/>
+
 						<Route
 							path='/citizens/:id/edit'
 							element={<EditCitizenFormRoute />}
 						/>
+
 						<Route
 							path='/analytics'
 							element={<Analytics />}
 						/>
+
 						<Route
 							path='/applications'
 							element={<Applications />}
 						/>
+
 						<Route
 							path='/settings'
 							element={<Settings />}
 						/>
+
 						<Route
 							path='*'
 							element={

@@ -38,6 +38,7 @@ export function RegistrationChart({ data }: { data: MonthCount[] }) {
 									stopColor='#1E40AF'
 									stopOpacity={0.18}
 								/>
+
 								<stop
 									offset='100%'
 									stopColor='#1E40AF'
@@ -45,16 +46,19 @@ export function RegistrationChart({ data }: { data: MonthCount[] }) {
 								/>
 							</linearGradient>
 						</defs>
+
 						<CartesianGrid
 							stroke='#eef2f7'
 							vertical={false}
 						/>
+
 						<XAxis
 							dataKey='month'
 							tick={{ fill: '#94a3b8', fontSize: 12 }}
 							axisLine={false}
 							tickLine={false}
 						/>
+
 						<YAxis
 							tick={{
 								fill: '#94a3b8',
@@ -64,7 +68,9 @@ export function RegistrationChart({ data }: { data: MonthCount[] }) {
 							axisLine={false}
 							tickLine={false}
 						/>
+
 						<Tooltip />
+
 						<Area
 							type='monotone'
 							dataKey='count'

@@ -6,9 +6,11 @@ let fallbackIdCounter = 0;
 
 function createCitizenId() {
 	const uuid = globalThis.crypto?.randomUUID?.();
+
 	if (uuid) return `REG-${uuid.slice(0, 8).toUpperCase()}`;
 
 	fallbackIdCounter += 1;
+
 	return `REG-${Date.now().toString(36).toUpperCase()}-${fallbackIdCounter.toString(36).toUpperCase()}`;
 }
 

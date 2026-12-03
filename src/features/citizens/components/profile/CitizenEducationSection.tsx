@@ -12,28 +12,34 @@ export function CitizenEducationSection({ citizen }: { citizen: Citizen }) {
 						label='Уровень образования'
 						value={item.level}
 					/>
+
 					<InfoField
 						label='Учебное заведение'
 						value={item.institution}
 					/>
+
 					<InfoField
 						label='Специальность'
 						value={item.specialty}
 					/>
+
 					<InfoField
 						label='Квалификация'
 						value={item.qualification}
 					/>
+
 					<InfoField
 						label='Год поступления'
 						value={item.enrollmentYear}
 						numeric
 					/>
+
 					<InfoField
 						label='Год окончания'
 						value={item.graduationYear}
 						numeric
 					/>
+
 					<InfoField
 						label='Статус обучения'
 						value={item.status}

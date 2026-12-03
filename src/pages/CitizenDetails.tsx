@@ -9,10 +9,15 @@ import { getCitizenFullName } from '../utils/citizen';
 
 export const CitizenDetails = memo(function CitizenDetails() {
 	const { id } = useParams();
+
 	const navigate = useNavigate();
+
 	const { citizens, deleteCitizen } = useCitizens();
+
 	const citizen = citizens.find((item) => item.id === id);
+
 	const [selectedTab, setSelectedTab] = useState('personal');
+
 	const [confirmDelete, setConfirmDelete] = useState(false);
 
 	if (!citizen) {
@@ -21,6 +26,7 @@ export const CitizenDetails = memo(function CitizenDetails() {
 				<h1 className='font-semibold text-slate-900 text-lg'>
 					Гражданин не найден
 				</h1>
+
 				<Link
 					to='/citizens'
 					className='inline-block mt-4 text-[#1E3A8A] text-sm'>
@@ -39,15 +45,18 @@ export const CitizenDetails = memo(function CitizenDetails() {
 					{ label: getCitizenFullName(citizen) },
 				]}
 			/>
+
 			<CitizenProfileHeader
 				citizen={citizen}
 				onDelete={() => setConfirmDelete(true)}
 			/>
+
 			<CitizenProfileSections
 				citizen={citizen}
 				selectedTab={selectedTab}
 				onTabChange={setSelectedTab}
 			/>
+
 			<ConfirmDialog
 				open={confirmDelete}
 				title='Удалить гражданина?'

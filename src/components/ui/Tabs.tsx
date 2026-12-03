@@ -38,6 +38,7 @@ export function Tabs({
 					</button>
 				))}
 			</div>
+
 			<div
 				role='tabpanel'
 				aria-labelledby={`tab-${value}`}

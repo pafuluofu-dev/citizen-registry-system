@@ -24,7 +24,9 @@ export function AgeDistributionChart({ data }: { data: AgeGroup[] }) {
 							outerRadius={92}
 							paddingAngle={3}
 						/>
+
 						<Tooltip />
+
 						<Legend />
 					</PieChart>
 				</ResponsiveContainer>

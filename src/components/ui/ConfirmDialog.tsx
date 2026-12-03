@@ -32,6 +32,7 @@ export function ConfirmDialog({
 					onClick={onCancel}>
 					Отмена
 				</Button>
+
 				<Button
 					type='button'
 					variant='danger'

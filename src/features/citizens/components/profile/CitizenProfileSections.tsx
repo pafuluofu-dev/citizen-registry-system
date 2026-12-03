@@ -56,6 +56,7 @@ export function CitizenProfileSections({
 	onTabChange,
 }: Props) {
 	const [query, setQuery] = useState('');
+
 	const sections: Record<string, React.ReactNode> = {
 		personal: <CitizenPersonalSection citizen={citizen} />,
 		documents: <CitizenDocumentsSection citizen={citizen} />,
@@ -67,8 +68,10 @@ export function CitizenProfileSections({
 		additional: <CitizenAdditionalSection citizen={citizen} />,
 		benefits: <CitizenBenefitsSection citizen={citizen} />,
 	};
+
 	const matchingTabs = useMemo(() => {
 		const normalizedQuery = query.trim().toLocaleLowerCase('ru-RU');
+
 		if (!normalizedQuery) return tabs;
 
 		const dataBySection: Record<string, unknown> = {
@@ -97,6 +100,7 @@ export function CitizenProfileSections({
 			return searchableText.includes(normalizedQuery);
 		});
 	}, [citizen, query]);
+
 	const activeTab =
 		matchingTabs.some((tab) => tab.id === selectedTab) ? selectedTab : (
 			(matchingTabs[0]?.id ?? '')

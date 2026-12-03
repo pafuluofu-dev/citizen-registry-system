@@ -36,6 +36,7 @@ export function FormStepper({
 							<span className='flex-1 bg-slate-200 h-px' />
 						)}
 					</div>
+
 					<span
 						className={`text-xs ${index === activeStep ? 'font-semibold text-[#1E3A8A]' : 'text-slate-500'}`}>
 						{label}

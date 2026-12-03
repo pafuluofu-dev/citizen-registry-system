@@ -31,12 +31,15 @@ const applications = [
 
 export function Applications() {
 	const [query, setQuery] = useState('');
+
 	const { citizens } = useCitizens();
+
 	const filtered = applications.filter((item) =>
 		`${item.id} ${item.citizen} ${item.type}`
 			.toLowerCase()
 			.includes(query.toLowerCase()),
 	);
+
 	return (
 		<div className='space-y-5'>
 			<PageHeader
@@ -44,6 +47,7 @@ export function Applications() {
 				title='Заявления'
 				description='Демонстрационный журнал обращений граждан'
 			/>
+
 			<div className='bg-white border border-slate-200 rounded-xl'>
 				<div className='p-4 border-slate-100 border-b'>
 					<label className='flex items-center gap-2 px-3 border border-slate-200 rounded-lg max-w-md h-10'>
@@ -51,6 +55,7 @@ export function Applications() {
 							size={16}
 							className='text-slate-400'
 						/>
+
 						<input
 							value={query}
 							onChange={(event) => setQuery(event.target.value)}
@@ -59,6 +64,7 @@ export function Applications() {
 						/>
 					</label>
 				</div>
+
 				<div className='overflow-x-auto'>
 					<table className='w-full text-sm text-left'>
 						<thead className='bg-slate-50 text-slate-400 text-xs uppercase'>
@@ -70,11 +76,13 @@ export function Applications() {
 								<th className='px-5 py-3'>Статус</th>
 							</tr>
 						</thead>
+
 						<tbody>
 							{filtered.map((item) => {
 								const citizen = citizens.find(
 									(candidate) => getCitizenFullName(candidate) === item.citizen,
 								);
+
 								return (
 									<tr
 										key={item.id}
@@ -82,6 +90,7 @@ export function Applications() {
 										<td className='px-5 py-4 font-mono font-medium text-[#1E3A8A]'>
 											{item.id}
 										</td>
+
 										<td className='px-5 py-4'>
 											{citizen ?
 												<Link
@@ -91,10 +100,12 @@ export function Applications() {
 												</Link>
 											:	item.citizen}
 										</td>
+
 										<td className='px-5 py-4 text-slate-600'>{item.type}</td>
 										<td className='px-5 py-4 font-mono text-slate-600'>
 											{item.date}
 										</td>
+
 										<td className='px-5 py-4'>
 											<span className='bg-slate-100 px-2.5 py-1 rounded-full text-slate-600 text-xs'>
 												{item.status}

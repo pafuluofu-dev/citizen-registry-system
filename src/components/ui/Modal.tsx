@@ -17,6 +17,7 @@ export function Modal({
 	className = '',
 }: Props) {
 	const dialogRef = useRef<HTMLElement>(null);
+
 	const onCloseRef = useRef(onClose);
 
 	useEffect(() => {
@@ -25,13 +26,16 @@ export function Modal({
 
 	useEffect(() => {
 		if (!open) return;
+
 		const previousActiveElement =
 			document.activeElement instanceof HTMLElement ?
 				document.activeElement
 			:	null;
 		const previousOverflow = document.body.style.overflow;
 		document.body.style.overflow = 'hidden';
+
 		const dialog = dialogRef.current;
+
 		const getFocusableElements = () =>
 			Array.from(
 				dialog?.querySelectorAll<HTMLElement>(
@@ -50,12 +54,16 @@ export function Modal({
 			if (event.key === 'Escape') {
 				event.preventDefault();
 				onCloseRef.current();
+
 				return;
 			}
 
 			if (event.key !== 'Tab' || !dialog) return;
+
 			const currentFocusableElements = getFocusableElements();
+
 			const first = currentFocusableElements[0];
+
 			const last =
 				currentFocusableElements[currentFocusableElements.length - 1];
 
@@ -79,9 +87,11 @@ export function Modal({
 			}
 		};
 		window.addEventListener('keydown', handleKeyDown);
+
 		return () => {
 			document.body.style.overflow = previousOverflow;
 			window.removeEventListener('keydown', handleKeyDown);
+
 			if (previousActiveElement?.isConnected) previousActiveElement.focus();
 		};
 	}, [open]);

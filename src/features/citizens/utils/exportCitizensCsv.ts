@@ -21,6 +21,7 @@ const columns: Array<[string, (citizen: Citizen) => string]> = [
 
 function escapeCsvValue(value: string) {
 	const safeValue = /^[\s\t\r]*[=+\-@]/.test(value) ? `'${value}` : value;
+
 	return `"${safeValue.replaceAll('"', '""')}"`;
 }
 
@@ -33,10 +34,13 @@ export function downloadCitizensCsv(citizens: Citizen[]) {
 				.join(';'),
 		),
 	].join('\r\n');
+
 	const blob = new Blob([`\uFEFF${csv}`], {
 		type: 'text/csv;charset=utf-8',
 	});
+
 	const url = URL.createObjectURL(blob);
+
 	const link = document.createElement('a');
 	link.href = url;
 	link.download = `registry-citizens-${getLocalDateString()}.csv`;

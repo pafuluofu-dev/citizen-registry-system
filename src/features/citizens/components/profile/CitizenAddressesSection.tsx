@@ -12,32 +12,39 @@ export function CitizenAddressesSection({ citizen }: { citizen: Citizen }) {
 						label='Тип адреса'
 						value={address.type}
 					/>
+
 					<InfoField
 						label='Страна'
 						value={address.country}
 					/>
+
 					<InfoField
 						label='Регион'
 						value={address.region}
 					/>
+
 					<InfoField
 						label='Город'
 						value={address.city}
 					/>
+
 					<InfoField
 						label='Улица'
 						value={address.street}
 					/>
+
 					<InfoField
 						label='Дом / корпус'
 						value={`${address.house}${address.building ? `, корп. ${address.building}` : ''}`}
 						numeric
 					/>
+
 					<InfoField
 						label='Квартира'
 						value={address.apartment}
 						numeric
 					/>
+
 					<InfoField
 						label='Почтовый индекс'
 						value={address.postalCode}

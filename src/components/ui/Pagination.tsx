@@ -16,9 +16,11 @@ export function Pagination({ page, pageCount, onPageChange }: Props) {
 				onClick={() => onPageChange(page - 1)}>
 				Назад
 			</Button>
+
 			<span className='text-slate-500 text-sm'>
 				{page} / {pageCount}
 			</span>
+
 			<Button
 				variant='outline'
 				size='sm'

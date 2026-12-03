@@ -9,15 +9,18 @@ export function CitizenContactsSection({ citizen }: { citizen: Citizen }) {
 				value={citizen.contacts.primaryPhone}
 				numeric
 			/>
+
 			<InfoField
 				label='Дополнительный телефон'
 				value={citizen.contacts.secondaryPhone}
 				numeric
 			/>
+
 			<InfoField
 				label='Электронная почта'
 				value={citizen.contacts.email}
 			/>
+
 			<InfoField
 				label='Предпочтительный способ связи'
 				value={citizen.contacts.preferredContact}

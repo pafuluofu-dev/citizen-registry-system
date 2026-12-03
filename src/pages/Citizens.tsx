@@ -19,6 +19,7 @@ export const Citizens = memo(function Citizens() {
 		generationDuration,
 		isGenerating,
 	} = useCitizens();
+
 	const { filters, filteredCitizens, updateFilter, resetFilters, hasFilters } =
 		useCitizenFilters(citizens);
 
@@ -38,6 +39,7 @@ export const Citizens = memo(function Citizens() {
 							<Download size={16} />
 							Экспорт
 						</Button>
+
 						<Link
 							to='/citizens/new'
 							className='ui-primary-button'>
@@ -99,6 +101,7 @@ export const Citizens = memo(function Citizens() {
 				onChange={updateFilter}
 				onReset={resetFilters}
 			/>
+
 			<CitizensTable
 				citizens={filteredCitizens}
 				totalCount={citizens.length}

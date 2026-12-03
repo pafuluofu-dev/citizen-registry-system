@@ -16,6 +16,7 @@ const firstNamesMale = [
 	'Сергей',
 	'Роман',
 ];
+
 const firstNamesFemale = [
 	'Анна',
 	'Мария',
@@ -26,6 +27,7 @@ const firstNamesFemale = [
 	'Виктория',
 	'Алина',
 ];
+
 const lastNames = [
 	'Иванов',
 	'Петров',
@@ -36,6 +38,7 @@ const lastNames = [
 	'Васильев',
 	'Морозов',
 ];
+
 const patronymics = [
 	'Александрович',
 	'Дмитриевич',
@@ -44,6 +47,7 @@ const patronymics = [
 	'Игоревич',
 	'Николаевич',
 ];
+
 const patronymicsFemale = [
 	'Александровна',
 	'Дмитриевна',
@@ -52,6 +56,7 @@ const patronymicsFemale = [
 	'Игоревна',
 	'Николаевна',
 ];
+
 const cities = [
 	'Москва',
 	'Санкт-Петербург',
@@ -60,6 +65,7 @@ const cities = [
 	'Екатеринбург',
 	'Краснодар',
 ];
+
 const citizenships = [
 	'Российская Федерация',
 	'Республика Казахстан',
@@ -67,6 +73,7 @@ const citizenships = [
 	'Кыргызская Республика',
 	'Республика Армения',
 ];
+
 const nationalities = [
 	'Русская',
 	'Татарская',
@@ -75,6 +82,7 @@ const nationalities = [
 	'Армянская',
 	'Кыргызская',
 ];
+
 const streets = [
 	'Ленина',
 	'Мира',
@@ -83,12 +91,14 @@ const streets = [
 	'Пушкина',
 	'Советская',
 ];
+
 const educationLevels = [
 	'Среднее общее',
 	'Среднее профессиональное',
 	'Высшее',
 	'Аспирантура',
 ];
+
 const organizations = [
 	'Горсервис',
 	'ТехноПром',
@@ -97,6 +107,7 @@ const organizations = [
 	'ИнфоСистема',
 	'СтройГрад',
 ];
+
 const specialties = [
 	'Информационные системы',
 	'Юриспруденция',
@@ -105,6 +116,7 @@ const specialties = [
 	'Медицина',
 	'Логистика',
 ];
+
 const industries = [
 	'Информационные технологии',
 	'Финансы и банковский сектор',
@@ -113,6 +125,7 @@ const industries = [
 	'Здравоохранение',
 	'Логистика',
 ];
+
 const comments = [
 	'Данные подготовлены для демонстрации интерфейса.',
 	'Сведения проверены при последнем обращении.',
@@ -121,13 +134,16 @@ const comments = [
 	'Запись включена в демонстрационную выборку.',
 	'Дополнительные сведения ожидают уточнения.',
 ];
+
 const maritalStatuses = [
 	'Не женат / не замужем',
 	'Женат / замужем',
 	'В разводе',
 	'Вдовец / вдова',
 ];
+
 const positions = ['Специалист', 'Аналитик', 'Инженер', 'Консультант'];
+
 const transliteration: Record<string, string> = {
 	а: 'a',
 	б: 'b',
@@ -171,7 +187,9 @@ function transliterate(value: string) {
 }
 
 const firstNamesMaleLatin = firstNamesMale.map(transliterate);
+
 const firstNamesFemaleLatin = firstNamesFemale.map(transliterate);
+
 const lastNamesLatin = lastNames.map(transliterate);
 
 function pad(value: number) {
@@ -181,17 +199,22 @@ function pad(value: number) {
 const twoDigitStrings = Array.from({ length: 100 }, (_, value) =>
 	value < 10 ? `0${value}` : String(value),
 );
+
 const passportSeries = Array.from({ length: 100 }, (_, index) =>
 	String(4000 + index),
 );
+
 const phoneNumbers = Array.from({ length: 900 }, (_, index) => {
 	const firstPart = 100 + index;
+
 	return `+7 (900) ${firstPart}-${twoDigitStrings[index % 100]}-${twoDigitStrings[(index * 7) % 100]}`;
 });
+
 const departmentCodes = Array.from(
 	{ length: 450 },
 	(_, index) => `${(index % 90) + 100}-${twoDigitStrings[index % 100]}`,
 );
+
 const statuses = Array.from({ length: 187 }, (_, index) =>
 	index % 11 === 0 ? 'На проверке'
 	: index % 17 === 0 ? 'Архивная'
@@ -212,25 +235,35 @@ function validateCount(count: number) {
 
 export function generateCitizens(count = 48, offset = 0): Citizen[] {
 	validateCount(count);
+
 	if (!Number.isInteger(offset) || offset < 0) {
 		throw new RangeError('Смещение должно быть целым неотрицательным числом');
 	}
+
 	const today = new Date();
+
 	const dates = Array.from({ length: 180 }, (_, daysAgo) => {
 		const date = new Date(today);
 		date.setDate(today.getDate() - daysAgo);
+
 		return dateToString(date);
 	});
+
 	const citizens = new Array<Citizen>(count);
 
 	for (let index = 0; index < count; index += 1) {
 		const recordIndex = offset + index;
+
 		const snilsDigits = String(10_000_000_000 + recordIndex);
+
 		const gender = recordIndex % 3 === 0 ? 'Женский' : 'Мужской';
+
 		const firstNames = gender === 'Женский' ? firstNamesFemale : firstNamesMale;
+
 		const firstNamesLatin =
 			gender === 'Женский' ? firstNamesFemaleLatin : firstNamesMaleLatin;
 		const firstName = firstNames[recordIndex % firstNames.length];
+
 		const lastName =
 			gender === 'Женский' ?
 				`${lastNames[recordIndex % lastNames.length]}а`
@@ -243,11 +276,17 @@ export function generateCitizens(count = 48, offset = 0): Citizen[] {
 				patronymicsFemale[recordIndex % patronymicsFemale.length]
 			:	patronymics[recordIndex % patronymics.length];
 		const birthYear = 1962 + ((recordIndex * 7) % 44);
+
 		const birthMonth = 1 + ((recordIndex * 3) % 12);
+
 		const birthDay = 1 + ((recordIndex * 5) % 28);
+
 		const level = educationLevels[recordIndex % educationLevels.length];
+
 		const status = statuses[recordIndex % statuses.length];
+
 		const city = cities[recordIndex % cities.length];
+
 		const education: Education[] = [
 			{
 				id: `edu-${recordIndex}-1`,
@@ -263,6 +302,7 @@ export function generateCitizens(count = 48, offset = 0): Citizen[] {
 				status: 'Завершено',
 			},
 		];
+
 		const employments: Employment[] = [
 			{
 				id: `emp-${recordIndex}-1`,
@@ -275,6 +315,7 @@ export function generateCitizens(count = 48, offset = 0): Citizen[] {
 				workPhone: `+7 (495) ${100 + recordIndex}-77-22`,
 			},
 		];
+
 		const address: Address = {
 			id: `address-${recordIndex}-1`,
 			type: 'Регистрация',
@@ -287,6 +328,7 @@ export function generateCitizens(count = 48, offset = 0): Citizen[] {
 			apartment: String(1 + (recordIndex % 240)),
 			postalCode: String(100000 + (recordIndex % 900000)),
 		};
+
 		const relatives: FamilyMember[] =
 			recordIndex % 4 === 0 ?
 				[]
@@ -385,6 +427,7 @@ export async function generateCitizensAsync(
 	chunkSize = 10_000,
 ): Promise<Citizen[]> {
 	validateCount(count);
+
 	if (!Number.isInteger(chunkSize) || chunkSize <= 0) {
 		throw new RangeError('Размер чанка должен быть положительным целым числом');
 	}
@@ -393,9 +436,11 @@ export async function generateCitizensAsync(
 	for (let offset = 0; offset < count; offset += chunkSize) {
 		const chunkCount = Math.min(chunkSize, count - offset);
 		citizens.push(...generateCitizens(chunkCount, offset));
+
 		if (offset + chunkCount < count) {
 			await new Promise<void>((resolve) => setTimeout(resolve, 0));
 		}
 	}
+
 	return citizens;
 }

@@ -28,6 +28,7 @@ export function DistributionChart({
 	color = '#1E40AF',
 }: Props) {
 	const vertical = layout === 'vertical';
+
 	return (
 		<ChartCard title={title}>
 			<div className='mt-5 h-56'>
@@ -43,6 +44,7 @@ export function DistributionChart({
 							vertical={!vertical}
 							horizontal={vertical}
 						/>
+
 						<XAxis
 							type={vertical ? 'number' : 'category'}
 							dataKey={vertical ? undefined : 'name'}
@@ -54,6 +56,7 @@ export function DistributionChart({
 							axisLine={false}
 							tickLine={false}
 						/>
+
 						<YAxis
 							type={vertical ? 'category' : 'number'}
 							dataKey={vertical ? 'name' : undefined}
@@ -65,7 +68,9 @@ export function DistributionChart({
 							axisLine={false}
 							tickLine={false}
 						/>
+
 						<Tooltip />
+
 						<Bar
 							dataKey='value'
 							fill={color}

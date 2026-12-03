@@ -18,6 +18,7 @@ export function StatCard({ label, value, subtitle, icon: Icon, tone }: Props) {
 						{value.toLocaleString('ru-RU')}
 					</p>
 				</div>
+
 				<div
 					className={`flex h-10 w-10 items-center justify-center rounded-lg ${tone}`}>
 					<Icon
@@ -26,6 +27,7 @@ export function StatCard({ label, value, subtitle, icon: Icon, tone }: Props) {
 					/>
 				</div>
 			</div>
+
 			<p className='mt-3.5 pt-3 border-slate-100 border-t text-slate-500 text-xs'>
 				{subtitle}
 			</p>

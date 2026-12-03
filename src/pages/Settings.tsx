@@ -8,6 +8,7 @@ import { Select } from '../components/ui/Select';
 import { useCitizens } from '../context/CitizensContext';
 
 const settingsKey = 'registry-settings';
+
 const regions = [
 	'Центральный федеральный округ',
 	'Северо-Западный федеральный округ',
@@ -40,6 +41,7 @@ function isGeneralSettings(value: unknown): value is StoredGeneralSettings {
 	}
 
 	if (!('organization' in value) || !('region' in value)) return false;
+
 	return (
 		typeof value.organization === 'string' &&
 		regions.some((region) => region === value.region) &&
@@ -50,9 +52,11 @@ function isGeneralSettings(value: unknown): value is StoredGeneralSettings {
 function loadSettings(): LoadedSettings {
 	try {
 		const stored = window.localStorage.getItem(settingsKey);
+
 		if (!stored) return { settings: defaultSettings, error: null };
 
 		const parsed: unknown = JSON.parse(stored);
+
 		if (!isGeneralSettings(parsed)) {
 			throw new Error('Сохранённые параметры имеют неверный формат.');
 		}
@@ -73,16 +77,23 @@ function loadSettings(): LoadedSettings {
 
 export function Settings() {
 	const [loadedSettings] = useState(loadSettings);
+
 	const [organization, setOrganization] = useState(
 		loadedSettings.settings.organization,
 	);
+
 	const [region, setRegion] = useState(loadedSettings.settings.region);
+
 	const [notifications, setNotifications] = useState(
 		loadedSettings.settings.notifications,
 	);
+
 	const [saved, setSaved] = useState(false);
+
 	const [settingsError, setSettingsError] = useState(loadedSettings.error);
+
 	const [resetDialogOpen, setResetDialogOpen] = useState(false);
+
 	const {
 		citizens,
 		regenerateCitizens,
@@ -115,6 +126,7 @@ export function Settings() {
 				eyebrow='Параметры системы'
 				title='Настройки'
 			/>
+
 			<section className='bg-white p-5 border border-slate-200 rounded-xl max-w-2xl'>
 				<h2 className='font-semibold text-slate-900'>Общие параметры</h2>
 				<div className='space-y-4 mt-5'>
@@ -122,6 +134,7 @@ export function Settings() {
 						<span className='block mb-1.5 font-medium text-slate-700 text-sm'>
 							Название организации
 						</span>
+
 						<Input
 							value={organization}
 							onChange={(event) => {
@@ -130,16 +143,19 @@ export function Settings() {
 							}}
 						/>
 					</label>
+
 					<label className='block'>
 						<span className='block mb-1.5 font-medium text-slate-700 text-sm'>
 							Регион
 						</span>
+
 						<Select
 							value={region}
 							onChange={(event) => {
 								const nextRegion = regions.find(
 									(regionOption) => regionOption === event.target.value,
 								);
+
 								if (nextRegion) setRegion(nextRegion);
 								setSaved(false);
 							}}>
@@ -148,6 +164,7 @@ export function Settings() {
 							))}
 						</Select>
 					</label>
+
 					<label className='flex items-center gap-2 text-slate-700 text-sm'>
 						<input
 							type='checkbox'
@@ -180,9 +197,11 @@ export function Settings() {
 				<h2 className='font-semibold text-slate-900'>
 					Управление данными картотеки
 				</h2>
+
 				<p className='mt-1 text-slate-500 text-sm'>
 					Выберите объём демонстрационного набора записей.
 				</p>
+
 				<div className='flex flex-wrap gap-2 mt-4'>
 					{[48, 10_000, 100_000].map((count) => (
 						<Button

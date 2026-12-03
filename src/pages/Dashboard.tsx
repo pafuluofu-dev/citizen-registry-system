@@ -12,6 +12,7 @@ import { useDashboardData } from '../features/dashboard/hooks/useDashboardData';
 
 export const Dashboard = memo(function Dashboard() {
 	const { citizens } = useCitizens();
+
 	const { statistics, ageData, educationData, maritalData, recent, monthly } =
 		useDashboardData(citizens);
 	const malePercent =
@@ -66,6 +67,7 @@ export const Dashboard = memo(function Dashboard() {
 					</Link>
 				}
 			/>
+
 			<div className='gap-4 grid sm:grid-cols-2 xl:grid-cols-4'>
 				{statCards.map((card) => (
 					<StatCard
@@ -74,15 +76,19 @@ export const Dashboard = memo(function Dashboard() {
 					/>
 				))}
 			</div>
+
 			<div className='gap-6 grid xl:grid-cols-[minmax(0,1.7fr)_minmax(280px,1fr)]'>
 				<RegistrationChart data={monthly} />
+
 				<AgeDistributionChart data={ageData} />
 			</div>
+
 			<div className='gap-6 grid md:grid-cols-2'>
 				<DistributionChart
 					title='Уровень образования'
 					data={educationData}
 				/>
+
 				<DistributionChart
 					title='Семейное положение'
 					data={maritalData}
@@ -90,6 +96,7 @@ export const Dashboard = memo(function Dashboard() {
 					color='#64748b'
 				/>
 			</div>
+
 			<RecentCitizens citizens={recent} />
 		</div>
 	);

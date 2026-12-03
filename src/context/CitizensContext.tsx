@@ -1,8 +1,11 @@
 import {
 	createContext,
+
 	useCallback,
 	useContext,
+
 	useEffect,
+
 	useMemo,
 	startTransition,
 	useState,
@@ -14,6 +17,7 @@ import { citizenFormSchema } from '../features/citizen-form/schema';
 import type { Citizen, CitizenBenefits } from '../types/citizen';
 
 const storageKey = 'registry-citizens';
+
 const persistenceLimit = 500;
 
 interface InitialCitizensState {
@@ -52,8 +56,11 @@ function readInitialCitizens(): InitialCitizensState {
 
 	try {
 		const stored = window.localStorage.getItem(storageKey);
+
 		if (!stored) return { citizens: generateCitizens(), storageError: null };
+
 		const parsed: unknown = JSON.parse(stored);
+
 		const result = z
 			.array(
 				citizenFormSchema.extend({
@@ -65,6 +72,7 @@ function readInitialCitizens(): InitialCitizensState {
 		if (!result.success) {
 			throw new Error('Сохранённые данные имеют неверный формат.');
 		}
+
 		return {
 			citizens: result.data.map((citizen) => ({
 				...citizen,
@@ -77,6 +85,7 @@ function readInitialCitizens(): InitialCitizensState {
 			'Повреждённые или недоступные локальные данные картотеки.',
 			error,
 		);
+
 		const detail =
 			error instanceof Error ? error.message : 'Неизвестная ошибка чтения.';
 		return {
@@ -88,18 +97,24 @@ function readInitialCitizens(): InitialCitizensState {
 
 export function CitizensProvider({ children }: { children: ReactNode }) {
 	const [initialState] = useState(readInitialCitizens);
+
 	const [citizens, setCitizens] = useState(initialState.citizens);
+
 	const [storageError, setStorageError] = useState(initialState.storageError);
+
 	const [storageBlocked, setStorageBlocked] = useState(
 		initialState.storageError !== null,
 	);
+
 	const [generationDuration, setGenerationDuration] = useState<number | null>(
 		null,
 	);
+
 	const [isGenerating, setIsGenerating] = useState(false);
 
 	useEffect(() => {
 		if (typeof window === 'undefined') return;
+
 		if (citizens.length > persistenceLimit) {
 			try {
 				window.localStorage.removeItem(storageKey);
@@ -113,9 +128,12 @@ export function CitizensProvider({ children }: { children: ReactNode }) {
 				);
 				setStorageBlocked(true);
 			}
+
 			return;
 		}
+
 		if (storageBlocked) return;
+
 		try {
 			window.localStorage.setItem(storageKey, JSON.stringify(citizens));
 		} catch (error) {
@@ -144,6 +162,7 @@ export function CitizensProvider({ children }: { children: ReactNode }) {
 		setIsGenerating(true);
 		window.setTimeout(async () => {
 			const startedAt = performance.now();
+
 			try {
 				const generated = await generateCitizensAsync(count);
 				setGenerationDuration(Math.round(performance.now() - startedAt));
@@ -212,6 +231,7 @@ const CitizensContext = createContext<CitizensContextValue | null>(null);
 
 export function useCitizens() {
 	const context = useContext(CitizensContext);
+
 	if (!context)
 		throw new Error('useCitizens must be used inside CitizensProvider');
 	return context;

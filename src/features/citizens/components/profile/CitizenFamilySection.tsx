@@ -19,15 +19,18 @@ export function CitizenFamilySection({ citizen }: { citizen: Citizen }) {
 							label='ФИО'
 							value={member.fullName}
 						/>
+
 						<InfoField
 							label='Дата рождения'
 							value={member.birthDate}
 							numeric
 						/>
+
 						<InfoField
 							label='Степень родства'
 							value={member.relation}
 						/>
+
 						<InfoField
 							label='Дополнительная информация'
 							value={member.details}

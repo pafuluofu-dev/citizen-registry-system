@@ -41,10 +41,15 @@ export const CitizensTable = memo(function CitizensTable({
 	isLargeDataset,
 }: Props) {
 	const [sorting, setSorting] = useState<SortingState>([]);
+
 	const [page, setPage] = useState(1);
+
 	const [pageSize, setPageSize] = useState(isLargeDataset ? 0 : 25);
+
 	const [deleteId, setDeleteId] = useState<string | null>(null);
+
 	useEffect(() => setPage(1), [citizens]);
+
 	useEffect(() => {
 		setPage(1);
 		setPageSize(isLargeDataset ? 0 : 25);
@@ -76,6 +81,7 @@ export const CitizensTable = memo(function CitizensTable({
 						<p className='font-medium text-slate-800'>
 							{getCitizenFullName(row.original)}
 						</p>
+
 						<p className='text-slate-400 text-xs'>
 							{row.original.personal.citizenship}
 						</p>
@@ -164,7 +170,9 @@ export const CitizensTable = memo(function CitizensTable({
 		state: { sorting },
 		onSortingChange: setSorting,
 	});
+
 	const tableColumns = table.getAllLeafColumns();
+
 	const columnTemplate = tableColumns
 		.map((column) => `${column.getSize()}px`)
 		.join(' ');
@@ -174,9 +182,11 @@ export const CitizensTable = memo(function CitizensTable({
 	);
 
 	const rows = table.getRowModel().rows;
+
 	const pageCount =
 		pageSize === 0 ? 1 : Math.max(1, Math.ceil(rows.length / pageSize));
 	const currentPage = Math.min(page, pageCount);
+
 	const visibleRows =
 		pageSize === 0 ? rows : (
 			rows.slice((currentPage - 1) * pageSize, currentPage * pageSize)
@@ -190,6 +200,7 @@ export const CitizensTable = memo(function CitizensTable({
 			rows.length
 		:	Math.min(currentPage * pageSize, rows.length);
 	const scrollRef = useRef<HTMLDivElement>(null);
+
 	const rowVirtualizer = useVirtualizer({
 		count: visibleRows.length,
 		getScrollElement: () => scrollRef.current,
@@ -264,6 +275,7 @@ export const CitizensTable = memo(function CitizensTable({
 									</div>
 								))}
 							</div>
+
 							<div
 								role='rowgroup'
 								className='relative'
@@ -273,6 +285,7 @@ export const CitizensTable = memo(function CitizensTable({
 								}}>
 								{rowVirtualizer.getVirtualItems().map((virtualRow) => {
 									const row = visibleRows[virtualRow.index];
+
 									return (
 										<div
 											key={row.id}
@@ -321,10 +334,12 @@ export const CitizensTable = memo(function CitizensTable({
 							<option value={100}>100</option>
 						</select>
 					</div>
+
 					<div className='flex items-center gap-3'>
 						<span className='text-slate-500 text-sm'>
 							{rangeStart}–{rangeEnd} из {rows.length}
 						</span>
+
 						<Pagination
 							page={currentPage}
 							pageCount={pageCount}
@@ -333,6 +348,7 @@ export const CitizensTable = memo(function CitizensTable({
 					</div>
 				</div>
 			</div>
+
 			<ConfirmDialog
 				open={deleteId !== null}
 				title='Удалить запись?'

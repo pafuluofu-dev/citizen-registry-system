@@ -3,10 +3,10 @@ import {
 	Bar,
 	BarChart,
 	CartesianGrid,
-	Cell,
 	Legend,
 	Pie,
 	PieChart,
+	Rectangle,
 	ResponsiveContainer,
 	Tooltip,
 	XAxis,
@@ -20,23 +20,31 @@ import { chartPalette } from '../features/dashboard/constants/chartPalette';
 
 function getPeriodStartDate(period: string) {
 	const now = new Date();
+
 	if (period === 'За месяц')
 		return new Date(now.getFullYear(), now.getMonth(), 1);
 	if (period === 'За квартал') {
 		return new Date(now.getFullYear(), Math.floor(now.getMonth() / 3) * 3, 1);
 	}
+
 	return new Date(now.getFullYear(), 0, 1);
 }
 
 export function Analytics() {
 	const { citizens } = useCitizens();
+
 	const [period, setPeriod] = useState('За год');
+
 	const periodCitizens = useMemo(() => {
 		if (period === 'За всё время') return citizens;
+
 		const start = getPeriodStartDate(period);
+
 		const startDate = `${start.getFullYear()}-${String(start.getMonth() + 1).padStart(2, '0')}-${String(start.getDate()).padStart(2, '0')}`;
+
 		return citizens.filter((citizen) => citizen.registeredAt >= startDate);
 	}, [citizens, period]);
+
 	const genderData = useMemo(
 		() => [
 			{
@@ -56,10 +64,12 @@ export function Analytics() {
 		],
 		[periodCitizens],
 	);
+
 	const citizenshipData = useMemo(() => {
 		const names = [
 			...new Set(periodCitizens.map((item) => item.personal.citizenship)),
 		];
+
 		return names.map((name, index) => ({
 			name,
 			value: periodCitizens.filter((item) => item.personal.citizenship === name)
@@ -84,6 +94,7 @@ export function Analytics() {
 					</Select>
 				}
 			/>
+
 			<div className='gap-6 grid lg:grid-cols-2'>
 				<ChartCard title='Распределение по полу'>
 					<div className='mt-5 h-72'>
@@ -98,12 +109,15 @@ export function Analytics() {
 									outerRadius={105}
 									paddingAngle={4}
 								/>
+
 								<Legend />
+
 								<Tooltip />
 							</PieChart>
 						</ResponsiveContainer>
 					</div>
 				</ChartCard>
+
 				<ChartCard title='Гражданство'>
 					<div className='mt-5 h-72'>
 						<ResponsiveContainer
@@ -116,12 +130,14 @@ export function Analytics() {
 									stroke='#eef2f7'
 									vertical={false}
 								/>
+
 								<XAxis
 									dataKey='name'
 									tick={{ fill: '#94a3b8', fontSize: 11 }}
 									axisLine={false}
 									tickLine={false}
 								/>
+
 								<YAxis
 									tick={{
 										fill: '#94a3b8',
@@ -131,17 +147,18 @@ export function Analytics() {
 									axisLine={false}
 									tickLine={false}
 								/>
+
 								<Tooltip />
+
 								<Bar
 									dataKey='value'
-									radius={[4, 4, 0, 0]}>
-									{citizenshipData.map((item) => (
-										<Cell
-											key={item.name}
-											fill={item.fill}
+									shape={(props) => (
+										<Rectangle
+											{...props}
+											radius={[4, 4, 0, 0]}
 										/>
-									))}
-								</Bar>
+									)}
+								/>
 							</BarChart>
 						</ResponsiveContainer>
 					</div>

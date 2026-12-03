@@ -7,8 +7,11 @@ const organizationFallback = 'Система управления картоте
 function readOrganization() {
 	try {
 		const stored = window.localStorage.getItem('registry-settings');
+
 		if (!stored) return organizationFallback;
+
 		const parsed: unknown = JSON.parse(stored);
+
 		if (
 			typeof parsed !== 'object' ||
 			parsed === null ||
@@ -17,6 +20,7 @@ function readOrganization() {
 		) {
 			return organizationFallback;
 		}
+
 		return parsed.organization.trim() || organizationFallback;
 	} catch {
 		return organizationFallback;
@@ -35,17 +39,26 @@ export const Header = memo(function Header({
 	onToggleSidebar,
 }: Props) {
 	const [userOpen, setUserOpen] = useState(false);
+
 	const [organization, setOrganization] = useState(readOrganization);
+
 	const [searchParams] = useSearchParams();
+
 	const [searchValue, setSearchValue] = useState(searchParams.get('q') ?? '');
+
 	const menuRef = useRef<HTMLDivElement>(null);
+
 	const navigate = useNavigate();
 
 	useEffect(() => {
 		const updateOrganization = () => setOrganization(readOrganization());
 		window.addEventListener('registry-settings-updated', updateOrganization);
+
 		return () =>
-			window.removeEventListener('registry-settings-updated', updateOrganization);
+			window.removeEventListener(
+				'registry-settings-updated',
+				updateOrganization,
+			);
 	}, []);
 
 	useEffect(() => {
@@ -54,6 +67,7 @@ export const Header = memo(function Header({
 
 	useEffect(() => {
 		if (!userOpen) return;
+
 		const closeOnOutsideClick = (event: MouseEvent) => {
 			if (
 				event.target instanceof Node &&
@@ -62,11 +76,13 @@ export const Header = memo(function Header({
 				setUserOpen(false);
 			}
 		};
+
 		const closeOnEscape = (event: globalThis.KeyboardEvent) => {
 			if (event.key === 'Escape') setUserOpen(false);
 		};
 		document.addEventListener('mousedown', closeOnOutsideClick);
 		window.addEventListener('keydown', closeOnEscape);
+
 		return () => {
 			document.removeEventListener('mousedown', closeOnOutsideClick);
 			window.removeEventListener('keydown', closeOnEscape);
@@ -76,6 +92,7 @@ export const Header = memo(function Header({
 	const submitSystemSearch = (event: KeyboardEvent<HTMLInputElement>) => {
 		if (event.key !== 'Enter') return;
 		event.preventDefault();
+
 		const query = searchValue.trim();
 		navigate({
 			pathname: '/citizens',
@@ -92,20 +109,24 @@ export const Header = memo(function Header({
 					aria-label='Открыть меню'>
 					<Menu size={19} />
 				</button>
+
 				<button
 					onClick={onToggleSidebar}
 					className='hidden lg:flex justify-center items-center border border-slate-200 rounded-lg w-9 h-9 text-slate-600'
 					aria-label='Свернуть боковое меню'>
 					<Menu size={19} />
 				</button>
+
 				<div className='hidden sm:block'>
 					<p className='text-slate-400 text-xs'>{organization}</p>
 					<p className='font-semibold text-slate-800 text-sm'>{title}</p>
 				</div>
 			</div>
+
 			<div className='flex items-center gap-2'>
 				<label className='hidden md:flex items-center gap-2 px-3 border border-slate-200 rounded-lg w-64 h-10 text-slate-400'>
 					<Search size={17} />
+
 					<input
 						value={searchValue}
 						onChange={(event) => setSearchValue(event.target.value)}
@@ -115,6 +136,7 @@ export const Header = memo(function Header({
 						placeholder='Поиск по системе'
 					/>
 				</label>
+
 				<div
 					ref={menuRef}
 					className='relative'>
@@ -126,12 +148,14 @@ export const Header = memo(function Header({
 						<div className='flex justify-center items-center bg-slate-800 rounded-full w-8 h-8 font-semibold text-white text-xs'>
 							ГП
 						</div>
+
 						<div
 							title='Павлов-Косов Георгий Игоревич'
 							className='hidden md:block text-left'>
 							<p className='font-semibold text-slate-800 text-xs'>Георгий П.</p>
 							<p className='text-[11px] text-slate-400'>Оператор</p>
 						</div>
+
 						<ChevronDown
 							size={14}
 							className='hidden md:block text-slate-400'

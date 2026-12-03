@@ -18,7 +18,9 @@ const personalFields: {
 
 export function FormSummary() {
 	const { watch } = useFormContext<CitizenFormData>();
+
 	const data = watch();
+
 	const registrationAddress =
 		data.addresses.find((address) => address.type === 'Регистрация') ??
 		data.addresses[0];
@@ -28,6 +30,7 @@ export function FormSummary() {
 		data.benefits.pensioner,
 		data.benefits.taxDeduction,
 	].filter(Boolean).length;
+
 	const summaryItems = [
 		{ label: 'Основной телефон', value: data.contacts.primaryPhone },
 		{ label: 'Электронная почта', value: data.contacts.email },
@@ -55,11 +58,13 @@ export function FormSummary() {
 		{ label: 'СНИЛС', value: data.benefits.snils },
 		{ label: 'Льготная категория', value: data.benefits.benefitCategory },
 	];
+
 	return (
 		<div>
 			<h2 className='font-semibold text-slate-900'>
 				Проверьте данные перед сохранением
 			</h2>
+
 			<div className='gap-4 grid md:grid-cols-2 lg:grid-cols-3 mt-4'>
 				{personalFields.map(({ key, label }) => (
 					<div
@@ -72,6 +77,7 @@ export function FormSummary() {
 					</div>
 				))}
 			</div>
+
 			<div className='gap-4 grid md:grid-cols-2 lg:grid-cols-3 mt-4'>
 				{summaryItems.map(({ label, value }) => (
 					<div
@@ -84,6 +90,7 @@ export function FormSummary() {
 					</div>
 				))}
 			</div>
+
 			<p className='mt-5 text-slate-500 text-sm'>
 				Документов: {data.documents.length} · Адресов: {data.addresses.length} ·
 				Родственников: {data.relatives.length} · Записей об образовании:{' '}

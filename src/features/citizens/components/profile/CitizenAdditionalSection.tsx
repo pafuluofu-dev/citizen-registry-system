@@ -8,23 +8,28 @@ export function CitizenAdditionalSection({ citizen }: { citizen: Citizen }) {
 				label='Иностранные языки'
 				value={citizen.additional.languages.join(', ')}
 			/>
+
 			<InfoField
 				label='Дополнительные квалификации'
 				value={citizen.additional.qualifications.join(', ')}
 			/>
+
 			<InfoField
 				label='Водительские категории'
 				value={citizen.additional.driverCategories.join(', ')}
 			/>
+
 			<InfoField
 				label='Комментарии'
 				value={citizen.additional.comments}
 			/>
+
 			<InfoField
 				label='Дата создания'
 				value={citizen.additional.createdAt}
 				numeric
 			/>
+
 			<InfoField
 				label='Дата изменения'
 				value={citizen.additional.updatedAt}

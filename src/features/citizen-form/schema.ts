@@ -103,6 +103,7 @@ export const citizenFormSchema = z.object({
 			})
 			.superRefine((employment, context) => {
 				if (employment.current) return;
+
 				if (!employment.endDate) {
 					context.addIssue({
 						code: 'custom',
@@ -157,6 +158,7 @@ export type CitizenFormData = z.infer<typeof citizenFormSchema>;
 
 export function getCitizenFormDefaults(citizen?: Citizen): CitizenFormData {
 	const today = getLocalDateString();
+
 	if (citizen) {
 		return {
 			personal: citizen.personal,

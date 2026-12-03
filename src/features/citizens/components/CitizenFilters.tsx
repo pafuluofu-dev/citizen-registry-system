@@ -26,6 +26,7 @@ export function CitizenFilters({
 					className='flex-1 min-w-[220px]'
 					placeholder='Поиск по ФИО или ID'
 				/>
+
 				<Select
 					value={filters.gender}
 					onChange={(event) => onChange('gender', event.target.value)}
@@ -34,6 +35,7 @@ export function CitizenFilters({
 					<option>Мужской</option>
 					<option>Женский</option>
 				</Select>
+
 				<Select
 					value={filters.age}
 					onChange={(event) => onChange('age', event.target.value)}
@@ -44,6 +46,7 @@ export function CitizenFilters({
 					<option value='46-60'>46–60</option>
 					<option value='60+'>60+</option>
 				</Select>
+
 				<Select
 					value={filters.marital}
 					onChange={(event) => onChange('marital', event.target.value)}
@@ -54,6 +57,7 @@ export function CitizenFilters({
 					<option>В разводе</option>
 					<option>Вдовец / вдова</option>
 				</Select>
+
 				<Select
 					value={filters.education}
 					onChange={(event) => onChange('education', event.target.value)}
@@ -64,6 +68,7 @@ export function CitizenFilters({
 					<option>Высшее</option>
 					<option>Аспирантура</option>
 				</Select>
+
 				<Select
 					value={filters.status}
 					onChange={(event) => onChange('status', event.target.value)}

@@ -12,30 +12,36 @@ export function CitizenDocumentsSection({ citizen }: { citizen: Citizen }) {
 						label='Тип документа'
 						value={document.type}
 					/>
+
 					<InfoField
 						label='Серия'
 						value={document.series}
 						numeric
 					/>
+
 					<InfoField
 						label='Номер'
 						value={document.number}
 						numeric
 					/>
+
 					<InfoField
 						label='Дата выдачи'
 						value={document.issueDate}
 						numeric
 					/>
+
 					<InfoField
 						label='Кем выдан'
 						value={document.issuer}
 					/>
+
 					<InfoField
 						label='Код подразделения'
 						value={document.departmentCode}
 						numeric
 					/>
+
 					<InfoField
 						label='Срок действия'
 						value={document.expiryDate}

@@ -12,6 +12,7 @@ export function SearchInput({ className = '', ...props }: Props) {
 				size={17}
 				aria-hidden='true'
 			/>
+
 			<Input
 				{...props}
 				type='search'

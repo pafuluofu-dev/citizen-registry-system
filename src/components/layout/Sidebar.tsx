@@ -52,12 +52,14 @@ export const Sidebar = memo(function Sidebar({
 							<p className='font-bold text-[15px] text-white tracking-tight'>
 								Учёт граждан
 							</p>
+
 							<p className='font-semibold text-[10px] text-slate-400 uppercase tracking-[0.14em]'>
 								Государственная система
 							</p>
 						</div>
 					)}
 				</div>
+
 				<nav className='flex-1 space-y-1 px-3 py-5'>
 					{navigation.map(({ to, label, icon: Icon }) => (
 						<NavLink
@@ -75,6 +77,7 @@ export const Sidebar = memo(function Sidebar({
 						</NavLink>
 					))}
 				</nav>
+
 				<button
 					onClick={onToggleCollapsed}
 					className='hidden lg:flex justify-center items-center hover:bg-slate-700 mr-3 mb-4 ml-auto border border-slate-600 rounded-lg w-9 h-9 text-slate-300'

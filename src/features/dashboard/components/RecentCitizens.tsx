@@ -13,6 +13,7 @@ export function RecentCitizens({ citizens }: { citizens: Citizen[] }) {
 						Недавно добавленные граждане
 					</p>
 				</div>
+
 				<Link
 					to='/citizens'
 					className='font-semibold text-[#1E3A8A] text-sm'>
@@ -33,6 +34,7 @@ export function RecentCitizens({ citizens }: { citizens: Citizen[] }) {
 								<th className='px-5 py-3'>Статус</th>
 							</tr>
 						</thead>
+
 						<tbody>
 							{citizens.map((citizen) => (
 								<tr
@@ -45,12 +47,15 @@ export function RecentCitizens({ citizens }: { citizens: Citizen[] }) {
 											{getCitizenFullName(citizen)}
 										</Link>
 									</td>
+
 									<td className='px-5 py-3 font-mono text-slate-600'>
 										{citizen.personal.birthDate}
 									</td>
+
 									<td className='px-5 py-3 font-mono text-slate-600'>
 										{citizen.registeredAt}
 									</td>
+
 									<td className='px-5 py-3'>
 										<CitizenStatusBadge status={citizen.status} />
 									</td>

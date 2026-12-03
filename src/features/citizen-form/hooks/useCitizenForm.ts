@@ -32,10 +32,15 @@ export function useCitizenForm(
 	onInvalidStep?: (step: number) => void,
 ) {
 	const navigate = useNavigate();
+
 	const { addCitizen, updateCitizen } = useCitizens();
+
 	const [saved, setSaved] = useState(false);
+
 	const [navigationTarget, setNavigationTarget] = useState<string | null>(null);
+
 	const [defaultValues] = useState(() => getCitizenFormDefaults(existing));
+
 	const form = useForm<CitizenFormData>({
 		resolver: zodResolver(citizenFormSchema),
 		defaultValues,
@@ -43,17 +48,21 @@ export function useCitizenForm(
 		reValidateMode: 'onChange',
 		shouldFocusError: true,
 	});
+
 	const stepErrors = getStepErrors(form.formState.errors);
 
 	useEffect(() => {
 		if (!navigationTarget) return;
+
 		const timeoutId = window.setTimeout(() => navigate(navigationTarget), 700);
+
 		return () => window.clearTimeout(timeoutId);
 	}, [navigate, navigationTarget]);
 
 	const save = form.handleSubmit(
 		(data) => {
 			const citizen = createCitizenRecord(data, existing);
+
 			if (existing) updateCitizen(citizen);
 			else addCitizen(citizen);
 			setSaved(true);
@@ -61,6 +70,7 @@ export function useCitizenForm(
 		},
 		(errors) => {
 			const firstInvalidStep = getStepErrors(errors).findIndex(Boolean);
+
 			if (firstInvalidStep !== -1) onInvalidStep?.(firstInvalidStep);
 		},
 	);

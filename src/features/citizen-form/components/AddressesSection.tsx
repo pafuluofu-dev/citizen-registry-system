@@ -9,7 +9,9 @@ import { FormSectionHeader } from './FormSectionHeader';
 
 export function AddressesSection() {
 	const form = useFormContext<CitizenFormData>();
+
 	const addresses = useFieldArray({ control: form.control, name: 'addresses' });
+
 	return (
 		<section>
 			<FormSectionHeader
@@ -47,26 +49,31 @@ export function AddressesSection() {
 							<option>Фактический</option>
 						</Select>
 					</FormField>
+
 					<FormField
 						label='Страна'
 						error={form.formState.errors.addresses?.[index]?.country?.message}>
 						<Input {...form.register(`addresses.${index}.country`)} />
 					</FormField>
+
 					<FormField
 						label='Регион'
 						error={form.formState.errors.addresses?.[index]?.region?.message}>
 						<Input {...form.register(`addresses.${index}.region`)} />
 					</FormField>
+
 					<FormField
 						label='Город'
 						error={form.formState.errors.addresses?.[index]?.city?.message}>
 						<Input {...form.register(`addresses.${index}.city`)} />
 					</FormField>
+
 					<FormField
 						label='Улица'
 						error={form.formState.errors.addresses?.[index]?.street?.message}>
 						<Input {...form.register(`addresses.${index}.street`)} />
 					</FormField>
+
 					<div className='gap-2 grid grid-cols-3'>
 						<FormField
 							label='Дом'
@@ -76,12 +83,14 @@ export function AddressesSection() {
 								{...form.register(`addresses.${index}.house`)}
 							/>
 						</FormField>
+
 						<FormField label='Корпус'>
 							<Input
 								className='font-mono'
 								{...form.register(`addresses.${index}.building`)}
 							/>
 						</FormField>
+
 						<FormField label='Квартира'>
 							<Input
 								className='font-mono'
@@ -89,6 +98,7 @@ export function AddressesSection() {
 							/>
 						</FormField>
 					</div>
+
 					<FormField
 						label='Индекс'
 						error={
@@ -99,6 +109,7 @@ export function AddressesSection() {
 							{...form.register(`addresses.${index}.postalCode`)}
 						/>
 					</FormField>
+
 					<Button
 						type='button'
 						variant='ghost'

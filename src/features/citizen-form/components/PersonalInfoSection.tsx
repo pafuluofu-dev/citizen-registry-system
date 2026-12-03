@@ -9,7 +9,9 @@ export function PersonalInfoSection() {
 		register,
 		formState: { errors },
 	} = useFormContext<CitizenFormData>();
+
 	const fields = errors.personal;
+
 	return (
 		<div className='gap-4 grid md:grid-cols-2 lg:grid-cols-3'>
 			<FormField
@@ -18,18 +20,21 @@ export function PersonalInfoSection() {
 				error={fields?.lastName?.message}>
 				<Input {...register('personal.lastName')} />
 			</FormField>
+
 			<FormField
 				label='Имя'
 				required
 				error={fields?.firstName?.message}>
 				<Input {...register('personal.firstName')} />
 			</FormField>
+
 			<FormField
 				label='Отчество'
 				required
 				error={fields?.middleName?.message}>
 				<Input {...register('personal.middleName')} />
 			</FormField>
+
 			<FormField
 				label='Дата рождения'
 				required
@@ -39,6 +44,7 @@ export function PersonalInfoSection() {
 					{...register('personal.birthDate')}
 				/>
 			</FormField>
+
 			<FormField
 				label='Пол'
 				required>
@@ -47,18 +53,21 @@ export function PersonalInfoSection() {
 					<option>Женский</option>
 				</Select>
 			</FormField>
+
 			<FormField
 				label='Место рождения'
 				required
 				error={fields?.birthPlace?.message}>
 				<Input {...register('personal.birthPlace')} />
 			</FormField>
+
 			<FormField
 				label='Гражданство'
 				required
 				error={fields?.citizenship?.message}>
 				<Input {...register('personal.citizenship')} />
 			</FormField>
+
 			<FormField
 				label='Семейное положение'
 				required>
@@ -69,6 +78,7 @@ export function PersonalInfoSection() {
 					<option>Вдовец / вдова</option>
 				</Select>
 			</FormField>
+
 			<FormField
 				label='Национальность'
 				required

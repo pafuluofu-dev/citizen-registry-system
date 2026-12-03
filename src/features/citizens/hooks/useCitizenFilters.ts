@@ -23,11 +23,14 @@ const initialFilters: CitizenFilterValues = {
 
 export function useCitizenFilters(citizens: Citizen[]) {
 	const [searchParams, setSearchParams] = useSearchParams();
+
 	const queryFromUrl = searchParams.get('q') ?? '';
+
 	const [filters, setFilters] = useState({
 		...initialFilters,
 		query: queryFromUrl,
 	});
+
 	const deferredQuery = useDeferredValue(filters.query);
 
 	useEffect(() => {
@@ -40,8 +43,10 @@ export function useCitizenFilters(citizens: Citizen[]) {
 
 	const filteredCitizens = useMemo(() => {
 		const query = deferredQuery.trim().toLowerCase();
+
 		return citizens.filter((citizen) => {
 			const age = calculateAge(citizen.personal.birthDate);
+
 			const matchesAge =
 				!filters.age ||
 				(filters.age === '18-30' && age >= 18 && age <= 30) ||
@@ -74,12 +79,15 @@ export function useCitizenFilters(citizens: Citizen[]) {
 
 	const updateFilter = (key: keyof CitizenFilterValues, value: string) => {
 		setFilters((current) => ({ ...current, [key]: value }));
+
 		if (key === 'query') {
 			setSearchParams(
 				(current) => {
 					const next = new URLSearchParams(current);
+
 					if (value.trim()) next.set('q', value);
 					else next.delete('q');
+
 					return next;
 				},
 				{ replace: true },
@@ -89,17 +97,20 @@ export function useCitizenFilters(citizens: Citizen[]) {
 
 	const resetFilters = () => {
 		setFilters(initialFilters);
+
 		if (searchParams.has('q')) {
 			setSearchParams(
 				(current) => {
 					const next = new URLSearchParams(current);
 					next.delete('q');
+
 					return next;
 				},
 				{ replace: true },
 			);
 		}
 	};
+
 	const hasFilters = Object.values(filters).some(Boolean);
 
 	return { filters, filteredCitizens, updateFilter, resetFilters, hasFilters };

@@ -9,6 +9,7 @@ import { FormSectionHeader } from './FormSectionHeader';
 
 export function DocumentsContactsSection() {
 	const form = useFormContext<CitizenFormData>();
+
 	const documents = useFieldArray({ control: form.control, name: 'documents' });
 
 	return (
@@ -46,6 +47,7 @@ export function DocumentsContactsSection() {
 							error={form.formState.errors.documents?.[index]?.type?.message}>
 							<Input {...form.register(`documents.${index}.type`)} />
 						</FormField>
+
 						<FormField
 							label='Серия'
 							error={form.formState.errors.documents?.[index]?.series?.message}>
@@ -54,6 +56,7 @@ export function DocumentsContactsSection() {
 								{...form.register(`documents.${index}.series`)}
 							/>
 						</FormField>
+
 						<FormField
 							label='Номер'
 							error={form.formState.errors.documents?.[index]?.number?.message}>
@@ -62,6 +65,7 @@ export function DocumentsContactsSection() {
 								{...form.register(`documents.${index}.number`)}
 							/>
 						</FormField>
+
 						<FormField
 							label='Дата выдачи'
 							error={
@@ -72,12 +76,14 @@ export function DocumentsContactsSection() {
 								{...form.register(`documents.${index}.issueDate`)}
 							/>
 						</FormField>
+
 						<FormField
 							label='Кем выдан'
 							error={form.formState.errors.documents?.[index]?.issuer?.message}
 							className='md:col-span-2'>
 							<Input {...form.register(`documents.${index}.issuer`)} />
 						</FormField>
+
 						<FormField
 							label='Код подразделения'
 							error={
@@ -89,12 +95,14 @@ export function DocumentsContactsSection() {
 								{...form.register(`documents.${index}.departmentCode`)}
 							/>
 						</FormField>
+
 						<FormField label='Срок действия'>
 							<Input
 								type='date'
 								{...form.register(`documents.${index}.expiryDate`)}
 							/>
 						</FormField>
+
 						<Button
 							type='button'
 							variant='ghost'
@@ -113,8 +121,10 @@ export function DocumentsContactsSection() {
 					</p>
 				)}
 			</section>
+
 			<section>
 				<FormSectionHeader title='Контактная информация' />
+
 				<div className='gap-4 grid md:grid-cols-2'>
 					<FormField
 						label='Основной телефон'
@@ -125,12 +135,14 @@ export function DocumentsContactsSection() {
 							{...form.register('contacts.primaryPhone')}
 						/>
 					</FormField>
+
 					<FormField label='Дополнительный телефон'>
 						<Input
 							className='font-mono'
 							{...form.register('contacts.secondaryPhone')}
 						/>
 					</FormField>
+
 					<FormField
 						label='Электронная почта'
 						required
@@ -140,6 +152,7 @@ export function DocumentsContactsSection() {
 							{...form.register('contacts.email')}
 						/>
 					</FormField>
+
 					<FormField label='Предпочтительный способ связи'>
 						<Select {...form.register('contacts.preferredContact')}>
 							<option>Телефон</option>

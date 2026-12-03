@@ -9,8 +9,11 @@ import { FormSectionHeader } from './FormSectionHeader';
 
 export function FamilyEducationSection() {
 	const form = useFormContext<CitizenFormData>();
+
 	const relatives = useFieldArray({ control: form.control, name: 'relatives' });
+
 	const education = useFieldArray({ control: form.control, name: 'education' });
+
 	return (
 		<div className='space-y-6'>
 			<section>
@@ -45,12 +48,14 @@ export function FamilyEducationSection() {
 							}>
 							<Input {...form.register(`relatives.${index}.fullName`)} />
 						</FormField>
+
 						<FormField label='Дата рождения'>
 							<Input
 								type='date'
 								{...form.register(`relatives.${index}.birthDate`)}
 							/>
 						</FormField>
+
 						<FormField
 							label='Родство'
 							error={
@@ -64,12 +69,14 @@ export function FamilyEducationSection() {
 								<option>Иное</option>
 							</Select>
 						</FormField>
+
 						<div className='flex gap-2'>
 							<FormField
 								label='Дополнительно'
 								className='flex-1'>
 								<Input {...form.register(`relatives.${index}.details`)} />
 							</FormField>
+
 							<Button
 								type='button'
 								variant='ghost'
@@ -89,6 +96,7 @@ export function FamilyEducationSection() {
 					</p>
 				)}
 			</section>
+
 			<section>
 				<FormSectionHeader
 					title='Образование'
@@ -127,6 +135,7 @@ export function FamilyEducationSection() {
 								<option>Аспирантура</option>
 							</Select>
 						</FormField>
+
 						<FormField
 							label='Учебное заведение'
 							error={
@@ -134,6 +143,7 @@ export function FamilyEducationSection() {
 							}>
 							<Input {...form.register(`education.${index}.institution`)} />
 						</FormField>
+
 						<FormField
 							label='Специальность'
 							error={
@@ -141,6 +151,7 @@ export function FamilyEducationSection() {
 							}>
 							<Input {...form.register(`education.${index}.specialty`)} />
 						</FormField>
+
 						<FormField
 							label='Квалификация'
 							error={
@@ -148,6 +159,7 @@ export function FamilyEducationSection() {
 							}>
 							<Input {...form.register(`education.${index}.qualification`)} />
 						</FormField>
+
 						<FormField
 							label='Год поступления'
 							error={
@@ -159,6 +171,7 @@ export function FamilyEducationSection() {
 								{...form.register(`education.${index}.enrollmentYear`)}
 							/>
 						</FormField>
+
 						<FormField
 							label='Год окончания'
 							error={
@@ -170,6 +183,7 @@ export function FamilyEducationSection() {
 								{...form.register(`education.${index}.graduationYear`)}
 							/>
 						</FormField>
+
 						<FormField
 							label='Статус обучения'
 							error={form.formState.errors.education?.[index]?.status?.message}>
@@ -179,6 +193,7 @@ export function FamilyEducationSection() {
 								<option>Отчислен</option>
 							</Select>
 						</FormField>
+
 						<Button
 							type='button'
 							variant='ghost'

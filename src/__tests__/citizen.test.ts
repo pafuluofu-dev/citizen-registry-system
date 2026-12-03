@@ -41,6 +41,7 @@ function createValidFormData() {
 	data.education[0]!.qualification = 'Бакалавр';
 	data.education[0]!.enrollmentYear = '2008';
 	data.education[0]!.graduationYear = '2012';
+
 	return data;
 }
 
@@ -66,6 +67,7 @@ test('citizen form schema rejects an empty documents array', () => {
 
 test('generated citizens pass form validation', () => {
 	const citizens = generateCitizens(100);
+
 	const finalCitizens = generateCitizens(50, 99_950);
 
 	assert.equal(
@@ -143,6 +145,7 @@ test('citizen form schema validates identifiers, dates, and employment periods',
 test('citizen record creation preserves existing identity and creation date', () => {
 	const existing = generateCitizens(1)[0];
 	assert.ok(existing);
+
 	const record = createCitizenRecord(createValidFormData(), existing);
 
 	assert.equal(record.id, existing.id);
@@ -154,6 +157,7 @@ test('citizen record creation preserves existing identity and creation date', ()
 
 test('citizen record creation assigns unique IDs to consecutive new records', () => {
 	const firstRecord = createCitizenRecord(createValidFormData());
+
 	const secondRecord = createCitizenRecord(createValidFormData());
 
 	assert.notEqual(firstRecord.id, secondRecord.id);
@@ -178,11 +182,13 @@ test('citizen name and age helpers return formatted values', () => {
 	assert.equal(getCitizenFullName(citizen), 'Иванова Анна Александровна');
 
 	const today = new Date();
+
 	const birthday = new Date(
 		today.getFullYear() - 30,
 		today.getMonth(),
 		today.getDate(),
 	);
+
 	const birthDate = `${birthday.getFullYear()}-${String(birthday.getMonth() + 1).padStart(2, '0')}-${String(birthday.getDate()).padStart(2, '0')}`;
 	assert.equal(calculateAge(birthDate), 30);
 });

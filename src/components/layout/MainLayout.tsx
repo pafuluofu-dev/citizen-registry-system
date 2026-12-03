@@ -15,11 +15,17 @@ const StableOutlet = memo(Outlet);
 
 export function MainLayout() {
 	const [collapsed, setCollapsed] = useState(false);
+
 	const [mobileOpen, setMobileOpen] = useState(false);
+
 	const { pathname } = useLocation();
+
 	const closeMobile = useCallback(() => setMobileOpen(false), []);
+
 	const openMobile = useCallback(() => setMobileOpen(true), []);
+
 	const toggleSidebar = useCallback(() => setCollapsed((value) => !value), []);
+
 	const title =
 		routeTitles.find(({ path }) =>
 			path === '/' ? pathname === '/' : pathname.startsWith(path),
@@ -33,12 +39,14 @@ export function MainLayout() {
 				onCloseMobile={closeMobile}
 				onToggleCollapsed={toggleSidebar}
 			/>
+
 			<div className={collapsed ? 'lg:pl-[76px]' : 'lg:pl-[244px]'}>
 				<Header
 					title={title}
 					onOpenMobile={openMobile}
 					onToggleSidebar={toggleSidebar}
 				/>
+
 				<main className='p-4 sm:p-6 lg:p-8'>
 					<StableOutlet />
 				</main>

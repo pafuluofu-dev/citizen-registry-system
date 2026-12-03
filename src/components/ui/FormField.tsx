@@ -20,9 +20,11 @@ export function FormField({
 	className = '',
 }: Props) {
 	const generatedId = useId();
+
 	const child =
 		isValidElement<Record<string, unknown>>(children) ? children : null;
 	const fieldId = htmlFor ?? generatedId;
+
 	const control =
 		child ?
 			cloneElement(child, {
