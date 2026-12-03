@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import { Link } from 'react-router-dom';
-import { UserRound, UserRoundPlus, Users, VenusAndMars } from 'lucide-react';
+import { Mars, UserRoundPlus, Users, Venus } from 'lucide-react';
 import { PageHeader } from '../components/layout/PageHeader';
 import { useCitizens } from '../context/CitizensContext';
 import { AgeDistributionChart } from '../features/dashboard/components/AgeDistributionChart';
@@ -28,21 +28,21 @@ export const Dashboard = memo(function Dashboard() {
 			value: statistics.total,
 			subtitle: `Активных записей: ${statistics.active}`,
 			icon: Users,
-			tone: 'bg-blue-50 text-[#1E3A8A]',
+			tone: 'bg-amber-50 text-amber-700',
 		},
 		{
 			label: 'Мужчины',
 			value: statistics.male,
 			subtitle: `${malePercent}% от общего реестра`,
-			icon: UserRound,
-			tone: 'bg-teal-50 text-teal-700',
+			icon: Mars,
+			tone: 'bg-blue-50 text-[#1E3A8A]',
 		},
 		{
 			label: 'Женщины',
 			value: statistics.female,
 			subtitle: `${femalePercent}% от общего реестра`,
-			icon: VenusAndMars,
-			tone: 'bg-amber-50 text-amber-700',
+			icon: Venus,
+			tone: 'bg-rose-50 text-rose-600',
 		},
 		{
 			label: 'Новые за месяц',
