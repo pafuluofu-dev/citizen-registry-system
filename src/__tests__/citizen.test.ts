@@ -10,6 +10,8 @@ import {
 	generateCitizensAsync,
 } from '../data/mockCitizens.ts';
 import { calculateAge, getCitizenFullName } from '../utils/citizen.ts';
+import { generateAppeals } from '../data/mockAppeals.ts';
+import { escapeCsvValue } from '../features/citizens/utils/exportCitizensCsv.ts';
 
 function createValidFormData() {
 	const data = getCitizenFormDefaults();
@@ -189,4 +191,46 @@ test('citizen name and age helpers return formatted values', () => {
 	);
 	const birthDate = `${birthday.getFullYear()}-${String(birthday.getMonth() + 1).padStart(2, '0')}-${String(birthday.getDate()).padStart(2, '0')}`;
 	assert.equal(calculateAge(birthDate), 30);
+});
+
+test('appeal generator uses existing citizens and includes deadline variants', () => {
+	const citizens = generateCitizens(48);
+	const appeals = generateAppeals(citizens, 48);
+	const citizenIds = new Set(citizens.map((citizen) => citizen.id));
+
+	assert.equal(appeals.every((appeal) => citizenIds.has(appeal.citizenId)), true);
+
+	const today = new Date();
+	const todayDate = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+
+	assert.equal(appeals.some((appeal) => appeal.dueDate === todayDate), true);
+	assert.equal(appeals.some((appeal) => appeal.dueDate < todayDate), true);
+	assert.equal(appeals.some((appeal) => appeal.dueDate > todayDate), true);
+});
+
+test('deterministic citizen generation covers 100000 records and array end', () => {
+	const citizens = generateCitizens(50, 99_950);
+	assert.equal(citizens.length, 50);
+	assert.equal(citizens[0]?.id, 'REG-109951');
+	assert.equal(citizens.at(-1)?.id, 'REG-110000');
+});
+
+test('CSV escaping protects formulas and quote characters', () => {
+	assert.equal(escapeCsvValue('=SUM(A1:A2)'), '"\'=SUM(A1:A2)"');
+	assert.equal(escapeCsvValue('Привет "город"'), '"Привет ""город"""');
+});
+
+test('calculateAge handles birthday boundaries', () => {
+	const today = new Date();
+	const dateBeforeBirthday = new Date(today.getFullYear() - 30, today.getMonth(), today.getDate());
+	dateBeforeBirthday.setDate(dateBeforeBirthday.getDate() - 1);
+	const dateAtBirthday = new Date(today.getFullYear() - 30, today.getMonth(), today.getDate());
+	const dateAfterBirthday = new Date(today.getFullYear() - 30, today.getMonth(), today.getDate());
+	dateAfterBirthday.setDate(dateAfterBirthday.getDate() + 1);
+	const format = (date: Date) =>
+		`${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+
+	assert.equal(calculateAge(format(dateBeforeBirthday)), 30);
+	assert.equal(calculateAge(format(dateAtBirthday)), 30);
+	assert.equal(calculateAge(format(dateAfterBirthday)), 29);
 });
