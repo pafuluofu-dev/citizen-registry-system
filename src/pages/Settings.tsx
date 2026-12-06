@@ -27,6 +27,7 @@ export function Settings() {
 	const [saved, setSaved] = useState(false);
 	const [settingsError, setSettingsError] = useState<string | null>(null);
 	const [resetDialogOpen, setResetDialogOpen] = useState(false);
+
 	useEffect(
 		() =>
 			subscribeSettings(() => {
@@ -59,6 +60,7 @@ export function Settings() {
 
 	return (
 		<div className='space-y-5'>
+
 			<PageHeader eyebrow='Параметры системы' title='Настройки' />
 
 			<section className='bg-white p-5 border border-slate-200 rounded-xl max-w-2xl'>
@@ -116,7 +118,9 @@ export function Settings() {
 						{settingsError}
 					</p>
 				)}
+
 				<Button type='button' onClick={saveSettings} className='mt-6'>
+
 					{saved && <Check size={16} />}
 					{saved ? 'Параметры сохранены' : 'Сохранить настройки'}
 				</Button>

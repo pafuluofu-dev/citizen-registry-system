@@ -17,6 +17,7 @@ export function CitizenFilters({
 	onChange,
 	onReset,
 }: Props) {
+
 	return (
 		<div className='bg-white p-4 border border-slate-200 rounded-xl'>
 			<div className='flex flex-wrap items-center gap-2'>
@@ -90,6 +91,7 @@ export function CitizenFilters({
 				</Select>
 				{hasFilters && (
 					<Button variant='ghost' onClick={onReset}>
+
 						<X size={15} />
 						Сбросить
 					</Button>

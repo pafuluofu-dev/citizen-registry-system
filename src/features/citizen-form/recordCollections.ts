@@ -3,7 +3,7 @@ export const recordCollections = [
 		name: 'certifications',
 		label: 'Сертификаты и квалификации',
 		fields: [
-			{ name: 'name', label: 'Название' },
+			{ name: 'name', label: 'Название', required: true },
 			{ name: 'issuer', label: 'Кем выдан' },
 			{ name: 'issueDate', label: 'Дата выдачи', type: 'date' },
 			{ name: 'expiryDate', label: 'Действует до', type: 'date' },
@@ -15,7 +15,7 @@ export const recordCollections = [
 		name: 'militaryRecords',
 		label: 'Воинский учёт',
 		fields: [
-			{ name: 'registrationNumber', label: 'Номер учёта' },
+			{ name: 'registrationNumber', label: 'Номер учёта', required: true },
 			{ name: 'commission', label: 'Военкомат' },
 			{ name: 'rank', label: 'Звание' },
 			{ name: 'category', label: 'Категория' },
@@ -33,7 +33,7 @@ export const recordCollections = [
 		name: 'benefitPayments',
 		label: 'Выплаты и пособия',
 		fields: [
-			{ name: 'category', label: 'Категория' },
+			{ name: 'category', label: 'Категория', required: true },
 			{ name: 'type', label: 'Вид выплаты' },
 			{ name: 'amount', label: 'Сумма', type: 'number' },
 			{ name: 'startDate', label: 'Начало', type: 'date' },
@@ -54,7 +54,7 @@ export const recordCollections = [
 		label: 'Налоговые сведения',
 		fields: [
 			{ name: 'year', label: 'Год', type: 'number' },
-			{ name: 'type', label: 'Вид' },
+			{ name: 'type', label: 'Вид', required: true },
 			{ name: 'amount', label: 'Сумма', type: 'number' },
 			{ name: 'status', label: 'Статус' },
 			{ name: 'authority', label: 'Орган' },
@@ -71,7 +71,7 @@ export const recordCollections = [
 		name: 'vehicles',
 		label: 'Транспорт',
 		fields: [
-			{ name: 'type', label: 'Тип' },
+			{ name: 'type', label: 'Тип', required: true },
 			{ name: 'brand', label: 'Марка' },
 			{ name: 'model', label: 'Модель' },
 			{ name: 'registrationNumber', label: 'Госномер' },
@@ -83,7 +83,7 @@ export const recordCollections = [
 		name: 'properties',
 		label: 'Недвижимость',
 		fields: [
-			{ name: 'type', label: 'Тип объекта' },
+			{ name: 'type', label: 'Тип объекта', required: true },
 			{ name: 'address', label: 'Адрес' },
 			{ name: 'cadastralNumber', label: 'Кадастровый номер' },
 			{ name: 'area', label: 'Площадь, м²', type: 'number' },
@@ -101,7 +101,7 @@ export const recordCollections = [
 		name: 'bankAccounts',
 		label: 'Банковские счета',
 		fields: [
-			{ name: 'bankName', label: 'Банк' },
+			{ name: 'bankName', label: 'Банк', required: true },
 			{ name: 'accountNumber', label: 'Счёт' },
 			{ name: 'bik', label: 'БИК' },
 			{ name: 'currency', label: 'Валюта' },
@@ -112,8 +112,7 @@ export const recordCollections = [
 		name: 'medicalRecords',
 		label: 'Медицинские сведения',
 		fields: [
-			{ name: 'type', label: 'Тип записи' },
-			{ name: 'policyNumber', label: 'Полис' },
+			{ name: 'type', label: 'Тип записи', required: true },
 			{ name: 'clinic', label: 'Медицинская организация' },
 			{ name: 'date', label: 'Дата', type: 'date' },
 			{ name: 'result', label: 'Результат' },
@@ -121,7 +120,6 @@ export const recordCollections = [
 		],
 		empty: {
 			type: '',
-			policyNumber: '',
 			clinic: '',
 			date: '',
 			result: '',
@@ -132,7 +130,7 @@ export const recordCollections = [
 		name: 'vaccinations',
 		label: 'Вакцинации',
 		fields: [
-			{ name: 'name', label: 'Вакцина' },
+			{ name: 'name', label: 'Вакцина', required: true },
 			{ name: 'date', label: 'Дата', type: 'date' },
 			{ name: 'dose', label: 'Доза' },
 			{ name: 'clinic', label: 'Место проведения' },
@@ -143,7 +141,7 @@ export const recordCollections = [
 		name: 'awards',
 		label: 'Награды',
 		fields: [
-			{ name: 'name', label: 'Название' },
+			{ name: 'name', label: 'Название', required: true },
 			{ name: 'issuer', label: 'Кем выдана' },
 			{ name: 'date', label: 'Дата', type: 'date' },
 			{ name: 'number', label: 'Номер' },
@@ -154,7 +152,7 @@ export const recordCollections = [
 		name: 'penalties',
 		label: 'Штрафы и взыскания',
 		fields: [
-			{ name: 'type', label: 'Вид' },
+			{ name: 'type', label: 'Вид', required: true },
 			{ name: 'date', label: 'Дата', type: 'date' },
 			{ name: 'authority', label: 'Орган' },
 			{ name: 'status', label: 'Статус' },

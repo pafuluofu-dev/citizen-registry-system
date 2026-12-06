@@ -9,9 +9,14 @@ import {
 	generateCitizens,
 	generateCitizensAsync,
 } from '../data/mockCitizens.ts';
-import { calculateAge, getCitizenFullName } from '../utils/citizen.ts';
+import { calculateAge, getCitizenFullName, getDaysUntilNextBirthday } from '../utils/citizen.ts';
 import { generateAppeals } from '../data/mockAppeals.ts';
 import { escapeCsvValue } from '../features/citizens/utils/exportCitizensCsv.ts';
+import { getNextAppealNumber } from '../utils/appealNumber.ts';
+import { getDisciplineRows } from '../utils/discipline.ts';
+import { parseCitizenStoragePayload } from '../utils/citizenStorage.ts';
+import { mergeSavedWorkTasks } from '../utils/workTasksStorage.ts';
+import { workTasks } from '../data/mockWork.ts';
 
 function createValidFormData() {
 	const data = getCitizenFormDefaults();
@@ -65,6 +70,20 @@ test('citizen form schema rejects an empty documents array', () => {
 	withoutDocuments.documents = [];
 
 	assert.equal(citizenFormSchema.safeParse(withoutDocuments).success, false);
+});
+
+test('citizen form schema rejects an empty row in an additional collection', () => {
+	const data = createValidFormData();
+	data.vehicles.push({
+		id: 'empty-vehicle',
+		type: '',
+		brand: '',
+		model: '',
+		registrationNumber: '',
+		vin: '',
+	});
+
+	assert.equal(citizenFormSchema.safeParse(data).success, false);
 });
 
 test('generated citizens pass form validation', () => {
@@ -153,6 +172,8 @@ test('citizen record creation preserves existing identity and creation date', ()
 	assert.equal(record.additional.createdAt, existing.additional.createdAt);
 	assert.equal(record.personal.lastName, 'Иванова');
 	assert.notEqual(record.additional.updatedAt, '');
+	assert.equal(record.auditLog.length, existing.auditLog.length + 1);
+	assert.equal(record.auditLog.at(-1)?.action, 'Данные обновлены');
 });
 
 test('citizen record creation assigns unique IDs to consecutive new records', () => {
@@ -160,6 +181,7 @@ test('citizen record creation assigns unique IDs to consecutive new records', ()
 	const secondRecord = createCitizenRecord(createValidFormData());
 
 	assert.notEqual(firstRecord.id, secondRecord.id);
+	assert.equal(firstRecord.auditLog[0]?.action, 'Запись создана');
 });
 
 test('chunked citizen generation keeps IDs unique across offsets', async () => {
@@ -191,6 +213,72 @@ test('citizen name and age helpers return formatted values', () => {
 	);
 	const birthDate = `${birthday.getFullYear()}-${String(birthday.getMonth() + 1).padStart(2, '0')}-${String(birthday.getDate()).padStart(2, '0')}`;
 	assert.equal(calculateAge(birthDate), 30);
+});
+
+test('birthday countdown returns calendar days and zero on the birthday', () => {
+	const today = new Date('2026-03-10T12:00:00Z');
+	assert.equal(getDaysUntilNextBirthday('1990-03-10', today), 0);
+	assert.equal(getDaysUntilNextBirthday('1990-03-12', today), 2);
+	assert.equal(getDaysUntilNextBirthday('1990-03-09', today), 364);
+});
+
+test('appeal numbering advances beyond the largest existing suffix', () => {
+	const number = getNextAppealNumber(
+		[{ number: 'ОБР-2026-10008' }, { number: 'ОБР-2026-10002' }],
+		'2026-06-01',
+	);
+	assert.equal(number, 'ОБР-2026-10009');
+});
+
+test('discipline rows count only completions finished by their deadline as on time', () => {
+	const rows = getDisciplineRows([
+		{ assignee: 'Иванова', status: 'Исполнено', completedAt: '2026-06-02', dueDate: '2026-06-03' },
+		{ assignee: 'Иванова', status: 'Исполнено', completedAt: '2026-06-04', dueDate: '2026-06-03' },
+	], '2026-06-05');
+
+	assert.equal(rows[0]?.completed, 2);
+	assert.equal(rows[0]?.onTime, 1);
+	assert.equal(rows[0]?.compliance, 50);
+});
+
+test('citizen storage parser reports invalid records instead of dropping them silently', () => {
+	assert.throws(
+		() => parseCitizenStoragePayload(JSON.stringify([{ id: 7 }])),
+		/не удалось загрузить все записи/i,
+	);
+});
+
+test('citizen storage keeps legacy empty rows loadable for repair in the form', () => {
+	const citizen = generateCitizens(1)[0];
+	assert.ok(citizen);
+	citizen.vehicles.push({
+		id: 'legacy-empty-vehicle',
+		type: '',
+		brand: '',
+		model: '',
+		registrationNumber: '',
+		vin: '',
+	});
+
+	const parsed = parseCitizenStoragePayload(JSON.stringify([citizen]));
+	assert.equal(parsed.length, 1);
+	assert.equal(parsed[0]?.vehicles.at(-1)?.id, 'legacy-empty-vehicle');
+});
+
+test('saved task status does not overwrite the refreshed demo deadline', () => {
+	const [seed] = workTasks;
+	assert.ok(seed);
+	const merged = mergeSavedWorkTasks([seed], [
+		{ ...seed, dueDate: '2000-01-01', status: 'На проверке', onControl: true },
+	]);
+
+	assert.equal(merged[0]?.dueDate, seed.dueDate);
+	assert.equal(merged[0]?.status, 'На проверке');
+	assert.equal(merged[0]?.onControl, true);
+});
+
+test('CSV keeps a Russian phone number free of a leading apostrophe', () => {
+	assert.equal(escapeCsvValue('+7 (999) 123-45-67', true), '"+7 (999) 123-45-67"');
 });
 
 test('appeal generator uses existing citizens and includes deadline variants', () => {

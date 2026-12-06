@@ -35,11 +35,13 @@ export function Citizens() {
 							disabled={!filteredCitizens.length}
 							title={`Экспортировать ${filteredCitizens.length} записей`}
 						>
+
 							<Download size={16} />
 							Экспорт
 						</Button>
 
 						<Link to='/citizens/new' className='ui-primary-button'>
+
 							<Plus size={17} />
 							Добавить гражданина
 						</Link>

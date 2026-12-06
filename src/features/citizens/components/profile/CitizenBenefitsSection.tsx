@@ -6,6 +6,7 @@ export function CitizenBenefitsSection({ citizen }: { citizen: Citizen }) {
 
 	return (
 		<div className='gap-x-8 grid md:grid-cols-2 lg:grid-cols-3'>
+
 			<InfoField label='ИНН' value={benefits.inn} numeric />
 
 			<InfoField label='СНИЛС' value={benefits.snils} numeric />

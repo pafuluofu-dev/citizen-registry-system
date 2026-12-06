@@ -36,6 +36,7 @@ input[type='number'],
 input[type='tel'] {
 	font-family: var(--font-mono);
 }
+
 button {
 	cursor: pointer;
 }

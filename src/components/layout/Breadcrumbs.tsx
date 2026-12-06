@@ -7,6 +7,7 @@ export interface BreadcrumbItem {
 }
 
 export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
+
 	return (
 		<nav
 			aria-label='Навигационная цепочка'
@@ -17,6 +18,7 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
 					key={`${item.label}-${index}`}
 					className='flex items-center gap-1.5'
 				>
+
 					{index > 0 && <ChevronRight size={14} aria-hidden='true' />}
 					{item.to && index < items.length - 1 ? (
 						<Link to={item.to} className='hover:text-slate-800'>

@@ -13,12 +13,14 @@ interface Props {
 }
 
 export function CitizenProfileHeader({ citizen, onDelete, onAvatarChange }: Props) {
+
 	return (
 		<>
 			<Link
 				to='/citizens'
 				className='flex items-center gap-2 font-medium text-slate-500 hover:text-slate-800 text-sm'
 			>
+
 				<ArrowLeft size={16} />К картотеке граждан
 			</Link>
 
@@ -48,6 +50,7 @@ export function CitizenProfileHeader({ citizen, onDelete, onAvatarChange }: Prop
 							to={`/citizens/${citizen.id}/edit`}
 							className='ui-secondary-button'
 						>
+
 							<Pencil size={15} />
 							Редактировать
 						</Link>
@@ -58,6 +61,7 @@ export function CitizenProfileHeader({ citizen, onDelete, onAvatarChange }: Prop
 							className='hover:bg-red-50 border-red-200 text-red-600'
 							onClick={onDelete}
 						>
+
 							<Trash2 size={15} />
 							Удалить
 						</Button>

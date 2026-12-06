@@ -8,6 +8,7 @@ interface Props {
 }
 
 export function PageHeader({ title, eyebrow, description, actions }: Props) {
+
 	return (
 		<div className='flex flex-wrap justify-between items-end gap-3'>
 			<div>

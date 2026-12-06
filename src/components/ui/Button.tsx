@@ -29,6 +29,7 @@ export function Button({
 	children,
 	...props
 }: Props) {
+
 	return (
 		<button
 			{...props}

@@ -34,18 +34,21 @@ function EmploymentFields({
 			<FormField
 				label='Организация'
 				error={formState.errors.employments?.[index]?.organization?.message}>
+
 				<Input {...register(`employments.${index}.organization`)} />
 			</FormField>
 
 			<FormField
 				label='Должность'
 				error={formState.errors.employments?.[index]?.position?.message}>
+
 				<Input {...register(`employments.${index}.position`)} />
 			</FormField>
 
 			<FormField
 				label='Сфера деятельности'
 				error={formState.errors.employments?.[index]?.industry?.message}>
+
 				<Input {...register(`employments.${index}.industry`)} />
 			</FormField>
 
@@ -77,6 +80,7 @@ function EmploymentFields({
 			</FormField>
 
 			<label className='flex items-end gap-2 pb-2 h-10 text-slate-700 text-sm'>
+
 				<Checkbox {...register(currentFieldName)} />
 				Текущее место работы
 			</label>
@@ -87,6 +91,7 @@ function EmploymentFields({
 				aria-label='Удалить место работы'
 				onClick={onRemove}
 				className='self-end text-red-600'>
+
 				<Trash2 size={16} />
 			</Button>
 		</div>
@@ -136,6 +141,7 @@ export function EmploymentAdditionalSection() {
 
 	return (
 		<div>
+
 			<section>
 				<FormSectionHeader
 					title='Места работы'
@@ -155,6 +161,7 @@ export function EmploymentAdditionalSection() {
 									workPhone: '',
 								})
 							}>
+
 							<Plus size={15} />
 							Добавить место работы
 						</Button>
@@ -170,6 +177,7 @@ export function EmploymentAdditionalSection() {
 			</section>
 
 			<div className='gap-4 grid md:grid-cols-2 mt-6'>
+
 				<FormField label='Комментарии'>
 					<Textarea
 						rows={4}
@@ -178,6 +186,7 @@ export function EmploymentAdditionalSection() {
 				</FormField>
 
 				<FormField label='Статус записи'>
+
 					<Select {...form.register('status')}>
 						<option>Активная</option>
 						<option>На проверке</option>
@@ -187,6 +196,7 @@ export function EmploymentAdditionalSection() {
 			</div>
 
 			<section className='mt-6 pt-5 border-slate-100 border-t'>
+
 				<FormSectionHeader title='Дополнительные сведения' />
 
 				<div className='gap-4 grid md:grid-cols-2'>
@@ -338,9 +348,11 @@ export function EmploymentAdditionalSection() {
 			</section>
 
 			<section className='mt-6 pt-5 border-slate-100 border-t'>
+
 				<FormSectionHeader title='Учёт и льготы' />
 
 				<div className='gap-4 grid md:grid-cols-2 lg:grid-cols-3'>
+
 					<FormField label='ИНН'>
 						<Input
 							className='font-mono'
@@ -363,6 +375,7 @@ export function EmploymentAdditionalSection() {
 					</FormField>
 
 					<FormField label='Отношение к воинской обязанности'>
+
 						<Select {...form.register('benefits.militaryStatus')}>
 							<option>Не военнообязанный</option>
 							<option>Военнообязанный</option>
@@ -372,10 +385,12 @@ export function EmploymentAdditionalSection() {
 					</FormField>
 
 					<FormField label='Воинское звание'>
+
 						<Input {...form.register('benefits.militaryRank')} />
 					</FormField>
 
 					<FormField label='Группа инвалидности'>
+
 						<Select {...form.register('benefits.disabilityGroup')}>
 							<option>Нет</option>
 							<option>I группа</option>
@@ -385,6 +400,7 @@ export function EmploymentAdditionalSection() {
 					</FormField>
 
 					<FormField label='Льготная категория'>
+
 						<Select {...form.register('benefits.benefitCategory')}>
 							<option>Нет</option>
 							<option>Ветеран труда</option>
@@ -395,11 +411,13 @@ export function EmploymentAdditionalSection() {
 					</FormField>
 
 					<label className='flex items-center gap-2 text-slate-700 text-sm'>
+
 						<Checkbox {...form.register('benefits.taxDeduction')} />
 						Право на налоговый вычет
 					</label>
 
 					<label className='flex items-center gap-2 text-slate-700 text-sm'>
+
 						<Checkbox {...form.register('benefits.pensioner')} />
 						Пенсионный статус
 					</label>

@@ -4,6 +4,7 @@ import type { Citizen } from '../../../types/citizen';
 import { getCitizenFullName } from '../../../utils/citizen';
 
 export function RecentCitizens({ citizens }: { citizens: Citizen[] }) {
+
 	return (
 		<section className='bg-white border border-slate-200 rounded-xl overflow-hidden'>
 			<div className='flex justify-between items-center px-5 py-4 border-slate-100 border-b'>
@@ -25,6 +26,7 @@ export function RecentCitizens({ citizens }: { citizens: Citizen[] }) {
 					В картотеке пока нет записей.
 				</p>
 			:	<div className='overflow-x-auto'>
+
 					<table className='w-full text-sm text-left'>
 						<thead className='bg-slate-50 text-slate-400 text-xs uppercase'>
 							<tr>
@@ -57,6 +59,7 @@ export function RecentCitizens({ citizens }: { citizens: Citizen[] }) {
 									</td>
 
 									<td className='px-5 py-3'>
+
 										<CitizenStatusBadge status={citizen.status} />
 									</td>
 								</tr>

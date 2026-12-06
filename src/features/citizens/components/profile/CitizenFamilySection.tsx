@@ -2,6 +2,7 @@ import type { Citizen } from '../../../../types/citizen';
 import { InfoField } from './InfoField';
 
 export function CitizenFamilySection({ citizen }: { citizen: Citizen }) {
+
 	return (
 		<div>
 			<div className='mb-4'>
@@ -16,6 +17,7 @@ export function CitizenFamilySection({ citizen }: { citizen: Citizen }) {
 						key={member.id}
 						className='gap-x-8 grid md:grid-cols-2 p-4 border border-slate-100 rounded-lg'
 					>
+
 						<InfoField label='ФИО' value={member.fullName} />
 
 						<InfoField label='Дата рождения' value={member.birthDate} numeric />

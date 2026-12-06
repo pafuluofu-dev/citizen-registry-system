@@ -116,6 +116,7 @@ export function Modal({
 						aria-label='Закрыть'
 						className='hover:bg-slate-100 p-1 rounded-md text-slate-400'
 					>
+
 						<X size={18} />
 					</button>
 				</div>

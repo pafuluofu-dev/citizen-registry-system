@@ -9,6 +9,7 @@ interface Props {
 }
 
 export function StatCard({ label, value, subtitle, icon: Icon, tone }: Props) {
+
 	return (
 		<section className='bg-white shadow-[0_1px_2px_rgba(15,23,42,0.03)] p-5 border border-slate-200/90 rounded-xl'>
 			<div className='flex justify-between items-start'>

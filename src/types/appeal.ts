@@ -10,6 +10,7 @@ export type AppealStatus =
 	| 'В работе'
 	| 'На согласовании'
 	| 'Исполнено';
+
 export type AppealPriority = 'Обычный' | 'Высокий' | 'Срочный';
 
 export interface AppealFile {

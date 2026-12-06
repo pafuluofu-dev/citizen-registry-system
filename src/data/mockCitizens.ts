@@ -392,7 +392,6 @@ export function generateCitizens(count = 48, offset = 0): Citizen[] {
 				maritalStatus: pick(random, maritalStatuses),
 				nationality: pick(random, nationalities),
 				bloodGroup: pick(random, ['I(0)+', 'II(A)+', 'III(B)+', 'IV(AB)+']),
-				omsNumber: String(1000000000000000 + recordIndex),
 				registrationPlace: address.city,
 				residencePlace: address.city,
 				emergencyContactName: relatives[0]?.fullName ?? 'Не указан',
@@ -414,7 +413,7 @@ export function generateCitizens(count = 48, offset = 0): Citizen[] {
 					: {
 						id: `doc-${recordIndex}-1`,
 						type: random() > 0.55 ? 'Заграничный паспорт иностранного гражданина' : 'Вид на жительство',
-						series: random().toString().slice(2, 6).padStart(4, '0'),
+						series: String(Math.floor(random() * 10000)).padStart(4, '0'),
 						number: String(100000 + ((recordIndex * 37) % 900000)),
 						issueDate: `${birthYear + 14}-08-15`,
 						issuer: `Миграционная служба Российской Федерации`,
@@ -491,7 +490,6 @@ export function generateCitizens(count = 48, offset = 0): Citizen[] {
 			medicalRecords: [{
 				id: `medical-${recordIndex}-1`,
 				type: 'Диспансеризация',
-				policyNumber: String(1000000000000000 + recordIndex),
 				clinic: 'Городская поликлиника',
 				date: '2026-03-15',
 				result: 'Признаки патологии не выявлены',

@@ -1,7 +1,7 @@
-/* oxlint-disable react/only-export-components */
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { z } from 'zod';
 import { generateAppeals } from '../data/mockAppeals';
+import { getNextAppealNumber } from '../utils/appealNumber';
 import type { Appeal } from '../types/appeal';
 import type { Citizen } from '../types/citizen';
 import { getLocalDateString } from '../utils/citizen';
@@ -50,25 +50,20 @@ interface Props {
 
 export function AppealsProvider({ children, citizens }: Props) {
 	const [appeals, setAppeals] = useState<Appeal[]>(() => readAppeals(citizens));
-	const citizenIds = useMemo(() => new Set(citizens.map((citizen) => citizen.id)), [citizens]);
-	const visibleAppeals = useMemo(
-		() => appeals.filter((appeal) => citizenIds.has(appeal.citizenId)),
-		[appeals, citizenIds],
-	);
+
 	useEffect(() => {
 		try {
-			window.localStorage.setItem(appealsStorageKey, JSON.stringify(visibleAppeals));
+			window.localStorage.setItem(appealsStorageKey, JSON.stringify(appeals));
 		} catch {}
-	}, [visibleAppeals]);
+	}, [appeals]);
 
 	const createAppeal = useCallback((input: Omit<Appeal, 'id' | 'number' | 'createdAt' | 'completedAt' | 'registrar' | 'assignee' | 'onControl' | 'files' | 'history'>) => {
 		setAppeals((current) => {
-			const recordIndex = current.length;
 			const createdAt = getLocalDateString();
 			const appeal: Appeal = {
 				...input,
 				id: `appeal-new-${Date.now()}`,
-				number: `ОБР-2026-${String(10001 + recordIndex)}`,
+				number: getNextAppealNumber(current, createdAt),
 				createdAt,
 				completedAt: null,
 				registrar: 'Гаврилова Н.А.',
@@ -89,6 +84,7 @@ export function AppealsProvider({ children, citizens }: Props) {
 
 	const addHistory = useCallback((appeal: Appeal, action: string, comment: string): Appeal => {
 		const date = getLocalDateString();
+
 		return {
 			...appeal,
 			history: [
@@ -135,8 +131,8 @@ export function AppealsProvider({ children, citizens }: Props) {
 	}, [addHistory]);
 
 	const value = useMemo(
-		() => ({ appeals: visibleAppeals, createAppeal, updateStatus, toggleControl }),
-		[visibleAppeals, createAppeal, updateStatus, toggleControl],
+		() => ({ appeals, createAppeal, updateStatus, toggleControl }),
+		[appeals, createAppeal, updateStatus, toggleControl],
 	);
 
 	return <AppealsContext.Provider value={value}>{children}</AppealsContext.Provider>;

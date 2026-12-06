@@ -15,6 +15,7 @@ interface MonthCount {
 }
 
 export function RegistrationChart({ data }: { data: MonthCount[] }) {
+
 	return (
 		<ChartCard
 			title='Регистрации граждан'

@@ -2,6 +2,7 @@ import type { Citizen } from '../../../../types/citizen';
 import { InfoField } from './InfoField';
 
 export function CitizenEducationSection({ citizen }: { citizen: Citizen }) {
+
 	return (
 		<div className='space-y-3'>
 			{citizen.education.map((item) => (
@@ -9,6 +10,7 @@ export function CitizenEducationSection({ citizen }: { citizen: Citizen }) {
 					key={item.id}
 					className='gap-x-8 grid md:grid-cols-2 lg:grid-cols-3 p-4 border border-slate-100 rounded-lg'
 				>
+
 					<InfoField label='Уровень образования' value={item.level} />
 
 					<InfoField label='Учебное заведение' value={item.institution} />

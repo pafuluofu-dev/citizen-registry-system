@@ -20,6 +20,7 @@ import { chartPalette } from '../features/dashboard/constants/chartPalette';
 import { useAppeals } from '../context/AppealsContext';
 import { Tabs } from '../components/ui/Tabs';
 import { getLocalDateString } from '../utils/citizen';
+import { getDisciplineRows } from '../utils/discipline';
 
 function getPeriodStartDate(period: string) {
 	const now = new Date();
@@ -39,31 +40,7 @@ export function Analytics() {
 	const [period, setPeriod] = useState('За год');
 	const [report, setReport] = useState('citizens');
 	const today = getLocalDateString();
-	const disciplineData = useMemo(() => {
-		const names = [...new Set(appeals.map((appeal) => appeal.assignee))];
-		return names.map((name) => {
-			const assigned = appeals.filter((appeal) => appeal.assignee === name);
-			const completed = assigned.filter(
-				(appeal) => appeal.status === 'Исполнено',
-			).length;
-			const inWork = assigned.filter(
-				(appeal) => appeal.status === 'В работе',
-			).length;
-			const onTime = assigned.filter(
-				(appeal) =>
-					appeal.completedAt !== null && appeal.completedAt <= appeal.dueDate,
-			).length;
-			const dueToday = assigned.filter(
-				(appeal) => appeal.dueDate === today && appeal.status !== 'Исполнено',
-			).length;
-			const overdue = assigned.filter(
-				(appeal) => appeal.dueDate < today && appeal.status !== 'Исполнено',
-			).length;
-			const compliance =
-				completed === 0 ? 0 : Math.round((onTime / completed) * 100);
-			return { name, inWork, onTime, dueToday, overdue, compliance, completed };
-		});
-	}, [appeals, today]);
+	const disciplineData = useMemo(() => getDisciplineRows(appeals, today), [appeals, today]);
 	const periodCitizens = useMemo(() => {
 		if (period === 'За всё время') return citizens;
 
@@ -109,7 +86,7 @@ export function Analytics() {
 			<PageHeader
 				eyebrow='Отчётность'
 				title='Аналитика'
-				actions={
+				actions={report === 'citizens' ? (
 					<Select
 						value={period}
 						onChange={(event) => setPeriod(event.target.value)}>
@@ -118,7 +95,7 @@ export function Analytics() {
 						<option>За год</option>
 						<option>За всё время</option>
 					</Select>
-				}
+				) : undefined}
 			/>
 
 			<Tabs
@@ -131,6 +108,7 @@ export function Analytics() {
 				{report === 'discipline' ?
 					<div className='space-y-5'>
 						<div className='bg-white border border-slate-200 rounded-xl overflow-x-auto'>
+
 							<table className='w-full text-sm text-left'>
 								<thead className='bg-slate-50 text-slate-500 text-xs uppercase'>
 									<tr>
@@ -162,6 +140,7 @@ export function Analytics() {
 								</tbody>
 							</table>
 						</div>
+
 						<ChartCard title='Исполнено и в срок'>
 							<div className='mt-5 h-72'>
 								<ResponsiveContainer
@@ -185,7 +164,9 @@ export function Analytics() {
 											axisLine={false}
 											tickLine={false}
 										/>
+
 										<Tooltip />
+
 										<Legend />
 										<Bar
 											dataKey='completed'
@@ -209,11 +190,13 @@ export function Analytics() {
 
 			{report === 'citizens' && (
 				<div className='gap-6 grid lg:grid-cols-2'>
+
 					<ChartCard title='Распределение по полу'>
 						<div className='mt-5 h-72'>
 							<ResponsiveContainer
 								width='100%'
 								height='100%'>
+
 								<PieChart>
 									<Pie
 										data={genderData}

@@ -7,6 +7,7 @@ interface Props {
 }
 
 export function Pagination({ page, pageCount, onPageChange }: Props) {
+
 	return (
 		<div className='flex items-center gap-2'>
 			<Button

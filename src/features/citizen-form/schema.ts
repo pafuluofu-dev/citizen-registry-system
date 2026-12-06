@@ -19,7 +19,6 @@ export const citizenFormSchema = z.object({
 		maritalStatus: z.string().min(1, 'Укажите семейное положение'),
 		nationality: z.string().trim().min(2, 'Укажите национальность'),
 		bloodGroup: z.string().optional(),
-		omsNumber: z.string().optional(),
 		registrationPlace: z.string().optional(),
 		residencePlace: z.string().optional(),
 		emergencyContactName: z.string().optional(),
@@ -140,7 +139,7 @@ export const citizenFormSchema = z.object({
 	certifications: z.array(
 		z.object({
 			id: z.string(),
-			name: z.string(),
+			name: z.string().trim().min(1, 'Укажите название сертификата'),
 			issuer: z.string(),
 			issueDate: z.string(),
 			expiryDate: z.string(),
@@ -150,7 +149,7 @@ export const citizenFormSchema = z.object({
 	militaryRecords: z.array(
 		z.object({
 			id: z.string(),
-			registrationNumber: z.string(),
+			registrationNumber: z.string().trim().min(1, 'Укажите номер учёта'),
 			commission: z.string(),
 			rank: z.string(),
 			category: z.string(),
@@ -160,7 +159,7 @@ export const citizenFormSchema = z.object({
 	benefitPayments: z.array(
 		z.object({
 			id: z.string(),
-			category: z.string(),
+			category: z.string().trim().min(1, 'Укажите категорию выплаты'),
 			type: z.string(),
 			amount: z.number(),
 			startDate: z.string(),
@@ -172,7 +171,7 @@ export const citizenFormSchema = z.object({
 		z.object({
 			id: z.string(),
 			year: z.number(),
-			type: z.string(),
+			type: z.string().trim().min(1, 'Укажите вид налоговой записи'),
 			amount: z.number(),
 			status: z.string(),
 			authority: z.string(),
@@ -181,7 +180,7 @@ export const citizenFormSchema = z.object({
 	vehicles: z.array(
 		z.object({
 			id: z.string(),
-			type: z.string(),
+			type: z.string().trim().min(1, 'Укажите тип транспорта'),
 			brand: z.string(),
 			model: z.string(),
 			registrationNumber: z.string(),
@@ -191,7 +190,7 @@ export const citizenFormSchema = z.object({
 	properties: z.array(
 		z.object({
 			id: z.string(),
-			type: z.string(),
+			type: z.string().trim().min(1, 'Укажите тип объекта'),
 			address: z.string(),
 			cadastralNumber: z.string(),
 			area: z.number(),
@@ -201,7 +200,7 @@ export const citizenFormSchema = z.object({
 	bankAccounts: z.array(
 		z.object({
 			id: z.string(),
-			bankName: z.string(),
+			bankName: z.string().trim().min(1, 'Укажите банк'),
 			accountNumber: z.string(),
 			bik: z.string(),
 			currency: z.string(),
@@ -210,8 +209,7 @@ export const citizenFormSchema = z.object({
 	medicalRecords: z.array(
 		z.object({
 			id: z.string(),
-			type: z.string(),
-			policyNumber: z.string(),
+			type: z.string().trim().min(1, 'Укажите тип медицинской записи'),
 			clinic: z.string(),
 			date: z.string(),
 			result: z.string(),
@@ -221,7 +219,7 @@ export const citizenFormSchema = z.object({
 	vaccinations: z.array(
 		z.object({
 			id: z.string(),
-			name: z.string(),
+			name: z.string().trim().min(1, 'Укажите название вакцины'),
 			date: z.string(),
 			dose: z.string(),
 			clinic: z.string(),
@@ -230,7 +228,7 @@ export const citizenFormSchema = z.object({
 	awards: z.array(
 		z.object({
 			id: z.string(),
-			name: z.string(),
+			name: z.string().trim().min(1, 'Укажите название награды'),
 			issuer: z.string(),
 			date: z.string(),
 			number: z.string(),
@@ -239,7 +237,7 @@ export const citizenFormSchema = z.object({
 	penalties: z.array(
 		z.object({
 			id: z.string(),
-			type: z.string(),
+			type: z.string().trim().min(1, 'Укажите вид взыскания'),
 			date: z.string(),
 			authority: z.string(),
 			status: z.string(),
@@ -305,6 +303,7 @@ export function getCitizenFormDefaults(citizen?: Citizen): CitizenFormData {
 	const today = getLocalDateString();
 
 	if (citizen) {
+
 		return {
 			avatarUrl: citizen.avatarUrl,
 			personal: citizen.personal,
@@ -356,7 +355,6 @@ export function getCitizenFormDefaults(citizen?: Citizen): CitizenFormData {
 			maritalStatus: 'Не женат / не замужем',
 			nationality: '',
 			bloodGroup: '',
-			omsNumber: '',
 			registrationPlace: '',
 			residencePlace: '',
 			emergencyContactName: '',

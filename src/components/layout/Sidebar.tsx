@@ -1,5 +1,5 @@
 import { memo, useEffect } from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import {
 	ChartNoAxesCombined,
 	ChevronLeft,
@@ -54,6 +54,9 @@ export const Sidebar = memo(function Sidebar({
 	onCloseMobile,
 	onToggleCollapsed,
 }: Props) {
+	const { pathname } = useLocation();
+	const citizenDetailRoute = pathname.startsWith('/citizens/') && pathname !== '/citizens/new';
+
 	useEffect(() => {
 		if (!mobileOpen) return;
 
@@ -114,10 +117,13 @@ export const Sidebar = memo(function Sidebar({
 										onClick={onCloseMobile}
 										aria-label={label}
 										title={label}
-										className={({ isActive }) =>
-											`flex h-11 items-center border-l-2 rounded-lg text-sm font-medium transition-colors ${collapsed ? 'justify-center px-0' : 'gap-3 px-3'} ${isActive ? 'border-[#3B82F6] bg-[#1E40AF]/25 text-[#93C5FD]' : 'border-transparent text-slate-300 hover:bg-slate-700 hover:text-white'}`
+										className={({ isActive }) => {
+											const active = isActive || (to === '/citizens' && citizenDetailRoute);
+											return `flex h-11 items-center border-l-2 rounded-lg text-sm font-medium transition-colors ${collapsed ? 'justify-center px-0' : 'gap-3 px-3'} ${active ? 'border-[#3B82F6] bg-[#1E40AF]/25 text-[#93C5FD]' : 'border-transparent text-slate-300 hover:bg-slate-700 hover:text-white'}`;
+										}
 										}
 									>
+
 										<Icon size={19} strokeWidth={1.8} />
 										{!collapsed && <span>{label}</span>}
 									</NavLink>

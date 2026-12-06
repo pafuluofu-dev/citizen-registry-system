@@ -13,11 +13,13 @@ import { useAppeals } from '../context/AppealsContext';
 import { calculateAge, getCitizenFullName, getDaysUntilNextBirthday, getLocalDateString } from '../utils/citizen';
 import { mockNews, type PortalNews } from '../data/mockNews';
 import { Modal } from '../components/ui/Modal';
+import { readWorkTasks } from '../utils/workTasksStorage';
 
 export function Dashboard() {
 	const { citizens } = useCitizens();
 	const { appeals } = useAppeals();
 	const [selectedNews, setSelectedNews] = useState<PortalNews | null>(null);
+	const [tasks] = useState(readWorkTasks);
 	const { statistics, ageData, educationData, maritalData, recent, monthly } =
 		useDashboardData(citizens);
 	const malePercent = statistics.total
@@ -47,6 +49,10 @@ export function Dashboard() {
 		overdue: appeals.filter((appeal) => appeal.dueDate < todayDate && appeal.status !== 'Исполнено').length,
 		control: appeals.filter((appeal) => appeal.onControl).length,
 	};
+	const activeTasks = tasks
+		.filter((task) => task.status !== 'Выполнена')
+		.sort((a, b) => a.dueDate.localeCompare(b.dueDate));
+	const tasksDueToday = activeTasks.filter((task) => task.dueDate === todayDate).length;
 	const statCards = [
 		{
 			label: 'Всего граждан',
@@ -97,30 +103,63 @@ export function Dashboard() {
 			</div>
 
 			<div className='gap-6 grid lg:grid-cols-2'>
+
 				<section className='bg-white p-5 border border-slate-200 rounded-xl'>
-					<h2 className='font-semibold text-slate-900'>Мои задания и обращения</h2>
-					<div className='gap-3 grid sm:grid-cols-2 mt-4'>
-						<Link to='/applications?status=Новое' className='p-4 border border-slate-200 rounded-lg'>
-							<p className='text-slate-500 text-xs'>Новые</p>
-							<p className='mt-1 font-bold text-slate-900 text-2xl'>{appealCounters.new}</p>
+					<h2 className='font-semibold text-slate-900'>Задания и обращения</h2>
+					<div className='mt-4'>
+						<h3 className='mb-2 font-medium text-slate-600 text-sm'>Обращения</h3>
+						<div className='gap-3 grid sm:grid-cols-2'>
+
+							<Link to='/applications?status=Новое' className='bg-emerald-50 p-4 border border-emerald-200 rounded-lg'>
+								<p className='text-emerald-800 text-xs'>Новые обращения</p>
+								<p className='mt-1 font-bold text-emerald-800 text-2xl'>{appealCounters.new}</p>
+							</Link>
+
+							<Link to='/applications?due=today' className='bg-amber-50 p-4 border border-amber-200 rounded-lg'>
+								<p className='text-amber-800 text-xs'>Обращения на сегодня</p>
+								<p className='mt-1 font-bold text-amber-900 text-2xl'>{appealCounters.today}</p>
+							</Link>
+
+							<Link to='/applications?overdue=true' className='bg-rose-50 p-4 border border-rose-200 rounded-lg'>
+								<p className='text-rose-800 text-xs'>Просроченные обращения</p>
+								<p className='mt-1 font-bold text-rose-900 text-2xl'>{appealCounters.overdue}</p>
+							</Link>
+
+							<Link to='/applications?control=true' className='bg-violet-50 p-4 border border-violet-200 rounded-lg'>
+								<p className='text-violet-800 text-xs'>Обращения на контроле</p>
+								<p className='mt-1 font-bold text-violet-900 text-2xl'>{appealCounters.control}</p>
+							</Link>
+						</div>
+					</div>
+					<div className='mt-5 pt-4 border-slate-100 border-t'>
+						<div className='flex justify-between items-center mb-2'>
+							<h3 className='font-medium text-slate-600 text-sm'>Задачи</h3>
+
+							<Link to='/work' className='text-[#1E3A8A] text-xs hover:underline'>Все задачи</Link>
+						</div>
+
+						<Link to='/work' className='flex justify-between items-center gap-3 bg-sky-50 px-4 py-3 border border-sky-200 rounded-lg'>
+							<span className='text-sky-900 text-sm'>Задачи со сроком сегодня</span>
+							<span className='font-bold text-sky-900 text-xl'>{tasksDueToday}</span>
 						</Link>
-						<Link to='/applications?due=today' className='bg-amber-50 p-4 border border-amber-200 rounded-lg'>
-							<p className='text-amber-800 text-xs'>На сегодня</p>
-							<p className='mt-1 font-bold text-amber-900 text-2xl'>{appealCounters.today}</p>
-						</Link>
-						<Link to='/applications?overdue=true' className='bg-red-50 p-4 border border-red-200 rounded-lg'>
-							<p className='text-red-800 text-xs'>Просроченные</p>
-							<p className='mt-1 font-bold text-red-900 text-2xl'>{appealCounters.overdue}</p>
-						</Link>
-						<Link to='/applications?control=true' className='p-4 border border-slate-200 rounded-lg'>
-							<p className='text-slate-500 text-xs'>На контроле</p>
-							<p className='mt-1 font-bold text-slate-900 text-2xl'>{appealCounters.control}</p>
-						</Link>
+						{activeTasks.length > 0 && (
+							<div className='mt-2 divide-y divide-slate-100'>
+								{activeTasks.slice(0, 3).map((task) => (
+									<Link key={task.id} to='/work' className='flex justify-between gap-3 py-2 text-sm'>
+										<span className='text-slate-700'>{task.name}</span>
+										<span className={`shrink-0 ${task.dueDate < todayDate ? 'text-red-700' : task.dueDate === todayDate ? 'text-amber-800' : 'text-slate-500'}`}>
+											{task.dueDate < todayDate ? 'Просрочена' : task.dueDate === todayDate ? 'Сегодня' : task.dueDate}
+										</span>
+									</Link>
+								))}
+							</div>
+						)}
 					</div>
 				</section>
 
 				<section className='bg-white p-5 border border-slate-200 rounded-xl'>
 					<div className='flex items-center gap-2'>
+
 						<Cake size={18} className='text-[#1E3A8A]' />
 						<h2 className='font-semibold text-slate-900'>Ближайшие дни рождения</h2>
 					</div>
@@ -161,12 +200,14 @@ export function Dashboard() {
 			</section>
 
 			<div className='gap-6 grid xl:grid-cols-[minmax(0,1.7fr)_minmax(280px,1fr)]'>
+
 				<RegistrationChart data={monthly} />
 
 				<AgeDistributionChart data={ageData} />
 			</div>
 
 			<div className='gap-6 grid md:grid-cols-2'>
+
 				<DistributionChart title='Уровень образования' data={educationData} />
 
 				<DistributionChart

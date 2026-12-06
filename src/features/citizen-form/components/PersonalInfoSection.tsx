@@ -45,6 +45,7 @@ export function PersonalInfoSection() {
 				label='Фамилия'
 				required
 				error={fields?.lastName?.message}>
+
 				<Input {...register('personal.lastName')} />
 			</FormField>
 
@@ -52,6 +53,7 @@ export function PersonalInfoSection() {
 				label='Имя'
 				required
 				error={fields?.firstName?.message}>
+
 				<Input {...register('personal.firstName')} />
 			</FormField>
 
@@ -59,6 +61,7 @@ export function PersonalInfoSection() {
 				label='Отчество'
 				required
 				error={fields?.middleName?.message}>
+
 				<Input {...register('personal.middleName')} />
 			</FormField>
 
@@ -75,6 +78,7 @@ export function PersonalInfoSection() {
 			<FormField
 				label='Пол'
 				required>
+
 				<Select {...register('personal.gender')}>
 					<option>Мужской</option>
 					<option>Женский</option>
@@ -85,6 +89,7 @@ export function PersonalInfoSection() {
 				label='Место рождения'
 				required
 				error={fields?.birthPlace?.message}>
+
 				<Input {...register('personal.birthPlace')} />
 			</FormField>
 
@@ -92,12 +97,14 @@ export function PersonalInfoSection() {
 				label='Гражданство'
 				required
 				error={fields?.citizenship?.message}>
+
 				<Input {...register('personal.citizenship')} />
 			</FormField>
 
 			<FormField
 				label='Семейное положение'
 				required>
+
 				<Select {...register('personal.maritalStatus')}>
 					<option>Не женат / не замужем</option>
 					<option>Женат / замужем</option>
@@ -110,33 +117,38 @@ export function PersonalInfoSection() {
 				label='Национальность'
 				required
 				error={fields?.nationality?.message}>
+
 				<Input {...register('personal.nationality')} />
 			</FormField>
 			<div className='md:col-span-2 lg:col-span-3 mt-2 pt-4 border-slate-100 border-t'>
+
 				<FormSectionHeader title='Дополнительные контактные сведения' />
 			</div>
+
 			<FormField label='Группа крови'>
+
 				<Input {...register('personal.bloodGroup')} />
 			</FormField>
-			<FormField label='Полис ОМС'>
-				<Input
-					className='font-mono'
-					{...register('personal.omsNumber')}
-				/>
-			</FormField>
+
 			<FormField label='Телефон экстренного контакта'>
 				<Input
 					className='font-mono'
 					{...register('personal.emergencyContactPhone')}
 				/>
 			</FormField>
+
 			<FormField label='Экстренный контакт'>
+
 				<Input {...register('personal.emergencyContactName')} />
 			</FormField>
+
 			<FormField label='Адрес регистрации'>
+
 				<Input {...register('personal.registrationPlace')} />
 			</FormField>
+
 			<FormField label='Адрес проживания'>
+
 				<Input {...register('personal.residencePlace')} />
 			</FormField>
 			<div className='md:col-span-2 lg:col-span-3'>

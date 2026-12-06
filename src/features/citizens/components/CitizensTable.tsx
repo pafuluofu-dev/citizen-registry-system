@@ -11,6 +11,7 @@ import {
 	useTable,
 	type ColumnDef,
 	type ColumnVisibilityState,
+	type Row,
 	type SortingState,
 } from '@tanstack/react-table';
 import { ConfirmDialog } from '../../../components/ui/ConfirmDialog';
@@ -31,6 +32,56 @@ const tableFeaturesForCitizens = tableFeatures({
 	sortFns: { basic: sortFn_basic },
 });
 
+const hiddenByDefault: ColumnVisibilityState = {
+	phone: false,
+	email: false,
+	inn: false,
+	snils: false,
+	city: false,
+	employer: false,
+};
+
+interface VirtualCitizenRowProps {
+	row: Row<typeof tableFeaturesForCitizens, Citizen>;
+	ariaRowIndex: number;
+	height: number;
+	top: number;
+	tableWidth: number;
+	columnTemplate: string;
+}
+
+const VirtualCitizenRow = memo(function VirtualCitizenRow({
+	row,
+	ariaRowIndex,
+	height,
+	top,
+	tableWidth,
+	columnTemplate,
+}: VirtualCitizenRowProps) {
+
+	return (
+		<div
+			role='row'
+			aria-rowindex={ariaRowIndex}
+			className='left-0 absolute grid bg-white hover:bg-slate-50 border-slate-100 border-b'
+			style={{
+				height: `${height}px`,
+				top,
+				width: tableWidth,
+				gridTemplateColumns: columnTemplate,
+			}}>
+			{row.getAllCells().map((cell) => (
+				<div
+					key={cell.id}
+					role='gridcell'
+					className='flex items-center px-3 min-w-0 overflow-hidden'>
+					{flexRender(cell.column.columnDef.cell, cell.getContext())}
+				</div>
+			))}
+		</div>
+	);
+});
+
 interface Props {
 	citizens: Citizen[];
 	totalCount: number;
@@ -46,12 +97,15 @@ export const CitizensTable = memo(function CitizensTable({
 }: Props) {
 	const [sorting, setSorting] = useState<SortingState>([]);
 	const [columnMenuOpen, setColumnMenuOpen] = useState(false);
+	const [columnStorageError, setColumnStorageError] = useState('');
 	const [columnVisibility, setColumnVisibility] = useState<ColumnVisibilityState>(() => {
 		try {
 			const saved = window.localStorage.getItem('registry-citizen-columns');
-			return saved ? JSON.parse(saved) as ColumnVisibilityState : {};
+			return saved
+				? { ...hiddenByDefault, ...JSON.parse(saved) as ColumnVisibilityState }
+				: hiddenByDefault;
 		} catch {
-			return {};
+			return hiddenByDefault;
 		}
 	});
 	const [page, setPage] = useState(1);
@@ -59,8 +113,14 @@ export const CitizensTable = memo(function CitizensTable({
 	const [deleteId, setDeleteId] = useState<string | null>(null);
 
 	useEffect(() => setPage(1), [citizens]);
+
 	useEffect(() => {
-		window.localStorage.setItem('registry-citizen-columns', JSON.stringify(columnVisibility));
+		try {
+			window.localStorage.setItem('registry-citizen-columns', JSON.stringify(columnVisibility));
+			setColumnStorageError('');
+		} catch {
+			setColumnStorageError('Настройки колонок не удалось сохранить в этом браузере.');
+		}
 	}, [columnVisibility]);
 
 	useEffect(() => {
@@ -132,6 +192,42 @@ export const CitizensTable = memo(function CitizensTable({
 				header: 'Гражданство',
 				accessorFn: (row) => row.personal.citizenship,
 				size: 180,
+			},
+			{
+				id: 'phone',
+				header: 'Телефон',
+				accessorFn: (row) => row.contacts.primaryPhone,
+				size: 160,
+			},
+			{
+				id: 'email',
+				header: 'Email',
+				accessorFn: (row) => row.contacts.email,
+				size: 220,
+			},
+			{
+				id: 'inn',
+				header: 'ИНН',
+				accessorFn: (row) => row.benefits.inn,
+				size: 150,
+			},
+			{
+				id: 'snils',
+				header: 'СНИЛС',
+				accessorFn: (row) => row.benefits.snils,
+				size: 160,
+			},
+			{
+				id: 'city',
+				header: 'Город',
+				accessorFn: (row) => row.addresses.find((address) => address.type === 'Регистрация')?.city ?? '',
+				size: 160,
+			},
+			{
+				id: 'employer',
+				header: 'Работодатель',
+				accessorFn: (row) => row.employments.find((employment) => employment.current)?.organization ?? row.employments[0]?.organization ?? '',
+				size: 220,
 			},
 			{
 				id: 'marital',
@@ -218,6 +314,11 @@ export const CitizensTable = memo(function CitizensTable({
 	return (
 		<>
 			<div className='bg-white border border-slate-200 rounded-xl overflow-hidden'>
+				{columnStorageError && (
+					<p role='status' className='px-4 py-2 text-amber-800 text-xs'>
+						{columnStorageError}
+					</p>
+				)}
 				<div className='flex justify-between items-center px-4 py-3 border-slate-100 border-b'>
 					<p className='text-slate-500 text-sm'>
 						Найдено записей:{' '}
@@ -336,33 +437,15 @@ export const CitizensTable = memo(function CitizensTable({
 									const row = visibleRows[virtualRow.index];
 
 									return (
-										<div
+										<VirtualCitizenRow
 											key={row.id}
-											role='row'
-											aria-rowindex={
-												(currentPage - 1) * pageSize + virtualRow.index + 2
-											}
-											className='left-0 absolute grid bg-white hover:bg-slate-50 border-slate-100 border-b'
-											style={{
-												height: `${virtualRow.size}px`,
-												top: virtualRow.start,
-												width: tableWidth,
-												gridTemplateColumns: columnTemplate,
-											}}
-										>
-											{row.getAllCells().map((cell) => (
-												<div
-													key={cell.id}
-													role='gridcell'
-													className='flex items-center px-3 min-w-0 overflow-hidden'
-												>
-													{flexRender(
-														cell.column.columnDef.cell,
-														cell.getContext(),
-													)}
-												</div>
-											))}
-										</div>
+											row={row}
+											ariaRowIndex={(currentPage - 1) * pageSize + virtualRow.index + 2}
+											height={virtualRow.size}
+											top={virtualRow.start}
+											tableWidth={tableWidth}
+											columnTemplate={columnTemplate}
+										/>
 									);
 								})}
 							</div>

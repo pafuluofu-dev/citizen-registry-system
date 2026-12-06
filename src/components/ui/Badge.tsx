@@ -13,13 +13,16 @@ const variants: Record<Variant, string> = {
 export function Badge({
 	children,
 	variant = 'neutral',
+	className = '',
 }: {
 	children: ReactNode;
 	variant?: Variant;
+	className?: string;
 }) {
+
 	return (
 		<span
-			className={`inline-flex rounded-full px-2.5 py-1 text-xs font-medium ${variants[variant]}`}
+			className={`inline-flex rounded-full px-2.5 py-1 text-xs font-medium ${variants[variant]} ${className}`}
 		>
 			{children}
 		</span>

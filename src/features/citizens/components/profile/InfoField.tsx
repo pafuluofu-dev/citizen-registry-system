@@ -5,6 +5,7 @@ interface Props {
 }
 
 export function InfoField({ label, value, numeric = false }: Props) {
+
 	return (
 		<div className='py-3 border-slate-100 border-b'>
 			<p className='text-slate-500 text-xs'>{label}</p>

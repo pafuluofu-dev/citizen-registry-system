@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { ImagePlus, Trash2 } from 'lucide-react';
+import { ImagePlus, Trash2, UserRound } from 'lucide-react';
 import { Button } from './Button';
 
 interface Props {
@@ -46,7 +46,7 @@ export function AvatarUpload({ name, value, onChange }: Props) {
 			{value ? (
 				<img src={value} alt={name} className='w-20 h-20 rounded-full object-cover border border-slate-200' />
 			) : (
-				<div className='flex justify-center items-center w-20 h-20 rounded-full bg-slate-800 font-semibold text-white'>{initials || 'Г'}</div>
+				<div className='flex justify-center items-center w-20 h-20 rounded-full bg-slate-800 font-semibold text-white'>{initials || <UserRound size={28} aria-hidden='true' />}</div>
 			)}
 			<div className='space-y-2'>
 				<input
@@ -56,12 +56,15 @@ export function AvatarUpload({ name, value, onChange }: Props) {
 					className='hidden'
 					onChange={(event) => selectFile(event.target.files?.[0])}
 				/>
+
 				<Button type='button' size='sm' variant='outline' onClick={() => inputRef.current?.click()}>
+
 					<ImagePlus size={15} />
 					{value ? 'Сменить фото' : 'Загрузить фото'}
 				</Button>
 				{value && (
 					<Button type='button' size='sm' variant='ghost' onClick={() => onChange(undefined)}>
+
 						<Trash2 size={15} />
 						Удалить
 					</Button>

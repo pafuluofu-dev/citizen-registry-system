@@ -18,12 +18,28 @@ export function createCitizenRecord(
 	data: CitizenFormData,
 	existing?: Citizen,
 ): Citizen {
+	const today = getLocalDateString();
+	const auditLog = existing?.auditLog ?? [];
+	const auditEntryId = globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${auditLog.length}`;
+
 	return {
 		id: existing?.id ?? createCitizenId(),
 		...data,
+		auditLog: [
+			...auditLog,
+			{
+				id: `audit-${auditEntryId}`,
+				date: today,
+				actor: 'Система',
+				action: existing ? 'Данные обновлены' : 'Запись создана',
+				comment: existing
+					? 'Изменения сохранены через карточку гражданина.'
+					: 'Карточка гражданина создана.',
+			},
+		],
 		additional: {
 			...data.additional,
-			updatedAt: getLocalDateString(),
+			updatedAt: today,
 			createdAt: existing?.additional.createdAt ?? data.additional.createdAt,
 		},
 	};

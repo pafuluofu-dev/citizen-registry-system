@@ -15,7 +15,7 @@ import { FormSectionHeader } from './FormSectionHeader';
 type Collection = (typeof recordCollections)[number];
 
 function CollectionEditor({ collection }: { collection: Collection }) {
-	const { control, register } = useFormContext<CitizenFormData>();
+	const { control, register, getFieldState, formState } = useFormContext<CitizenFormData>();
 	const name = collection.name as FieldArrayPath<CitizenFormData>;
 	const { fields, append, remove } = useFieldArray({ control, name });
 
@@ -34,6 +34,7 @@ function CollectionEditor({ collection }: { collection: Collection }) {
 								...collection.empty,
 							} as never)
 						}>
+
 						<Plus size={14} /> Добавить запись
 					</Button>
 				}
@@ -48,10 +49,13 @@ function CollectionEditor({ collection }: { collection: Collection }) {
 							const path =
 								`${collection.name}.${index}.${field.name}` as Path<CitizenFormData>;
 							const isNumber = 'type' in field && field.type === 'number';
+							const error = getFieldState(path, formState).error?.message;
 							return (
 								<FormField
 									key={field.name}
-									label={field.label}>
+									label={field.label}
+									error={error}
+									required={'required' in field && field.required}>
 									<Input
 										type={'type' in field ? field.type : 'text'}
 										{...register(
@@ -74,6 +78,7 @@ function CollectionEditor({ collection }: { collection: Collection }) {
 								size='sm'
 								className='text-red-600'
 								onClick={() => remove(index)}>
+
 								<Trash2 size={15} /> Удалить
 							</Button>
 						</div>
@@ -85,8 +90,10 @@ function CollectionEditor({ collection }: { collection: Collection }) {
 }
 
 export function ExtendedRecordsSection() {
+
 	return (
 		<div>
+
 			<FormSectionHeader title='Дополнительные связанные записи' />
 			<p className='mb-4 text-slate-500 text-sm'>
 				Добавляйте связанные сведения только при наличии данных. Журнал

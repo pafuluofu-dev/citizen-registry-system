@@ -13,5 +13,19 @@
         "allowConstantExport": true
       }
     ]
-  }
+  },
+  "overrides": [
+    {
+      "files": ["src/context/AppealsContext.tsx", "src/context/CitizensContext.tsx"],
+      "rules": {
+        "react/only-export-components": "off"
+      }
+    },
+    {
+      "files": ["src/pages/Applications.tsx"],
+      "rules": {
+        "react/incompatible-library": "off"
+      }
+    }
+  ]
 }

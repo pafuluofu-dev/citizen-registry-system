@@ -5,6 +5,7 @@ export function Select({
 	children,
 	...props
 }: SelectHTMLAttributes<HTMLSelectElement>) {
+
 	return (
 		<select {...props} className={`ui-input ${className}`}>
 			{children}

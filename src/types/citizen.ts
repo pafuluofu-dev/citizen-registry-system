@@ -9,7 +9,6 @@ export interface PersonalInfo {
 	maritalStatus: string;
 	nationality: string;
 	bloodGroup?: string;
-	omsNumber?: string;
 	registrationPlace?: string;
 	residencePlace?: string;
 	emergencyContactName?: string;
@@ -167,7 +166,6 @@ export interface BankAccount {
 export interface MedicalRecord {
 	id: string;
 	type: string;
-	policyNumber: string;
 	clinic: string;
 	date: string;
 	result: string;

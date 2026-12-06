@@ -1,4 +1,3 @@
-/* oxlint-disable react/only-export-components */
 import {
 	createContext,
 	useCallback,
@@ -10,13 +9,14 @@ import {
 	type ReactNode,
 } from 'react';
 import { generateCitizens, generateCitizensAsync } from '../data/mockCitizens';
-import type { Citizen, CitizenBenefits } from '../types/citizen';
+import type { Citizen } from '../types/citizen';
 import { getErrorMessage } from '../utils/getErrorMessage';
 import {
 	CITIZENS_STORAGE_KEY,
 	parseCitizenStoragePayload,
 	serializeCitizenStoragePayload,
 } from '../utils/citizenStorage';
+
 const persistenceLimit = 500;
 
 interface InitialCitizensState {
@@ -36,20 +36,9 @@ interface CitizensContextValue {
 	isGenerating: boolean;
 }
 
-const emptyBenefits: CitizenBenefits = {
-	inn: '',
-	snils: '',
-	omsNumber: '',
-	militaryStatus: 'Не военнообязанный',
-	militaryRank: '',
-	disabilityGroup: 'Нет',
-	benefitCategory: 'Нет',
-	taxDeduction: false,
-	pensioner: false,
-};
-
 function readInitialCitizens(): InitialCitizensState {
 	if (typeof window === 'undefined') {
+
 		return { citizens: generateCitizens(), storageError: null };
 	}
 
@@ -60,13 +49,7 @@ function readInitialCitizens(): InitialCitizensState {
 
 		const parsed = parseCitizenStoragePayload(stored);
 
-		return {
-			citizens: parsed.map((citizen) => ({
-				...citizen,
-				benefits: { ...(citizen.benefits ?? emptyBenefits) },
-			})),
-			storageError: null,
-		};
+		return { citizens: parsed, storageError: null };
 	} catch (error) {
 		console.warn(
 			'Повреждённые или недоступные локальные данные картотеки.',
@@ -75,6 +58,7 @@ function readInitialCitizens(): InitialCitizensState {
 
 		const detail =
 			getErrorMessage(error, 'Неизвестная ошибка чтения.');
+
 		return {
 			citizens: generateCitizens(),
 			storageError: `Не удалось загрузить локальные данные: ${detail}`,

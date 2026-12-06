@@ -1,5 +1,4 @@
-/* oxlint-disable react/incompatible-library */
-import { useMemo, useRef, useState } from 'react';
+import { useDeferredValue, useMemo, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -33,6 +32,7 @@ import type {
 	AppealPriority,
 	AppealStatus,
 } from '../types/appeal';
+import type { Citizen } from '../types/citizen';
 import { getCitizenFullName, getLocalDateString } from '../utils/citizen';
 
 const appealKinds: AppealKind[] = [
@@ -87,9 +87,9 @@ export function Applications() {
 		[citizens],
 	);
 	const [query, setQuery] = useState('');
-	const [citizenQuery, setCitizenQuery] = useState(() =>
-		citizens[0] ? getCitizenFullName(citizens[0]) : '',
-	);
+	const [citizenQuery, setCitizenQuery] = useState('');
+	const [selectedCitizen, setSelectedCitizen] = useState<Citizen | null>(null);
+	const deferredCitizenQuery = useDeferredValue(citizenQuery);
 	const [statusFilter, setStatusFilter] = useState(
 		searchParams.get('status') ?? '',
 	);
@@ -110,7 +110,7 @@ export function Applications() {
 	const form = useForm<AppealFormData>({
 		resolver: zodResolver(appealFormSchema),
 		defaultValues: {
-			citizenId: citizens[0]?.id ?? '',
+			citizenId: '',
 			kind: 'Уточнение документов',
 			status: 'Новое',
 			priority: 'Обычный',
@@ -183,7 +183,7 @@ export function Applications() {
 				header: 'Гражданин',
 				accessorFn: (appeal) => {
 					const citizen = citizensById.get(appeal.citizenId);
-					return citizen ? getCitizenFullName(citizen) : 'Гражданин не найден';
+					return citizen ? getCitizenFullName(citizen) : 'Нет в картотеке';
 				},
 			},
 			{
@@ -225,7 +225,6 @@ export function Applications() {
 		],
 		[citizensById],
 	);
-	// oxlint-disable-next-line react/incompatible-library
 	const table = useTable({
 		features: appealTableFeatures,
 		data: filtered,
@@ -244,22 +243,31 @@ export function Applications() {
 	const submit = (data: AppealFormData) => {
 		createAppeal({ ...data, status: 'Новое' });
 		form.reset();
-		setCitizenQuery(citizens[0] ? getCitizenFullName(citizens[0]) : '');
+		setCitizenQuery('');
+		setSelectedCitizen(null);
 		setCreateOpen(false);
 	};
+	const openCreate = () => {
+		form.reset();
+		setCitizenQuery('');
+		setSelectedCitizen(null);
+		setCreateOpen(true);
+	};
 	const matchingCitizens = useMemo(() => {
-		const normalizedQuery = citizenQuery.trim().toLocaleLowerCase('ru-RU');
+		const normalizedQuery = deferredCitizenQuery.trim().toLocaleLowerCase('ru-RU');
 		if (normalizedQuery.length < 2) return [];
-		return citizens
-			.filter((citizen) =>
-				`${getCitizenFullName(citizen)} ${citizen.id}`
-					.toLocaleLowerCase('ru-RU')
-					.includes(normalizedQuery),
-			)
-			.slice(0, 20);
-	}, [citizens, citizenQuery]);
+		const matches: Citizen[] = [];
+		for (const citizen of citizens) {
+			const searchable = `${getCitizenFullName(citizen)} ${citizen.id}`.toLocaleLowerCase('ru-RU');
+			if (!searchable.includes(normalizedQuery)) continue;
+			matches.push(citizen);
+			if (matches.length === 20) break;
+		}
+		return matches;
+	}, [citizens, deferredCitizenQuery]);
 
 	if (id) {
+
 		return (
 			<div className='space-y-5'>
 				<PageHeader
@@ -278,6 +286,7 @@ export function Applications() {
 				{selected ?
 					<AppealCard
 						appeal={selected}
+						citizenExists={citizensById.has(selected.citizenId)}
 						onStatus={(status) => updateStatus(selected.id, status)}
 						onToggleControl={() => toggleControl(selected.id)}
 					/>
@@ -296,7 +305,8 @@ export function Applications() {
 				title='Обращения'
 				description='СЭД и журнал исполнительского процесса'
 				actions={
-					<Button onClick={() => setCreateOpen(true)}>
+					<Button onClick={openCreate}>
+
 						<Plus size={16} />
 						Новое обращение
 					</Button>
@@ -450,6 +460,7 @@ export function Applications() {
 					</div>
 					<AppealCard
 						appeal={selected}
+						citizenExists={citizensById.has(selected.citizenId)}
 						onStatus={(status) => updateStatus(selected.id, status)}
 						onToggleControl={() => toggleControl(selected.id)}
 					/>
@@ -470,16 +481,34 @@ export function Applications() {
 							className='block mb-1.5 font-medium text-slate-700 text-sm'>
 							Гражданин
 						</label>
-						<SearchInput
-							id='appeal-citizen'
-							value={citizenQuery}
-							onChange={(event) => {
-								setCitizenQuery(event.target.value);
-								form.setValue('citizenId', '', { shouldValidate: true });
-							}}
-							aria-label='Найти гражданина для обращения'
-							placeholder='Введите ФИО или ID'
-						/>
+						{selectedCitizen ? (
+							<div className='flex justify-between items-center gap-3 px-3 border border-slate-200 rounded-lg min-h-10'>
+								<span className='text-slate-800 text-sm'>
+									{getCitizenFullName(selectedCitizen)} · {selectedCitizen.id}
+								</span>
+								<Button
+									type='button'
+									variant='ghost'
+									size='sm'
+									onClick={() => {
+										setSelectedCitizen(null);
+										form.setValue('citizenId', '', { shouldValidate: true });
+									}}>
+									Изменить
+								</Button>
+							</div>
+						) : (
+							<SearchInput
+								id='appeal-citizen'
+								value={citizenQuery}
+								onChange={(event) => {
+									setCitizenQuery(event.target.value);
+									form.setValue('citizenId', '', { shouldValidate: true });
+								}}
+								aria-label='Найти гражданина для обращения'
+								placeholder='Введите ФИО или ID'
+							/>
+						)}
 						{form.formState.errors.citizenId?.message && (
 							<p
 								role='alert'
@@ -487,7 +516,7 @@ export function Applications() {
 								{form.formState.errors.citizenId.message}
 							</p>
 						)}
-						{citizenQuery.trim().length >= 2 && (
+						{!selectedCitizen && citizenQuery.trim().length >= 2 && (
 							<div className='mt-1 border border-slate-200 rounded-lg max-h-48 overflow-y-auto'>
 								{matchingCitizens.length ?
 									matchingCitizens.map((citizen) => (
@@ -499,9 +528,8 @@ export function Applications() {
 												form.setValue('citizenId', citizen.id, {
 													shouldValidate: true,
 												});
-												setCitizenQuery(
-													`${getCitizenFullName(citizen)} — ${citizen.id}`,
-												);
+												setSelectedCitizen(citizen);
+												setCitizenQuery('');
 											}}>
 											{getCitizenFullName(citizen)}{' '}
 											<span className='text-slate-500'>· {citizen.id}</span>
@@ -572,6 +600,7 @@ export function Applications() {
 							onClick={() => setCreateOpen(false)}>
 							Отмена
 						</Button>
+
 						<Button type='submit'>Зарегистрировать</Button>
 					</div>
 				</form>

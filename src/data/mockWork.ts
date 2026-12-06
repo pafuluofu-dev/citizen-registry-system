@@ -1,4 +1,11 @@
 import type { WorkProject, WorkTask } from '../types/work';
+import { getLocalDateString } from '../utils/citizen';
+
+function dateOffset(days: number) {
+	const date = new Date(`${getLocalDateString()}T12:00:00`);
+	date.setDate(date.getDate() + days);
+	return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+}
 
 export const workProjects: WorkProject[] = [
 	{
@@ -6,8 +13,8 @@ export const workProjects: WorkProject[] = [
 		name: 'Развитие системы ППК РЭО',
 		department: 'Отдел цифровых решений',
 		manager: 'Елена Смирнова',
-		startDate: '2026-01-15',
-		endDate: '2026-12-25',
+		startDate: dateOffset(-90),
+		endDate: dateOffset(45),
 		goal: 'Обновить реестр и перевести внутренние процессы в единый портал.',
 	},
 	{
@@ -15,8 +22,8 @@ export const workProjects: WorkProject[] = [
 		name: 'Актуализация картотеки граждан',
 		department: 'Управление по работе с гражданами',
 		manager: 'Алексей Петров',
-		startDate: '2026-03-01',
-		endDate: '2026-10-30',
+		startDate: dateOffset(-60),
+		endDate: dateOffset(30),
 		goal: 'Проверить полноту карточек и актуальность контактных сведений.',
 	},
 	{
@@ -24,8 +31,8 @@ export const workProjects: WorkProject[] = [
 		name: 'Электронные услуги',
 		department: 'Центр обслуживания',
 		manager: 'Мария Волкова',
-		startDate: '2026-04-10',
-		endDate: '2027-02-01',
+		startDate: dateOffset(-30),
+		endDate: dateOffset(60),
 		goal: 'Сократить срок обработки обращений и повысить доступность услуг.',
 	},
 ];
@@ -36,8 +43,8 @@ export const workTasks: WorkTask[] = [
 		projectId: 'proj-reo-2026',
 		name: 'Согласовать структуру раздела обращений',
 		assignee: 'Ирина Белова',
-		startDate: '2026-10-01',
-		dueDate: '2026-12-10',
+		startDate: dateOffset(-10),
+		dueDate: dateOffset(-1),
 		status: 'Выполнена',
 		onControl: false,
 	},
@@ -46,8 +53,8 @@ export const workTasks: WorkTask[] = [
 		projectId: 'proj-reo-2026',
 		name: 'Подготовить перечень документов для карточки гражданина',
 		assignee: 'Дмитрий Орлов',
-		startDate: '2026-11-02',
-		dueDate: '2026-12-12',
+		startDate: dateOffset(-5),
+		dueDate: dateOffset(0),
 		status: 'На проверке',
 		onControl: true,
 	},
@@ -56,8 +63,8 @@ export const workTasks: WorkTask[] = [
 		projectId: 'proj-reo-2026',
 		name: 'Описать роли и права доступа',
 		assignee: 'Елена Смирнова',
-		startDate: '2026-11-20',
-		dueDate: '2026-12-18',
+		startDate: dateOffset(-4),
+		dueDate: dateOffset(7),
 		status: 'В работе',
 		onControl: true,
 	},
@@ -66,8 +73,8 @@ export const workTasks: WorkTask[] = [
 		projectId: 'proj-reo-2026',
 		name: 'Собрать обратную связь сотрудников',
 		assignee: 'Ирина Белова',
-		startDate: '2026-12-01',
-		dueDate: '2026-12-22',
+		startDate: dateOffset(-3),
+		dueDate: dateOffset(15),
 		status: 'Новая',
 		onControl: false,
 	},
@@ -76,8 +83,8 @@ export const workTasks: WorkTask[] = [
 		projectId: 'proj-registry',
 		name: 'Проверить карточки с неполными адресами',
 		assignee: 'Алексей Петров',
-		startDate: '2026-10-15',
-		dueDate: '2026-12-08',
+		startDate: dateOffset(-12),
+		dueDate: dateOffset(-3),
 		status: 'В работе',
 		onControl: true,
 	},
@@ -86,8 +93,8 @@ export const workTasks: WorkTask[] = [
 		projectId: 'proj-registry',
 		name: 'Сверить контакты с заявлениями граждан',
 		assignee: 'Ольга Соколова',
-		startDate: '2026-11-10',
-		dueDate: '2026-12-20',
+		startDate: dateOffset(-6),
+		dueDate: dateOffset(2),
 		status: 'Новая',
 		onControl: false,
 	},
@@ -96,8 +103,8 @@ export const workTasks: WorkTask[] = [
 		projectId: 'proj-services',
 		name: 'Составить схему обработки электронного заявления',
 		assignee: 'Мария Волкова',
-		startDate: '2026-11-05',
-		dueDate: '2027-01-12',
+		startDate: dateOffset(-8),
+		dueDate: dateOffset(7),
 		status: 'В работе',
 		onControl: true,
 	},
@@ -106,8 +113,8 @@ export const workTasks: WorkTask[] = [
 		projectId: 'proj-services',
 		name: 'Согласовать шаблоны уведомлений',
 		assignee: 'Павел Кузнецов',
-		startDate: '2026-12-01',
-		dueDate: '2027-01-25',
+		startDate: dateOffset(-2),
+		dueDate: dateOffset(20),
 		status: 'Новая',
 		onControl: false,
 	},

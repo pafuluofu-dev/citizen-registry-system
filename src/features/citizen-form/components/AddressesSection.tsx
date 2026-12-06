@@ -33,6 +33,7 @@ export function AddressesSection() {
 								postalCode: '',
 							})
 						}>
+
 						<Plus size={15} />
 						Добавить адрес
 					</Button>
@@ -42,7 +43,9 @@ export function AddressesSection() {
 				<div
 					key={field.id}
 					className='gap-3 grid md:grid-cols-3 mb-3 p-4 border border-slate-100 rounded-lg'>
+
 					<FormField label='Тип адреса'>
+
 						<Select {...form.register(`addresses.${index}.type`)}>
 							<option>Регистрация</option>
 							<option>Фактический</option>
@@ -52,24 +55,28 @@ export function AddressesSection() {
 					<FormField
 						label='Страна'
 						error={form.formState.errors.addresses?.[index]?.country?.message}>
+
 						<Input {...form.register(`addresses.${index}.country`)} />
 					</FormField>
 
 					<FormField
 						label='Регион'
 						error={form.formState.errors.addresses?.[index]?.region?.message}>
+
 						<Input {...form.register(`addresses.${index}.region`)} />
 					</FormField>
 
 					<FormField
 						label='Город'
 						error={form.formState.errors.addresses?.[index]?.city?.message}>
+
 						<Input {...form.register(`addresses.${index}.city`)} />
 					</FormField>
 
 					<FormField
 						label='Улица'
 						error={form.formState.errors.addresses?.[index]?.street?.message}>
+
 						<Input {...form.register(`addresses.${index}.street`)} />
 					</FormField>
 
@@ -115,6 +122,7 @@ export function AddressesSection() {
 						aria-label='Удалить адрес'
 						onClick={() => addresses.remove(index)}
 						className='self-end text-red-600'>
+
 						<Trash2 size={16} />
 					</Button>
 				</div>

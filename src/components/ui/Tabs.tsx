@@ -20,6 +20,7 @@ export function Tabs({
 	children,
 	className = '',
 }: Props) {
+
 	return (
 		<div className={className}>
 			<div

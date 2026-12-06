@@ -36,6 +36,20 @@ export function CitizenForm() {
 					'benefits',
 					'status',
 				]);
+			case 5:
+				return form.trigger([
+					'certifications',
+					'militaryRecords',
+					'benefitPayments',
+					'taxRecords',
+					'vehicles',
+					'properties',
+					'bankAccounts',
+					'medicalRecords',
+					'vaccinations',
+					'awards',
+					'penalties',
+				]);
 			default:
 				return Promise.resolve(true);
 		}
@@ -62,6 +76,7 @@ export function CitizenForm() {
 	};
 
 	if (id && !existing) {
+
 		return (
 			<div className='bg-white p-10 border border-slate-200 rounded-xl text-center'>
 				<h1 className='font-semibold text-slate-900 text-lg'>
@@ -101,6 +116,7 @@ export function CitizenForm() {
 					}
 					className='w-fit'
 				>
+
 					<ArrowLeft size={16} />
 					Вернуться
 				</Button>
@@ -129,6 +145,7 @@ export function CitizenForm() {
 					onSubmit={save}
 					className='bg-white p-5 border border-slate-200 rounded-xl'
 				>
+
 					<CitizenFormSteps step={step} />
 
 					<div className='flex justify-between items-center mt-6 pt-5 border-slate-100 border-t'>

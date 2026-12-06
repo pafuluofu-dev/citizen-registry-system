@@ -12,28 +12,12 @@ import { Badge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
 import { EmptyState } from '../components/ui/EmptyState';
 import { Select } from '../components/ui/Select';
-import { workProjects, workTasks } from '../data/mockWork';
+import { workProjects } from '../data/mockWork';
 import type { WorkProject, WorkStatus, WorkTask } from '../types/work';
+import { readWorkTasks, WORK_TASKS_STORAGE_KEY } from '../utils/workTasksStorage';
+import { getLocalDateString } from '../utils/citizen';
 
-const STORAGE_KEY = 'registry-work-tasks';
 const statuses: WorkStatus[] = ['Новая', 'В работе', 'На проверке', 'Выполнена'];
-
-function readTasks(): WorkTask[] {
-	try {
-		const saved = window.localStorage.getItem(STORAGE_KEY);
-		if (!saved) return workTasks;
-
-		const parsed: unknown = JSON.parse(saved);
-		if (!Array.isArray(parsed)) return workTasks;
-
-		const savedById = new Map(
-			(parsed as WorkTask[]).map((task) => [task.id, task]),
-		);
-		return workTasks.map((task) => ({ ...task, ...savedById.get(task.id) }));
-	} catch {
-		return workTasks;
-	}
-}
 
 function formatDate(value: string) {
 	return new Intl.DateTimeFormat('ru-RU', {
@@ -51,14 +35,19 @@ function statusVariant(status: WorkStatus) {
 }
 
 function isOverdue(task: WorkTask) {
+
 	return (
 		task.status !== 'Выполнена' &&
 		new Date(`${task.dueDate}T23:59:59`) < new Date()
 	);
 }
 
+function isDueToday(task: WorkTask) {
+	return task.status !== 'Выполнена' && task.dueDate === getLocalDateString();
+}
+
 export function ProjectsTasks() {
-	const [tasks, setTasks] = useState(readTasks);
+	const [tasks, setTasks] = useState(readWorkTasks);
 	const [selectedProjectId, setSelectedProjectId] = useState(workProjects[0].id);
 	const [statusFilter, setStatusFilter] = useState<'Все' | WorkStatus>('Все');
 	const project =
@@ -74,7 +63,7 @@ export function ProjectsTasks() {
 
 	useEffect(() => {
 		try {
-			window.localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+			window.localStorage.setItem(WORK_TASKS_STORAGE_KEY, JSON.stringify(tasks));
 		} catch {}
 	}, [tasks]);
 
@@ -101,6 +90,7 @@ export function ProjectsTasks() {
 				description='Планы подразделений, исполнители, сроки и контроль поручений.'
 			/>
 			<div className='gap-5 grid lg:grid-cols-[280px_minmax(0,1fr)]'>
+
 				<aside className='space-y-3'>
 					<h2 className='font-semibold text-slate-800'>
 						Проекты{' '}
@@ -138,12 +128,13 @@ export function ProjectsTasks() {
 					})}
 				</aside>
 
-				<main className='space-y-5 min-w-0'>
+				<div className='space-y-5 min-w-0'>
 					<ProjectSummary
 						project={project}
 						taskCount={projectTasks.length}
 						completedCount={completedCount}
 					/>
+
 					<section className='space-y-4'>
 						<div className='flex flex-wrap justify-between items-center gap-3'>
 							<div>
@@ -189,7 +180,7 @@ export function ProjectsTasks() {
 							</div>
 						)}
 					</section>
-				</main>
+				</div>
 			</div>
 		</div>
 	);
@@ -204,6 +195,7 @@ function ProjectSummary({
 	taskCount: number;
 	completedCount: number;
 }) {
+
 	return (
 		<section className='space-y-4 bg-white p-5 border border-slate-200 rounded-xl'>
 			<div className='flex flex-wrap justify-between gap-3'>
@@ -215,21 +207,25 @@ function ProjectSummary({
 						{project.name}
 					</h2>
 				</div>
-				<Badge variant='info'>
+
+				<Badge variant='info' className='min-w-[220px] items-center justify-center text-center'>
 					{completedCount} из {taskCount} задач завершено
 				</Badge>
 			</div>
 			<p className='text-slate-600 text-sm'>{project.goal}</p>
 			<div className='gap-4 grid sm:grid-cols-3 text-sm'>
 				<p className='flex items-center gap-2 text-slate-600'>
+
 					<UserRound size={16} className='text-slate-400' />
 					{project.manager}
 				</p>
 				<p className='flex items-center gap-2 text-slate-600'>
+
 					<ClipboardList size={16} className='text-slate-400' />
 					{project.department}
 				</p>
 				<p className='flex items-center gap-2 text-slate-600'>
+
 					<CalendarDays size={16} className='text-slate-400' />
 					{formatDate(project.startDate)} — {formatDate(project.endDate)}
 				</p>
@@ -248,29 +244,35 @@ function TaskCard({
 	onToggleControl: () => void;
 }) {
 	const overdue = isOverdue(task);
+	const dueToday = isDueToday(task);
 
 	return (
-		<article className='space-y-3 bg-white p-4 border border-slate-200 rounded-xl'>
+		<article className={`space-y-3 bg-white p-4 border rounded-xl ${dueToday ? 'border-amber-300 bg-amber-50' : 'border-slate-200'}`}>
 			<div className='flex flex-wrap justify-between items-start gap-3'>
 				<div>
 					<h3 className='font-medium text-slate-800'>{task.name}</h3>
 					<p className='mt-1 text-slate-500 text-sm'>{task.assignee}</p>
 				</div>
 				<div className='flex items-center gap-2'>
-					<Badge variant={overdue ? 'danger' : statusVariant(task.status)}>
-						{overdue ? 'Просрочена' : task.status}
+
+					<Badge variant={overdue ? 'danger' : dueToday ? 'warning' : statusVariant(task.status)}>
+						{overdue ? 'Просрочена' : dueToday ? 'Срок сегодня' : task.status}
 					</Badge>
+
 					{task.onControl && <Badge variant='warning'>На контроле</Badge>}
 				</div>
 			</div>
 			<div className='flex flex-wrap justify-between items-center gap-3'>
 				<p
-					className={`flex items-center gap-1.5 text-xs ${overdue ? 'text-red-600' : 'text-slate-500'}`}
+					className={`flex items-center gap-1.5 text-xs ${overdue ? 'text-red-600' : dueToday ? 'text-amber-800' : 'text-slate-500'}`}
 				>
+
 					<CalendarDays size={14} />Срок: {formatDate(task.dueDate)}
 				</p>
 				<div className='flex flex-wrap gap-2'>
+
 					<Button size='sm' variant='outline' onClick={onToggleControl}>
+
 						<Flag size={14} />
 						{task.onControl ? 'Снять с контроля' : 'На контроль'}
 					</Button>

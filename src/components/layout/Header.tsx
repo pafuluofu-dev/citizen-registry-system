@@ -72,6 +72,7 @@ export const Header = memo(function Header({
 					className='lg:hidden flex justify-center items-center border border-slate-200 rounded-lg w-9 h-9 text-slate-600'
 					aria-label='Открыть меню'
 				>
+
 					<Menu size={19} />
 				</button>
 
@@ -80,6 +81,7 @@ export const Header = memo(function Header({
 					className='hidden lg:flex justify-center items-center border border-slate-200 rounded-lg w-9 h-9 text-slate-600'
 					aria-label='Свернуть боковое меню'
 				>
+
 					<Menu size={19} />
 				</button>
 
@@ -141,6 +143,7 @@ export const Header = memo(function Header({
 								onClick={() => setUserOpen(false)}
 								className='flex items-center gap-2 hover:bg-slate-50 px-3 py-2 rounded-lg text-slate-600 text-sm'
 							>
+
 								<Settings size={16} />
 								Настройки
 							</NavLink>
