@@ -23,6 +23,19 @@ function getStepErrors(errors: FieldErrors<CitizenFormData>) {
 			errors.benefits ||
 			errors.status,
 		),
+		Boolean(
+			errors.certifications ||
+			errors.militaryRecords ||
+			errors.benefitPayments ||
+			errors.taxRecords ||
+			errors.vehicles ||
+			errors.properties ||
+			errors.bankAccounts ||
+			errors.medicalRecords ||
+			errors.vaccinations ||
+			errors.awards ||
+			errors.penalties,
+		),
 		false,
 	];
 }

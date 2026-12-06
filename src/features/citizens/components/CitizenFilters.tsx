@@ -24,7 +24,7 @@ export function CitizenFilters({
 					value={filters.query}
 					onChange={(event) => onChange('query', event.target.value)}
 					className='flex-1 min-w-[220px]'
-					placeholder='Поиск по ФИО или ID'
+					placeholder='ФИО, ID, телефон, email, ИНН, СНИЛС или документ'
 				/>
 
 				<Select

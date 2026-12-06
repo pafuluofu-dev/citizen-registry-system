@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { EmptyState } from '../../../../components/ui/EmptyState';
 import { SearchInput } from '../../../../components/ui/SearchInput';
 import { Tabs } from '../../../../components/ui/Tabs';
@@ -12,6 +13,9 @@ import { CitizenEducationSection } from './CitizenEducationSection';
 import { CitizenEmploymentSection } from './CitizenEmploymentSection';
 import { CitizenFamilySection } from './CitizenFamilySection';
 import { CitizenPersonalSection } from './CitizenPersonalSection';
+import { CitizenExtendedRecordsSection } from './CitizenExtendedRecordsSection';
+import { useAppeals } from '../../../../context/AppealsContext';
+import { getLocalDateString } from '../../../../utils/citizen';
 
 const tabs = [
 	{ id: 'personal', label: 'Основные сведения' },
@@ -23,6 +27,8 @@ const tabs = [
 	{ id: 'employment', label: 'Трудовая деятельность' },
 	{ id: 'additional', label: 'Дополнительно' },
 	{ id: 'benefits', label: 'Учёт и льготы' },
+	{ id: 'appeals', label: 'Обращения' },
+	{ id: 'records', label: 'Дополнительные записи' },
 ];
 const sectionSearchTerms: Record<string, string> = {
 	personal:
@@ -41,6 +47,10 @@ const sectionSearchTerms: Record<string, string> = {
 		'дополнительно языки квалификации водительские категории комментарии дата создания',
 	benefits:
 		'льготы инн снилс полис омс воинская обязанность инвалидность налоговый вычет пенсионер',
+	appeals:
+		'обращения заявление номер статус срок исполнитель контроль',
+	records:
+		'сертификат воинский учёт выплаты налог транспорт недвижимость банковский счёт медицина вакцинация награды штраф история изменений',
 };
 
 interface Props {
@@ -55,6 +65,9 @@ export function CitizenProfileSections({
 	onTabChange,
 }: Props) {
 	const [query, setQuery] = useState('');
+	const { appeals } = useAppeals();
+	const citizenAppeals = appeals.filter((appeal) => appeal.citizenId === citizen.id);
+	const today = getLocalDateString();
 	const sections: Record<string, React.ReactNode> = {
 		personal: <CitizenPersonalSection citizen={citizen} />,
 		documents: <CitizenDocumentsSection citizen={citizen} />,
@@ -65,6 +78,36 @@ export function CitizenProfileSections({
 		employment: <CitizenEmploymentSection citizen={citizen} />,
 		additional: <CitizenAdditionalSection citizen={citizen} />,
 		benefits: <CitizenBenefitsSection citizen={citizen} />,
+		records: <CitizenExtendedRecordsSection citizen={citizen} />,
+		appeals: citizenAppeals.length === 0 ? (
+			<EmptyState
+				title='Обращений не найдено'
+				description='Для этого гражданина обращения не зарегистрированы'
+			/>
+		) : (
+			<div className='divide-y divide-slate-100'>
+				{citizenAppeals.map((appeal) => {
+					const overdue = appeal.dueDate < today && appeal.status !== 'Исполнено';
+					const todayDue = appeal.dueDate === today;
+					return (
+						<Link
+							key={appeal.id}
+							to={`/applications/${appeal.id}`}
+							className={`flex items-center justify-between gap-3 px-5 py-4 ${overdue ? 'bg-red-50' : todayDue ? 'bg-amber-50' : 'hover:bg-slate-50'}`}
+						>
+							<span>
+								<span className='block font-mono font-semibold text-[#1E3A8A] text-sm'>{appeal.number}</span>
+								<span className='mt-1 block text-slate-700 text-sm'>{appeal.kind}</span>
+							</span>
+							<span className='text-right'>
+								<span className='block text-slate-700 text-sm'>{appeal.status}</span>
+								<span className={`mt-1 block font-mono text-xs ${overdue ? 'text-red-700' : todayDue ? 'text-amber-800' : 'text-slate-500'}`}>{appeal.dueDate}</span>
+							</span>
+						</Link>
+					);
+				})}
+			</div>
+		),
 	};
 	const matchingTabs = useMemo(() => {
 		const normalizedQuery = query.trim().toLocaleLowerCase('ru-RU');
@@ -83,6 +126,8 @@ export function CitizenProfileSections({
 			employment: citizen.employments,
 			additional: citizen.additional,
 			benefits: citizen.benefits,
+			appeals: citizenAppeals,
+			records: [citizen.certifications, citizen.militaryRecords, citizen.benefitPayments, citizen.taxRecords, citizen.vehicles, citizen.properties, citizen.bankAccounts, citizen.medicalRecords, citizen.vaccinations, citizen.awards, citizen.penalties, citizen.auditLog],
 		};
 
 		return tabs.filter(({ id, label }) => {
@@ -95,7 +140,7 @@ export function CitizenProfileSections({
 				.toLocaleLowerCase('ru-RU');
 			return searchableText.includes(normalizedQuery);
 		});
-	}, [citizen, query]);
+	}, [citizen, citizenAppeals, query]);
 	const activeTab = matchingTabs.some((tab) => tab.id === selectedTab)
 		? selectedTab
 		: (matchingTabs[0]?.id ?? '');

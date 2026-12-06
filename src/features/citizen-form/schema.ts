@@ -18,6 +18,13 @@ export const citizenFormSchema = z.object({
 		citizenship: z.string().trim().min(2, 'Укажите гражданство'),
 		maritalStatus: z.string().min(1, 'Укажите семейное положение'),
 		nationality: z.string().trim().min(2, 'Укажите национальность'),
+		bloodGroup: z.string().optional(),
+		omsNumber: z.string().optional(),
+		registrationPlace: z.string().optional(),
+		residencePlace: z.string().optional(),
+		emergencyContactName: z.string().optional(),
+		emergencyContactPhone: z.string().optional(),
+		messengers: z.array(z.string()).optional(),
 	}),
 	documents: z
 		.array(
@@ -130,6 +137,125 @@ export const citizenFormSchema = z.object({
 				}
 			}),
 	),
+	certifications: z.array(
+		z.object({
+			id: z.string(),
+			name: z.string(),
+			issuer: z.string(),
+			issueDate: z.string(),
+			expiryDate: z.string(),
+			number: z.string(),
+		}),
+	),
+	militaryRecords: z.array(
+		z.object({
+			id: z.string(),
+			registrationNumber: z.string(),
+			commission: z.string(),
+			rank: z.string(),
+			category: z.string(),
+			validUntil: z.string(),
+		}),
+	),
+	benefitPayments: z.array(
+		z.object({
+			id: z.string(),
+			category: z.string(),
+			type: z.string(),
+			amount: z.number(),
+			startDate: z.string(),
+			endDate: z.string(),
+			status: z.string(),
+		}),
+	),
+	taxRecords: z.array(
+		z.object({
+			id: z.string(),
+			year: z.number(),
+			type: z.string(),
+			amount: z.number(),
+			status: z.string(),
+			authority: z.string(),
+		}),
+	),
+	vehicles: z.array(
+		z.object({
+			id: z.string(),
+			type: z.string(),
+			brand: z.string(),
+			model: z.string(),
+			registrationNumber: z.string(),
+			vin: z.string(),
+		}),
+	),
+	properties: z.array(
+		z.object({
+			id: z.string(),
+			type: z.string(),
+			address: z.string(),
+			cadastralNumber: z.string(),
+			area: z.number(),
+			ownershipShare: z.number(),
+		}),
+	),
+	bankAccounts: z.array(
+		z.object({
+			id: z.string(),
+			bankName: z.string(),
+			accountNumber: z.string(),
+			bik: z.string(),
+			currency: z.string(),
+		}),
+	),
+	medicalRecords: z.array(
+		z.object({
+			id: z.string(),
+			type: z.string(),
+			policyNumber: z.string(),
+			clinic: z.string(),
+			date: z.string(),
+			result: z.string(),
+			nextDate: z.string(),
+		}),
+	),
+	vaccinations: z.array(
+		z.object({
+			id: z.string(),
+			name: z.string(),
+			date: z.string(),
+			dose: z.string(),
+			clinic: z.string(),
+		}),
+	),
+	awards: z.array(
+		z.object({
+			id: z.string(),
+			name: z.string(),
+			issuer: z.string(),
+			date: z.string(),
+			number: z.string(),
+		}),
+	),
+	penalties: z.array(
+		z.object({
+			id: z.string(),
+			type: z.string(),
+			date: z.string(),
+			authority: z.string(),
+			status: z.string(),
+			amount: z.number(),
+		}),
+	),
+	auditLog: z.array(
+		z.object({
+			id: z.string(),
+			date: z.string(),
+			actor: z.string(),
+			action: z.string(),
+			comment: z.string(),
+		}),
+	),
+	avatarUrl: z.string().optional(),
 	additional: z.object({
 		languages: z.array(z.string()),
 		qualifications: z.array(z.string()),
@@ -180,6 +306,7 @@ export function getCitizenFormDefaults(citizen?: Citizen): CitizenFormData {
 
 	if (citizen) {
 		return {
+			avatarUrl: citizen.avatarUrl,
 			personal: citizen.personal,
 			documents: citizen.documents,
 			contacts: citizen.contacts,
@@ -187,6 +314,18 @@ export function getCitizenFormDefaults(citizen?: Citizen): CitizenFormData {
 			relatives: citizen.relatives,
 			education: citizen.education,
 			employments: citizen.employments,
+			certifications: citizen.certifications ?? [],
+			militaryRecords: citizen.militaryRecords ?? [],
+			benefitPayments: citizen.benefitPayments ?? [],
+			taxRecords: citizen.taxRecords ?? [],
+			vehicles: citizen.vehicles ?? [],
+			properties: citizen.properties ?? [],
+			bankAccounts: citizen.bankAccounts ?? [],
+			medicalRecords: citizen.medicalRecords ?? [],
+			vaccinations: citizen.vaccinations ?? [],
+			awards: citizen.awards ?? [],
+			penalties: citizen.penalties ?? [],
+			auditLog: citizen.auditLog ?? [],
 			additional: citizen.additional,
 			benefits: citizen.benefits ?? {
 				inn: '',
@@ -205,6 +344,7 @@ export function getCitizenFormDefaults(citizen?: Citizen): CitizenFormData {
 	}
 
 	return {
+		avatarUrl: undefined,
 		personal: {
 			lastName: '',
 			firstName: '',
@@ -215,6 +355,13 @@ export function getCitizenFormDefaults(citizen?: Citizen): CitizenFormData {
 			citizenship: 'Российская Федерация',
 			maritalStatus: 'Не женат / не замужем',
 			nationality: '',
+			bloodGroup: '',
+			omsNumber: '',
+			registrationPlace: '',
+			residencePlace: '',
+			emergencyContactName: '',
+			emergencyContactPhone: '',
+			messengers: [],
 		},
 		documents: [
 			{
@@ -262,6 +409,18 @@ export function getCitizenFormDefaults(citizen?: Citizen): CitizenFormData {
 			},
 		],
 		employments: [],
+		certifications: [],
+		militaryRecords: [],
+		benefitPayments: [],
+		taxRecords: [],
+		vehicles: [],
+		properties: [],
+		bankAccounts: [],
+		medicalRecords: [],
+		vaccinations: [],
+		awards: [],
+		penalties: [],
+		auditLog: [],
 		additional: {
 			languages: ['Русский'],
 			qualifications: [],

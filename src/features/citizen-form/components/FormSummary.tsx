@@ -33,8 +33,9 @@ export function FormSummary() {
 		{ label: 'Электронная почта', value: data.contacts.email },
 		{
 			label: 'Адрес регистрации',
-			value: registrationAddress
-				? [
+			value:
+				registrationAddress ?
+					[
 						registrationAddress.country,
 						registrationAddress.region,
 						registrationAddress.city,
@@ -43,7 +44,7 @@ export function FormSummary() {
 					]
 						.filter(Boolean)
 						.join(', ')
-				: '',
+				:	'',
 		},
 		{ label: 'Иностранные языки', value: data.additional.languages.join(', ') },
 		{
@@ -63,7 +64,9 @@ export function FormSummary() {
 
 			<div className='gap-4 grid md:grid-cols-2 lg:grid-cols-3 mt-4'>
 				{personalFields.map(({ key, label }) => (
-					<div key={key} className='bg-slate-50 p-3 rounded-lg'>
+					<div
+						key={key}
+						className='bg-slate-50 p-3 rounded-lg'>
 						<p className='text-slate-500 text-xs'>{label}</p>
 						<p className='mt-1 font-medium text-slate-800 text-sm'>
 							{data.personal[key] || '—'}
@@ -74,7 +77,9 @@ export function FormSummary() {
 
 			<div className='gap-4 grid md:grid-cols-2 lg:grid-cols-3 mt-4'>
 				{summaryItems.map(({ label, value }) => (
-					<div key={label} className='bg-slate-50 p-3 rounded-lg'>
+					<div
+						key={label}
+						className='bg-slate-50 p-3 rounded-lg'>
 						<p className='text-slate-500 text-xs'>{label}</p>
 						<p className='mt-1 font-medium text-slate-800 text-sm'>
 							{value || '—'}

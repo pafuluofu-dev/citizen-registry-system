@@ -4,6 +4,7 @@ import { EmploymentAdditionalSection } from './EmploymentAdditionalSection';
 import { FamilyEducationSection } from './FamilyEducationSection';
 import { FormSummary } from './FormSummary';
 import { PersonalInfoSection } from './PersonalInfoSection';
+import { ExtendedRecordsSection } from './ExtendedRecordsSection';
 
 export function CitizenFormSteps({ step }: { step: number }) {
 	switch (step) {
@@ -18,6 +19,8 @@ export function CitizenFormSteps({ step }: { step: number }) {
 		case 4:
 			return <EmploymentAdditionalSection />;
 		case 5:
+			return <ExtendedRecordsSection />;
+		case 6:
 			return <FormSummary />;
 		default:
 			return null;

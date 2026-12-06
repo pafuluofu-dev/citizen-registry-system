@@ -10,11 +10,15 @@ import {
 	tableFeatures,
 	useTable,
 	type ColumnDef,
+	type ColumnVisibilityState,
 	type SortingState,
 } from '@tanstack/react-table';
 import { ConfirmDialog } from '../../../components/ui/ConfirmDialog';
+import { Button } from '../../../components/ui/Button';
+import { Checkbox } from '../../../components/ui/Checkbox';
 import { EmptyState } from '../../../components/ui/EmptyState';
 import { Pagination } from '../../../components/ui/Pagination';
+import { Select } from '../../../components/ui/Select';
 import type { Citizen } from '../../../types/citizen';
 import { getCitizenFullName, calculateAge } from '../../../utils/citizen';
 import { CitizenActions } from './CitizenActions';
@@ -41,11 +45,23 @@ export const CitizensTable = memo(function CitizensTable({
 	isLargeDataset,
 }: Props) {
 	const [sorting, setSorting] = useState<SortingState>([]);
+	const [columnMenuOpen, setColumnMenuOpen] = useState(false);
+	const [columnVisibility, setColumnVisibility] = useState<ColumnVisibilityState>(() => {
+		try {
+			const saved = window.localStorage.getItem('registry-citizen-columns');
+			return saved ? JSON.parse(saved) as ColumnVisibilityState : {};
+		} catch {
+			return {};
+		}
+	});
 	const [page, setPage] = useState(1);
 	const [pageSize, setPageSize] = useState(isLargeDataset ? 0 : 25);
 	const [deleteId, setDeleteId] = useState<string | null>(null);
 
 	useEffect(() => setPage(1), [citizens]);
+	useEffect(() => {
+		window.localStorage.setItem('registry-citizen-columns', JSON.stringify(columnVisibility));
+	}, [columnVisibility]);
 
 	useEffect(() => {
 		setPage(1);
@@ -160,7 +176,7 @@ export const CitizensTable = memo(function CitizensTable({
 	const table = useTable({
 		features: tableFeaturesForCitizens,
 		data: citizens,
-		columns: columnDefinitions,
+		columns: columnDefinitions.filter((column) => columnVisibility[column.id ?? ''] !== false),
 		defaultColumn: { sortFn: 'basic' },
 		state: { sorting },
 		onSortingChange: setSorting,
@@ -212,6 +228,43 @@ export const CitizensTable = memo(function CitizensTable({
 							<span className='ml-2 text-[#1E3A8A]'>· виртуальный список</span>
 						)}
 					</p>
+					<div className='relative'>
+						<Button
+							type='button'
+							size='sm'
+							variant='outline'
+							onClick={() => setColumnMenuOpen((open) => !open)}
+						>
+							Настройка колонок
+						</Button>
+						{columnMenuOpen && (
+							<div className='top-10 right-0 z-20 absolute bg-white shadow-lg p-3 border border-slate-200 rounded-lg w-64'>
+								<div className='space-y-2 max-h-72 overflow-y-auto'>
+									{columnDefinitions.filter((column) => column.id !== 'actions').map((column) => {
+										const columnId = column.id ?? '';
+										return (
+										<label key={columnId} className='flex items-center gap-2 text-slate-700 text-sm'>
+											<Checkbox
+												checked={columnVisibility[columnId] !== false}
+												onChange={(event) => setColumnVisibility((current) => ({ ...current, [columnId]: event.target.checked }))}
+											/>
+											{typeof column.header === 'string' ? column.header : (columnId || 'Колонка')}
+										</label>
+										);
+									})}
+								</div>
+								<Button
+									type='button'
+									size='sm'
+									variant='ghost'
+									className='mt-3'
+									onClick={() => setColumnVisibility({})}
+								>
+									Сбросить
+								</Button>
+							</div>
+						)}
+					</div>
 				</div>
 				{rows.length === 0 ? (
 					<EmptyState
@@ -319,20 +372,20 @@ export const CitizensTable = memo(function CitizensTable({
 				<div className='flex flex-wrap justify-between items-center gap-3 px-4 py-3 border-slate-100 border-t'>
 					<div className='flex items-center gap-2 text-slate-500 text-sm'>
 						<span>На странице</span>
-						<select
+						<Select
 							value={pageSize}
 							aria-label='Количество записей на странице'
 							onChange={(event) => {
 								setPageSize(Number(event.target.value));
 								setPage(1);
 							}}
-							className='px-2 border border-slate-200 rounded-md h-8'
+							className='!w-auto !h-8 px-2'
 						>
 							<option value={0}>Все (виртуально)</option>
 							<option value={25}>25</option>
 							<option value={50}>50</option>
 							<option value={100}>100</option>
-						</select>
+						</Select>
 					</div>
 
 					<div className='flex items-center gap-3'>

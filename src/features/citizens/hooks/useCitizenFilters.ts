@@ -1,4 +1,4 @@
-import { useDeferredValue, useEffect, useMemo, useState } from 'react';
+import { useDeferredValue, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import type { Citizen } from '../../../types/citizen';
 import { calculateAge, getCitizenFullName } from '../../../utils/citizen';
@@ -24,19 +24,10 @@ const initialFilters: CitizenFilterValues = {
 export function useCitizenFilters(citizens: Citizen[]) {
 	const [searchParams, setSearchParams] = useSearchParams();
 	const queryFromUrl = searchParams.get('q') ?? '';
-	const [filters, setFilters] = useState({
-		...initialFilters,
-		query: queryFromUrl,
-	});
-	const deferredQuery = useDeferredValue(filters.query);
+	const [filters, setFilters] = useState(initialFilters);
+	const currentFilters = { ...filters, query: queryFromUrl };
+	const deferredQuery = useDeferredValue(currentFilters.query);
 
-	useEffect(() => {
-		setFilters((current) =>
-			current.query === queryFromUrl
-				? current
-				: { ...current, query: queryFromUrl },
-		);
-	}, [queryFromUrl]);
 
 	const filteredCitizens = useMemo(() => {
 		const query = deferredQuery.trim().toLowerCase();
@@ -44,38 +35,42 @@ export function useCitizenFilters(citizens: Citizen[]) {
 		return citizens.filter((citizen) => {
 			const age = calculateAge(citizen.personal.birthDate);
 			const matchesAge =
-				!filters.age ||
-				(filters.age === '18-30' && age >= 18 && age <= 30) ||
-				(filters.age === '31-45' && age >= 31 && age <= 45) ||
-				(filters.age === '46-60' && age >= 46 && age <= 60) ||
-				(filters.age === '60+' && age > 60);
+				!currentFilters.age ||
+				(currentFilters.age === '18-30' && age >= 18 && age <= 30) ||
+				(currentFilters.age === '31-45' && age >= 31 && age <= 45) ||
+				(currentFilters.age === '46-60' && age >= 46 && age <= 60) ||
+				(currentFilters.age === '60+' && age > 60);
 
 			return (
 				(!query ||
 					getCitizenFullName(citizen).toLowerCase().includes(query) ||
-					citizen.id.toLowerCase().includes(query)) &&
-				(!filters.gender || citizen.personal.gender === filters.gender) &&
-				(!filters.marital ||
-					citizen.personal.maritalStatus === filters.marital) &&
-				(!filters.education ||
-					citizen.education[0]?.level === filters.education) &&
-				(!filters.status || citizen.status === filters.status) &&
+					citizen.id.toLowerCase().includes(query) ||
+					citizen.contacts.primaryPhone.toLowerCase().includes(query) ||
+					citizen.contacts.secondaryPhone.toLowerCase().includes(query) ||
+					citizen.contacts.email.toLowerCase().includes(query) ||
+					citizen.benefits.inn.includes(query) ||
+					citizen.benefits.snils.toLowerCase().includes(query) ||
+					citizen.documents.some((document) =>
+						document.number.toLowerCase().includes(query),
+					)) &&
+				(!currentFilters.gender || citizen.personal.gender === currentFilters.gender) &&
+				(!currentFilters.marital || citizen.personal.maritalStatus === currentFilters.marital) &&
+				(!currentFilters.education || citizen.education[0]?.level === currentFilters.education) &&
+				(!currentFilters.status || citizen.status === currentFilters.status) &&
 				matchesAge
 			);
 		});
 	}, [
 		citizens,
 		deferredQuery,
-		filters.age,
-		filters.education,
-		filters.gender,
-		filters.marital,
-		filters.status,
+		currentFilters.age,
+		currentFilters.education,
+		currentFilters.gender,
+		currentFilters.marital,
+		currentFilters.status,
 	]);
 
 	const updateFilter = (key: keyof CitizenFilterValues, value: string) => {
-		setFilters((current) => ({ ...current, [key]: value }));
-
 		if (key === 'query') {
 			setSearchParams(
 				(current) => {
@@ -88,6 +83,8 @@ export function useCitizenFilters(citizens: Citizen[]) {
 				},
 				{ replace: true },
 			);
+		} else {
+			setFilters((current) => ({ ...current, [key]: value }));
 		}
 	};
 	const resetFilters = () => {
@@ -105,7 +102,7 @@ export function useCitizenFilters(citizens: Citizen[]) {
 			);
 		}
 	};
-	const hasFilters = Object.values(filters).some(Boolean);
+	const hasFilters = Object.values(currentFilters).some(Boolean);
 
-	return { filters, filteredCitizens, updateFilter, resetFilters, hasFilters };
+	return { filters: currentFilters, filteredCitizens, updateFilter, resetFilters, hasFilters };
 }

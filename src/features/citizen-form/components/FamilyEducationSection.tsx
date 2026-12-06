@@ -29,8 +29,7 @@ export function FamilyEducationSection() {
 									relation: 'Ребёнок',
 									details: '',
 								})
-							}
-						>
+							}>
 							<Plus size={15} />
 							Добавить родственника
 						</Button>
@@ -39,14 +38,12 @@ export function FamilyEducationSection() {
 				{relatives.fields.map((field, index) => (
 					<div
 						key={field.id}
-						className='gap-3 grid md:grid-cols-4 mb-3 p-4 border border-slate-100 rounded-lg'
-					>
+						className='gap-3 grid md:grid-cols-4 mb-3 p-4 border border-slate-100 rounded-lg'>
 						<FormField
 							label='ФИО'
 							error={
 								form.formState.errors.relatives?.[index]?.fullName?.message
-							}
-						>
+							}>
 							<Input {...form.register(`relatives.${index}.fullName`)} />
 						</FormField>
 
@@ -61,8 +58,7 @@ export function FamilyEducationSection() {
 							label='Родство'
 							error={
 								form.formState.errors.relatives?.[index]?.relation?.message
-							}
-						>
+							}>
 							<Select {...form.register(`relatives.${index}.relation`)}>
 								<option>Супруг / супруга</option>
 								<option>Ребёнок</option>
@@ -73,7 +69,9 @@ export function FamilyEducationSection() {
 						</FormField>
 
 						<div className='flex gap-2'>
-							<FormField label='Дополнительно' className='flex-1'>
+							<FormField
+								label='Дополнительно'
+								className='flex-1'>
 								<Input {...form.register(`relatives.${index}.details`)} />
 							</FormField>
 
@@ -82,15 +80,16 @@ export function FamilyEducationSection() {
 								variant='ghost'
 								aria-label='Удалить родственника'
 								onClick={() => relatives.remove(index)}
-								className='mt-6 text-red-600'
-							>
+								className='mt-6 text-red-600'>
 								<Trash2 size={16} />
 							</Button>
 						</div>
 					</div>
 				))}
 				{form.formState.errors.relatives?.message && (
-					<p role='alert' className='text-red-600 text-xs'>
+					<p
+						role='alert'
+						className='text-red-600 text-xs'>
 						{form.formState.errors.relatives.message}
 					</p>
 				)}
@@ -114,8 +113,7 @@ export function FamilyEducationSection() {
 									graduationYear: '',
 									status: 'Завершено',
 								})
-							}
-						>
+							}>
 							<Plus size={15} />
 							Добавить образование
 						</Button>
@@ -124,12 +122,10 @@ export function FamilyEducationSection() {
 				{education.fields.map((field, index) => (
 					<div
 						key={field.id}
-						className='gap-3 grid md:grid-cols-3 mb-3 p-4 border border-slate-100 rounded-lg'
-					>
+						className='gap-3 grid md:grid-cols-3 mb-3 p-4 border border-slate-100 rounded-lg'>
 						<FormField
 							label='Уровень'
-							error={form.formState.errors.education?.[index]?.level?.message}
-						>
+							error={form.formState.errors.education?.[index]?.level?.message}>
 							<Select {...form.register(`education.${index}.level`)}>
 								<option>Среднее общее</option>
 								<option>Среднее профессиональное</option>
@@ -142,8 +138,7 @@ export function FamilyEducationSection() {
 							label='Учебное заведение'
 							error={
 								form.formState.errors.education?.[index]?.institution?.message
-							}
-						>
+							}>
 							<Input {...form.register(`education.${index}.institution`)} />
 						</FormField>
 
@@ -151,8 +146,7 @@ export function FamilyEducationSection() {
 							label='Специальность'
 							error={
 								form.formState.errors.education?.[index]?.specialty?.message
-							}
-						>
+							}>
 							<Input {...form.register(`education.${index}.specialty`)} />
 						</FormField>
 
@@ -160,8 +154,7 @@ export function FamilyEducationSection() {
 							label='Квалификация'
 							error={
 								form.formState.errors.education?.[index]?.qualification?.message
-							}
-						>
+							}>
 							<Input {...form.register(`education.${index}.qualification`)} />
 						</FormField>
 
@@ -170,8 +163,7 @@ export function FamilyEducationSection() {
 							error={
 								form.formState.errors.education?.[index]?.enrollmentYear
 									?.message
-							}
-						>
+							}>
 							<Input
 								type='number'
 								{...form.register(`education.${index}.enrollmentYear`)}
@@ -183,8 +175,7 @@ export function FamilyEducationSection() {
 							error={
 								form.formState.errors.education?.[index]?.graduationYear
 									?.message
-							}
-						>
+							}>
 							<Input
 								type='number'
 								{...form.register(`education.${index}.graduationYear`)}
@@ -193,8 +184,7 @@ export function FamilyEducationSection() {
 
 						<FormField
 							label='Статус обучения'
-							error={form.formState.errors.education?.[index]?.status?.message}
-						>
+							error={form.formState.errors.education?.[index]?.status?.message}>
 							<Select {...form.register(`education.${index}.status`)}>
 								<option>Учится</option>
 								<option>Завершено</option>
@@ -207,14 +197,15 @@ export function FamilyEducationSection() {
 							variant='ghost'
 							aria-label='Удалить образование'
 							onClick={() => education.remove(index)}
-							className='self-end text-red-600'
-						>
+							className='self-end text-red-600'>
 							<Trash2 size={16} />
 						</Button>
 					</div>
 				))}
 				{form.formState.errors.education?.message && (
-					<p role='alert' className='text-red-600 text-xs'>
+					<p
+						role='alert'
+						className='text-red-600 text-xs'>
 						{form.formState.errors.education.message}
 					</p>
 				)}

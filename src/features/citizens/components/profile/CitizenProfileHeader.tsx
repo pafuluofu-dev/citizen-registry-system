@@ -4,13 +4,15 @@ import { Button } from '../../../../components/ui/Button';
 import type { Citizen } from '../../../../types/citizen';
 import { calculateAge, getCitizenFullName } from '../../../../utils/citizen';
 import { InfoField } from './InfoField';
+import { AvatarUpload } from '../../../../components/ui/AvatarUpload';
 
 interface Props {
 	citizen: Citizen;
 	onDelete: () => void;
+	onAvatarChange: (value?: string) => void;
 }
 
-export function CitizenProfileHeader({ citizen, onDelete }: Props) {
+export function CitizenProfileHeader({ citizen, onDelete, onAvatarChange }: Props) {
 	return (
 		<>
 			<Link
@@ -23,10 +25,11 @@ export function CitizenProfileHeader({ citizen, onDelete }: Props) {
 			<section className='bg-white p-5 border border-slate-200 rounded-xl'>
 				<div className='flex flex-wrap justify-between items-start gap-4'>
 					<div className='flex items-center gap-4'>
-						<div className='flex justify-center items-center bg-slate-100 rounded-full w-16 h-16 font-bold text-slate-700 text-xl'>
-							{citizen.personal.firstName[0]}
-							{citizen.personal.lastName[0]}
-						</div>
+						<AvatarUpload
+							name={getCitizenFullName(citizen)}
+							value={citizen.avatarUrl}
+							onChange={onAvatarChange}
+						/>
 
 						<div>
 							<h1 className='font-bold text-slate-900 text-xl'>

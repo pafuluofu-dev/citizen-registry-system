@@ -23,6 +23,13 @@ export function CitizenPersonalSection({ citizen }: { citizen: Citizen }) {
 			<InfoField label='Семейное положение' value={personal.maritalStatus} />
 
 			<InfoField label='Национальность' value={personal.nationality} />
+			<InfoField label='Группа крови' value={personal.bloodGroup} />
+			<InfoField label='Полис ОМС' value={personal.omsNumber} numeric />
+			<InfoField label='Адрес регистрации' value={personal.registrationPlace} />
+			<InfoField label='Адрес проживания' value={personal.residencePlace} />
+			<InfoField label='Экстренный контакт' value={personal.emergencyContactName} />
+			<InfoField label='Телефон экстренного контакта' value={personal.emergencyContactPhone} numeric />
+			<InfoField label='Мессенджеры' value={personal.messengers?.join(', ')} />
 		</div>
 	);
 }
