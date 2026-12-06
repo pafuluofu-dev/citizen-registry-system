@@ -1,4 +1,3 @@
-import { memo } from 'react';
 import { Link } from 'react-router-dom';
 import { Mars, UserRoundPlus, Users, Venus } from 'lucide-react';
 import { PageHeader } from '../components/layout/PageHeader';
@@ -10,19 +9,16 @@ import { RegistrationChart } from '../features/dashboard/components/Registration
 import { StatCard } from '../features/dashboard/components/StatCard';
 import { useDashboardData } from '../features/dashboard/hooks/useDashboardData';
 
-export const Dashboard = memo(function Dashboard() {
+export function Dashboard() {
 	const { citizens } = useCitizens();
-
 	const { statistics, ageData, educationData, maritalData, recent, monthly } =
 		useDashboardData(citizens);
-	const malePercent =
-		statistics.total ?
-			Math.round((statistics.male / statistics.total) * 100)
-		:	0;
-	const femalePercent =
-		statistics.total ?
-			Math.round((statistics.female / statistics.total) * 100)
-		:	0;
+	const malePercent = statistics.total
+		? Math.round((statistics.male / statistics.total) * 100)
+		: 0;
+	const femalePercent = statistics.total
+		? Math.round((statistics.female / statistics.total) * 100)
+		: 0;
 	const statCards = [
 		{
 			label: 'Всего граждан',
@@ -60,9 +56,7 @@ export const Dashboard = memo(function Dashboard() {
 				title='Обзор системы'
 				eyebrow='Аналитика и показатели'
 				actions={
-					<Link
-						to='/citizens/new'
-						className='ui-primary-button'>
+					<Link to='/citizens/new' className='ui-primary-button'>
 						Добавить гражданина
 					</Link>
 				}
@@ -70,10 +64,7 @@ export const Dashboard = memo(function Dashboard() {
 
 			<div className='gap-4 grid sm:grid-cols-2 xl:grid-cols-4'>
 				{statCards.map((card) => (
-					<StatCard
-						key={card.label}
-						{...card}
-					/>
+					<StatCard key={card.label} {...card} />
 				))}
 			</div>
 
@@ -84,10 +75,7 @@ export const Dashboard = memo(function Dashboard() {
 			</div>
 
 			<div className='gap-6 grid md:grid-cols-2'>
-				<DistributionChart
-					title='Уровень образования'
-					data={educationData}
-				/>
+				<DistributionChart title='Уровень образования' data={educationData} />
 
 				<DistributionChart
 					title='Семейное положение'
@@ -100,4 +88,4 @@ export const Dashboard = memo(function Dashboard() {
 			<RecentCitizens citizens={recent} />
 		</div>
 	);
-});
+}

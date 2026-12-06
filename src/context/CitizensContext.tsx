@@ -1,23 +1,22 @@
+/* oxlint-disable react/only-export-components */
 import {
 	createContext,
-
 	useCallback,
 	useContext,
-
 	useEffect,
-
 	useMemo,
 	startTransition,
 	useState,
 	type ReactNode,
 } from 'react';
-import { z } from 'zod';
 import { generateCitizens, generateCitizensAsync } from '../data/mockCitizens';
-import { citizenFormSchema } from '../features/citizen-form/schema';
 import type { Citizen, CitizenBenefits } from '../types/citizen';
-
-const storageKey = 'registry-citizens';
-
+import { getErrorMessage } from '../utils/getErrorMessage';
+import {
+	CITIZENS_STORAGE_KEY,
+	parseCitizenStoragePayload,
+	serializeCitizenStoragePayload,
+} from '../utils/citizenStorage';
 const persistenceLimit = 500;
 
 interface InitialCitizensState {
@@ -55,26 +54,14 @@ function readInitialCitizens(): InitialCitizensState {
 	}
 
 	try {
-		const stored = window.localStorage.getItem(storageKey);
+		const stored = window.localStorage.getItem(CITIZENS_STORAGE_KEY);
 
 		if (!stored) return { citizens: generateCitizens(), storageError: null };
 
-		const parsed: unknown = JSON.parse(stored);
-
-		const result = z
-			.array(
-				citizenFormSchema.extend({
-					id: z.string(),
-					benefits: citizenFormSchema.shape.benefits.optional(),
-				}),
-			)
-			.safeParse(parsed);
-		if (!result.success) {
-			throw new Error('Сохранённые данные имеют неверный формат.');
-		}
+		const parsed = parseCitizenStoragePayload(stored);
 
 		return {
-			citizens: result.data.map((citizen) => ({
+			citizens: parsed.map((citizen) => ({
 				...citizen,
 				benefits: { ...(citizen.benefits ?? emptyBenefits) },
 			})),
@@ -87,7 +74,7 @@ function readInitialCitizens(): InitialCitizensState {
 		);
 
 		const detail =
-			error instanceof Error ? error.message : 'Неизвестная ошибка чтения.';
+			getErrorMessage(error, 'Неизвестная ошибка чтения.');
 		return {
 			citizens: generateCitizens(),
 			storageError: `Не удалось загрузить локальные данные: ${detail}`,
@@ -97,19 +84,14 @@ function readInitialCitizens(): InitialCitizensState {
 
 export function CitizensProvider({ children }: { children: ReactNode }) {
 	const [initialState] = useState(readInitialCitizens);
-
 	const [citizens, setCitizens] = useState(initialState.citizens);
-
 	const [storageError, setStorageError] = useState(initialState.storageError);
-
 	const [storageBlocked, setStorageBlocked] = useState(
 		initialState.storageError !== null,
 	);
-
 	const [generationDuration, setGenerationDuration] = useState<number | null>(
 		null,
 	);
-
 	const [isGenerating, setIsGenerating] = useState(false);
 
 	useEffect(() => {
@@ -117,16 +99,16 @@ export function CitizensProvider({ children }: { children: ReactNode }) {
 
 		if (citizens.length > persistenceLimit) {
 			try {
-				window.localStorage.removeItem(storageKey);
+				window.localStorage.removeItem(CITIZENS_STORAGE_KEY);
 			} catch (error) {
 				const detail =
-					error instanceof Error ?
-						error.message
-					:	'Неизвестная ошибка удаления.';
-				setStorageError(
-					`Не удалось удалить большой набор из хранилища: ${detail}`,
-				);
-				setStorageBlocked(true);
+					getErrorMessage(error, 'Неизвестная ошибка удаления.');
+				window.setTimeout(() => {
+					setStorageError(
+						`Не удалось удалить большой набор из хранилища: ${detail}`,
+					);
+					setStorageBlocked(true);
+				}, 0);
 			}
 
 			return;
@@ -135,29 +117,30 @@ export function CitizensProvider({ children }: { children: ReactNode }) {
 		if (storageBlocked) return;
 
 		try {
-			window.localStorage.setItem(storageKey, JSON.stringify(citizens));
+			window.localStorage.setItem(
+				CITIZENS_STORAGE_KEY,
+				serializeCitizenStoragePayload(citizens),
+			);
 		} catch (error) {
-			const detail =
-				error instanceof Error ? error.message : 'Неизвестная ошибка записи.';
-			setStorageError(`Не удалось сохранить локальные данные: ${detail}`);
-			setStorageBlocked(true);
+			const detail = getErrorMessage(error, 'Неизвестная ошибка записи.');
+			window.setTimeout(() => {
+				setStorageError(`Не удалось сохранить локальные данные: ${detail}`);
+				setStorageBlocked(true);
+			}, 0);
 		}
 	}, [citizens, storageBlocked]);
 
 	const addCitizen = useCallback((citizen: Citizen) => {
 		setCitizens((current) => [citizen, ...current]);
 	}, []);
-
 	const updateCitizen = useCallback((citizen: Citizen) => {
 		setCitizens((current) =>
 			current.map((item) => (item.id === citizen.id ? citizen : item)),
 		);
 	}, []);
-
 	const deleteCitizen = useCallback((id: string) => {
 		setCitizens((current) => current.filter((item) => item.id !== id));
 	}, []);
-
 	const regenerateCitizens = useCallback((count: number) => {
 		setIsGenerating(true);
 		window.setTimeout(async () => {
@@ -173,28 +156,24 @@ export function CitizensProvider({ children }: { children: ReactNode }) {
 					setIsGenerating(false);
 				});
 			} catch (error) {
-				const detail =
-					error instanceof Error ? error.message : 'Неизвестная ошибка.';
+				const detail = getErrorMessage(error, 'Неизвестная ошибка.');
 				setStorageError(`Не удалось сформировать демо-набор: ${detail}`);
 				setIsGenerating(false);
 			}
 		}, 0);
 	}, []);
-
 	const resetStorage = useCallback(() => {
 		try {
-			window.localStorage.removeItem(storageKey);
+			window.localStorage.removeItem(CITIZENS_STORAGE_KEY);
 			setStorageError(null);
 			setStorageBlocked(false);
 			setCitizens(generateCitizens());
 		} catch (error) {
-			const detail =
-				error instanceof Error ? error.message : 'Неизвестная ошибка сброса.';
+			const detail = getErrorMessage(error, 'Неизвестная ошибка сброса.');
 			setStorageError(`Не удалось сбросить локальные данные: ${detail}`);
 			setStorageBlocked(true);
 		}
 	}, []);
-
 	const value = useMemo(
 		() => ({
 			citizens,

@@ -9,7 +9,6 @@ import { FormSectionHeader } from './FormSectionHeader';
 
 export function AddressesSection() {
 	const form = useFormContext<CitizenFormData>();
-
 	const addresses = useFieldArray({ control: form.control, name: 'addresses' });
 
 	return (
@@ -33,7 +32,8 @@ export function AddressesSection() {
 								apartment: '',
 								postalCode: '',
 							})
-						}>
+						}
+					>
 						<Plus size={15} />
 						Добавить адрес
 					</Button>
@@ -42,7 +42,8 @@ export function AddressesSection() {
 			{addresses.fields.map((field, index) => (
 				<div
 					key={field.id}
-					className='gap-3 grid md:grid-cols-3 mb-3 p-4 border border-slate-100 rounded-lg'>
+					className='gap-3 grid md:grid-cols-3 mb-3 p-4 border border-slate-100 rounded-lg'
+				>
 					<FormField label='Тип адреса'>
 						<Select {...form.register(`addresses.${index}.type`)}>
 							<option>Регистрация</option>
@@ -52,32 +53,37 @@ export function AddressesSection() {
 
 					<FormField
 						label='Страна'
-						error={form.formState.errors.addresses?.[index]?.country?.message}>
+						error={form.formState.errors.addresses?.[index]?.country?.message}
+					>
 						<Input {...form.register(`addresses.${index}.country`)} />
 					</FormField>
 
 					<FormField
 						label='Регион'
-						error={form.formState.errors.addresses?.[index]?.region?.message}>
+						error={form.formState.errors.addresses?.[index]?.region?.message}
+					>
 						<Input {...form.register(`addresses.${index}.region`)} />
 					</FormField>
 
 					<FormField
 						label='Город'
-						error={form.formState.errors.addresses?.[index]?.city?.message}>
+						error={form.formState.errors.addresses?.[index]?.city?.message}
+					>
 						<Input {...form.register(`addresses.${index}.city`)} />
 					</FormField>
 
 					<FormField
 						label='Улица'
-						error={form.formState.errors.addresses?.[index]?.street?.message}>
+						error={form.formState.errors.addresses?.[index]?.street?.message}
+					>
 						<Input {...form.register(`addresses.${index}.street`)} />
 					</FormField>
 
 					<div className='gap-2 grid grid-cols-3'>
 						<FormField
 							label='Дом'
-							error={form.formState.errors.addresses?.[index]?.house?.message}>
+							error={form.formState.errors.addresses?.[index]?.house?.message}
+						>
 							<Input
 								className='font-mono'
 								{...form.register(`addresses.${index}.house`)}
@@ -103,7 +109,8 @@ export function AddressesSection() {
 						label='Индекс'
 						error={
 							form.formState.errors.addresses?.[index]?.postalCode?.message
-						}>
+						}
+					>
 						<Input
 							className='font-mono'
 							{...form.register(`addresses.${index}.postalCode`)}
@@ -115,15 +122,14 @@ export function AddressesSection() {
 						variant='ghost'
 						aria-label='Удалить адрес'
 						onClick={() => addresses.remove(index)}
-						className='self-end text-red-600'>
+						className='self-end text-red-600'
+					>
 						<Trash2 size={16} />
 					</Button>
 				</div>
 			))}
 			{form.formState.errors.addresses?.message && (
-				<p
-					role='alert'
-					className='text-red-600 text-xs'>
+				<p role='alert' className='text-red-600 text-xs'>
 					{form.formState.errors.addresses.message}
 				</p>
 			)}

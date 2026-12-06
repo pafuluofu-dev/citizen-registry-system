@@ -13,7 +13,8 @@ export function Pagination({ page, pageCount, onPageChange }: Props) {
 				variant='outline'
 				size='sm'
 				disabled={page <= 1}
-				onClick={() => onPageChange(page - 1)}>
+				onClick={() => onPageChange(page - 1)}
+			>
 				Назад
 			</Button>
 
@@ -25,7 +26,8 @@ export function Pagination({ page, pageCount, onPageChange }: Props) {
 				variant='outline'
 				size='sm'
 				disabled={page >= pageCount}
-				onClick={() => onPageChange(page + 1)}>
+				onClick={() => onPageChange(page + 1)}
+			>
 				Вперёд
 			</Button>
 		</div>

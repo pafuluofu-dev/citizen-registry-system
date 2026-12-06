@@ -55,12 +55,16 @@ export const citizenFormSchema = z.object({
 			}),
 		)
 		.min(1, 'Добавьте хотя бы один адрес'),
-	familyStatus: z.string().min(1, 'Укажите семейное положение'),
 	relatives: z.array(
 		z.object({
 			id: z.string(),
 			fullName: z.string().trim().min(3, 'Укажите ФИО родственника'),
-			birthDate: z.string(),
+			birthDate: z
+				.string()
+				.min(1, 'Укажите дату рождения родственника')
+				.refine((value) => value <= getLocalDateString(), {
+					message: 'Дата рождения родственника не может быть в будущем',
+				}),
 			relation: z.string().trim().min(2, 'Укажите степень родства'),
 			details: z.string(),
 		}),
@@ -74,8 +78,14 @@ export const citizenFormSchema = z.object({
 					institution: z.string().trim().min(2, 'Укажите учебное заведение'),
 					specialty: z.string().trim().min(2, 'Укажите специальность'),
 					qualification: z.string().trim().min(2, 'Укажите квалификацию'),
-					enrollmentYear: z.string().trim().min(4, 'Укажите год поступления'),
-					graduationYear: z.string().trim().min(4, 'Укажите год окончания'),
+					enrollmentYear: z
+						.string()
+						.trim()
+						.regex(/^\d{4}$/, 'Укажите год поступления в формате ГГГГ'),
+					graduationYear: z
+						.string()
+						.trim()
+						.regex(/^\d{4}$/, 'Укажите год окончания в формате ГГГГ'),
 					status: z.enum(['Учится', 'Завершено', 'Отчислен']),
 				})
 				.refine(
@@ -129,8 +139,17 @@ export const citizenFormSchema = z.object({
 		updatedAt: z.string(),
 	}),
 	benefits: z.object({
-		inn: z.string(),
-		snils: z.string(),
+		inn: z
+			.string()
+			.refine((value) => value === '' || /^(?:\d{10}|\d{12})$/.test(value), {
+				message: 'ИНН должен содержать 10 или 12 цифр',
+			}),
+		snils: z
+			.string()
+			.refine(
+				(value) => value === '' || /^\d{3}-\d{3}-\d{3} \d{2}$/.test(value),
+				{ message: 'СНИЛС должен иметь формат XXX-XXX-XXX XX' },
+			),
 		omsNumber: z.string(),
 		militaryStatus: z.enum([
 			'Не военнообязанный',
@@ -165,7 +184,6 @@ export function getCitizenFormDefaults(citizen?: Citizen): CitizenFormData {
 			documents: citizen.documents,
 			contacts: citizen.contacts,
 			addresses: citizen.addresses,
-			familyStatus: citizen.familyStatus,
 			relatives: citizen.relatives,
 			education: citizen.education,
 			employments: citizen.employments,
@@ -230,7 +248,6 @@ export function getCitizenFormDefaults(citizen?: Citizen): CitizenFormData {
 				postalCode: '',
 			},
 		],
-		familyStatus: 'Не женат / не замужем',
 		relatives: [],
 		education: [
 			{

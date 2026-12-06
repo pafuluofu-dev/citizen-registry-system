@@ -8,6 +8,13 @@ export interface PersonalInfo {
 	citizenship: string;
 	maritalStatus: string;
 	nationality: string;
+	bloodGroup?: string;
+	omsNumber?: string;
+	registrationPlace?: string;
+	residencePlace?: string;
+	emergencyContactName?: string;
+	emergencyContactPhone?: string;
+	messengers?: string[];
 }
 
 export interface PassportInfo {
@@ -85,32 +92,143 @@ export interface CitizenBenefits {
 	snils: string;
 	omsNumber: string;
 	militaryStatus:
-		| 'Не военнообязанный'
-		| 'Военнообязанный'
-		| 'В запасе'
-		| 'Освобождён';
+		'Не военнообязанный' | 'Военнообязанный' | 'В запасе' | 'Освобождён';
 	militaryRank: string;
 	disabilityGroup: 'Нет' | 'I группа' | 'II группа' | 'III группа';
 	benefitCategory:
-		| 'Нет'
-		| 'Ветеран труда'
-		| 'Многодетная семья'
-		| 'Инвалид'
-		| 'Пенсионер';
+		'Нет' | 'Ветеран труда' | 'Многодетная семья' | 'Инвалид' | 'Пенсионер';
 	taxDeduction: boolean;
 	pensioner: boolean;
 }
 
+export interface Certification {
+	id: string;
+	name: string;
+	issuer: string;
+	issueDate: string;
+	expiryDate: string;
+	number: string;
+}
+
+export interface MilitaryRecord {
+	id: string;
+	registrationNumber: string;
+	commission: string;
+	rank: string;
+	category: string;
+	validUntil: string;
+}
+
+export interface BenefitPayment {
+	id: string;
+	category: string;
+	type: string;
+	amount: number;
+	startDate: string;
+	endDate: string;
+	status: string;
+}
+
+export interface TaxRecord {
+	id: string;
+	year: number;
+	type: string;
+	amount: number;
+	status: string;
+	authority: string;
+}
+
+export interface Vehicle {
+	id: string;
+	type: string;
+	brand: string;
+	model: string;
+	registrationNumber: string;
+	vin: string;
+}
+
+export interface Property {
+	id: string;
+	type: string;
+	address: string;
+	cadastralNumber: string;
+	area: number;
+	ownershipShare: number;
+}
+
+export interface BankAccount {
+	id: string;
+	bankName: string;
+	accountNumber: string;
+	bik: string;
+	currency: string;
+}
+
+export interface MedicalRecord {
+	id: string;
+	type: string;
+	policyNumber: string;
+	clinic: string;
+	date: string;
+	result: string;
+	nextDate: string;
+}
+
+export interface Vaccination {
+	id: string;
+	name: string;
+	date: string;
+	dose: string;
+	clinic: string;
+}
+
+export interface Award {
+	id: string;
+	name: string;
+	issuer: string;
+	date: string;
+	number: string;
+}
+
+export interface Penalty {
+	id: string;
+	type: string;
+	date: string;
+	authority: string;
+	status: string;
+	amount: number;
+}
+
+export interface AuditLogEntry {
+	id: string;
+	date: string;
+	actor: string;
+	action: string;
+	comment: string;
+}
+
 export interface Citizen {
 	id: string;
+	avatarUrl?: string;
 	personal: PersonalInfo;
 	documents: PassportInfo[];
 	contacts: ContactInfo;
 	addresses: Address[];
-	familyStatus: string;
 	relatives: FamilyMember[];
 	education: Education[];
 	employments: Employment[];
+	certifications: Certification[];
+	militaryRecords: MilitaryRecord[];
+	benefitPayments: BenefitPayment[];
+	taxRecords: TaxRecord[];
+	vehicles: Vehicle[];
+	properties: Property[];
+	bankAccounts: BankAccount[];
+	medicalRecords: MedicalRecord[];
+	vaccinations: Vaccination[];
+	awards: Award[];
+	penalties: Penalty[];
+	auditLog: AuditLogEntry[];
 	additional: AdditionalInfo;
 	benefits: CitizenBenefits;
 	status: 'Активная' | 'На проверке' | 'Архивная';

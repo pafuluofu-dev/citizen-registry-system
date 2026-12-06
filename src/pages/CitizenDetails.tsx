@@ -1,4 +1,4 @@
-import { memo, useState } from 'react';
+import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ConfirmDialog } from '../components/ui/ConfirmDialog';
 import { useCitizens } from '../context/CitizensContext';
@@ -7,17 +7,12 @@ import { CitizenProfileHeader } from '../features/citizens/components/profile/Ci
 import { CitizenProfileSections } from '../features/citizens/components/profile/CitizenProfileSections';
 import { getCitizenFullName } from '../utils/citizen';
 
-export const CitizenDetails = memo(function CitizenDetails() {
+export function CitizenDetails() {
 	const { id } = useParams();
-
 	const navigate = useNavigate();
-
 	const { citizens, deleteCitizen } = useCitizens();
-
 	const citizen = citizens.find((item) => item.id === id);
-
 	const [selectedTab, setSelectedTab] = useState('personal');
-
 	const [confirmDelete, setConfirmDelete] = useState(false);
 
 	if (!citizen) {
@@ -29,7 +24,8 @@ export const CitizenDetails = memo(function CitizenDetails() {
 
 				<Link
 					to='/citizens'
-					className='inline-block mt-4 text-[#1E3A8A] text-sm'>
+					className='inline-block mt-4 text-[#1E3A8A] text-sm'
+				>
 					Вернуться к картотеке
 				</Link>
 			</div>
@@ -69,4 +65,4 @@ export const CitizenDetails = memo(function CitizenDetails() {
 			/>
 		</div>
 	);
-});
+}

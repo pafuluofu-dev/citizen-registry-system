@@ -20,9 +20,7 @@ function EmploymentFields({
 	const { control, formState, getValues, register, setValue } =
 		useFormContext<CitizenFormData>();
 	const currentFieldName = `employments.${index}.current` as const;
-
 	const endDateFieldName = `employments.${index}.endDate` as const;
-
 	const current = useWatch({ control, name: currentFieldName });
 
 	useEffect(() => {
@@ -35,40 +33,38 @@ function EmploymentFields({
 		<div className='gap-3 grid md:grid-cols-3 mb-3 p-4 border border-slate-100 rounded-lg'>
 			<FormField
 				label='Организация'
-				error={formState.errors.employments?.[index]?.organization?.message}>
+				error={formState.errors.employments?.[index]?.organization?.message}
+			>
 				<Input {...register(`employments.${index}.organization`)} />
 			</FormField>
 
 			<FormField
 				label='Должность'
-				error={formState.errors.employments?.[index]?.position?.message}>
+				error={formState.errors.employments?.[index]?.position?.message}
+			>
 				<Input {...register(`employments.${index}.position`)} />
 			</FormField>
 
 			<FormField
 				label='Сфера деятельности'
-				error={formState.errors.employments?.[index]?.industry?.message}>
+				error={formState.errors.employments?.[index]?.industry?.message}
+			>
 				<Input {...register(`employments.${index}.industry`)} />
 			</FormField>
 
 			<FormField
 				label='Дата трудоустройства'
-				error={formState.errors.employments?.[index]?.startDate?.message}>
-				<Input
-					type='date'
-					{...register(`employments.${index}.startDate`)}
-				/>
+				error={formState.errors.employments?.[index]?.startDate?.message}
+			>
+				<Input type='date' {...register(`employments.${index}.startDate`)} />
 			</FormField>
 
 			<FormField
 				label='Дата увольнения'
 				required={!current}
-				error={formState.errors.employments?.[index]?.endDate?.message}>
-				<Input
-					type='date'
-					disabled={current}
-					{...register(endDateFieldName)}
-				/>
+				error={formState.errors.employments?.[index]?.endDate?.message}
+			>
+				<Input type='date' disabled={current} {...register(endDateFieldName)} />
 			</FormField>
 
 			<FormField label='Рабочий телефон'>
@@ -88,7 +84,8 @@ function EmploymentFields({
 				variant='ghost'
 				aria-label='Удалить место работы'
 				onClick={onRemove}
-				className='self-end text-red-600'>
+				className='self-end text-red-600'
+			>
 				<Trash2 size={16} />
 			</Button>
 		</div>
@@ -97,31 +94,24 @@ function EmploymentFields({
 
 export function EmploymentAdditionalSection() {
 	const form = useFormContext<CitizenFormData>();
-
 	const [newLanguage, setNewLanguage] = useState('');
-
 	const [newQualification, setNewQualification] = useState('');
-
 	const employments = useFieldArray({
 		control: form.control,
 		name: 'employments',
 	});
-
 	const languages = useWatch({
 		control: form.control,
 		name: 'additional.languages',
 	});
-
 	const qualifications = useWatch({
 		control: form.control,
 		name: 'additional.qualifications',
 	});
-
 	const driverCategories = useWatch({
 		control: form.control,
 		name: 'additional.driverCategories',
 	});
-
 	const addAdditionalValue = (
 		field: 'languages' | 'qualifications',
 		value: string,
@@ -163,7 +153,8 @@ export function EmploymentAdditionalSection() {
 									current: true,
 									workPhone: '',
 								})
-							}>
+							}
+						>
 							<Plus size={15} />
 							Добавить место работы
 						</Button>
@@ -180,10 +171,7 @@ export function EmploymentAdditionalSection() {
 
 			<div className='gap-4 grid md:grid-cols-2 mt-6'>
 				<FormField label='Комментарии'>
-					<Textarea
-						rows={4}
-						{...form.register('additional.comments')}
-					/>
+					<Textarea rows={4} {...form.register('additional.comments')} />
 				</FormField>
 
 				<FormField label='Статус записи'>
@@ -202,7 +190,8 @@ export function EmploymentAdditionalSection() {
 					<div className='block'>
 						<label
 							htmlFor='additional-languages'
-							className='block mb-1.5 font-medium text-slate-700 text-sm'>
+							className='block mb-1.5 font-medium text-slate-700 text-sm'
+						>
 							Иностранные языки
 						</label>
 
@@ -227,7 +216,8 @@ export function EmploymentAdditionalSection() {
 								onClick={() => {
 									addAdditionalValue('languages', newLanguage);
 									setNewLanguage('');
-								}}>
+								}}
+							>
 								Добавить
 							</Button>
 						</div>
@@ -236,7 +226,8 @@ export function EmploymentAdditionalSection() {
 							{languages.map((language) => (
 								<span
 									key={language}
-									className='inline-flex items-center gap-1 bg-slate-100 px-2.5 py-1 rounded-full text-slate-700 text-xs'>
+									className='inline-flex items-center gap-1 bg-slate-100 px-2.5 py-1 rounded-full text-slate-700 text-xs'
+								>
 									{language}
 									<button
 										type='button'
@@ -248,7 +239,8 @@ export function EmploymentAdditionalSection() {
 												{ shouldDirty: true },
 											)
 										}
-										className='font-semibold text-slate-500 hover:text-red-600'>
+										className='font-semibold text-slate-500 hover:text-red-600'
+									>
 										×
 									</button>
 								</span>
@@ -259,7 +251,8 @@ export function EmploymentAdditionalSection() {
 					<div className='block'>
 						<label
 							htmlFor='additional-qualifications'
-							className='block mb-1.5 font-medium text-slate-700 text-sm'>
+							className='block mb-1.5 font-medium text-slate-700 text-sm'
+						>
 							Дополнительные квалификации
 						</label>
 
@@ -284,7 +277,8 @@ export function EmploymentAdditionalSection() {
 								onClick={() => {
 									addAdditionalValue('qualifications', newQualification);
 									setNewQualification('');
-								}}>
+								}}
+							>
 								Добавить
 							</Button>
 						</div>
@@ -293,7 +287,8 @@ export function EmploymentAdditionalSection() {
 							{qualifications.map((qualification) => (
 								<span
 									key={qualification}
-									className='inline-flex items-center gap-1 bg-slate-100 px-2.5 py-1 rounded-full text-slate-700 text-xs'>
+									className='inline-flex items-center gap-1 bg-slate-100 px-2.5 py-1 rounded-full text-slate-700 text-xs'
+								>
 									{qualification}
 									<button
 										type='button'
@@ -305,7 +300,8 @@ export function EmploymentAdditionalSection() {
 												{ shouldDirty: true },
 											)
 										}
-										className='font-semibold text-slate-500 hover:text-red-600'>
+										className='font-semibold text-slate-500 hover:text-red-600'
+									>
 										×
 									</button>
 								</span>
@@ -323,7 +319,8 @@ export function EmploymentAdditionalSection() {
 						{['A', 'B', 'C', 'D', 'E'].map((category) => (
 							<label
 								key={category}
-								className='flex items-center gap-2 text-slate-700 text-sm'>
+								className='flex items-center gap-2 text-slate-700 text-sm'
+							>
 								<Checkbox
 									checked={driverCategories.includes(category)}
 									onChange={(event) => {
@@ -332,9 +329,9 @@ export function EmploymentAdditionalSection() {
 										);
 										form.setValue(
 											'additional.driverCategories',
-											event.target.checked ?
-												[...current, category]
-											:	current.filter((item) => item !== category),
+											event.target.checked
+												? [...current, category]
+												: current.filter((item) => item !== category),
 											{ shouldDirty: true },
 										);
 									}}
@@ -351,17 +348,11 @@ export function EmploymentAdditionalSection() {
 
 				<div className='gap-4 grid md:grid-cols-2 lg:grid-cols-3'>
 					<FormField label='ИНН'>
-						<Input
-							className='font-mono'
-							{...form.register('benefits.inn')}
-						/>
+						<Input className='font-mono' {...form.register('benefits.inn')} />
 					</FormField>
 
 					<FormField label='СНИЛС'>
-						<Input
-							className='font-mono'
-							{...form.register('benefits.snils')}
-						/>
+						<Input className='font-mono' {...form.register('benefits.snils')} />
 					</FormField>
 
 					<FormField label='Полис ОМС'>

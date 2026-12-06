@@ -67,7 +67,6 @@ test('citizen form schema rejects an empty documents array', () => {
 
 test('generated citizens pass form validation', () => {
 	const citizens = generateCitizens(100);
-
 	const finalCitizens = generateCitizens(50, 99_950);
 
 	assert.equal(
@@ -151,13 +150,11 @@ test('citizen record creation preserves existing identity and creation date', ()
 	assert.equal(record.id, existing.id);
 	assert.equal(record.additional.createdAt, existing.additional.createdAt);
 	assert.equal(record.personal.lastName, 'Иванова');
-	assert.equal(record.familyStatus, record.personal.maritalStatus);
 	assert.notEqual(record.additional.updatedAt, '');
 });
 
 test('citizen record creation assigns unique IDs to consecutive new records', () => {
 	const firstRecord = createCitizenRecord(createValidFormData());
-
 	const secondRecord = createCitizenRecord(createValidFormData());
 
 	assert.notEqual(firstRecord.id, secondRecord.id);
@@ -179,16 +176,17 @@ test('chunked citizen generation keeps IDs unique across offsets', async () => {
 test('citizen name and age helpers return formatted values', () => {
 	const citizen = generateCitizens(1)[0];
 	assert.ok(citizen);
-	assert.equal(getCitizenFullName(citizen), 'Иванова Анна Александровна');
+	assert.equal(
+		getCitizenFullName(citizen),
+		`${citizen.personal.lastName} ${citizen.personal.firstName} ${citizen.personal.middleName}`,
+	);
 
 	const today = new Date();
-
 	const birthday = new Date(
 		today.getFullYear() - 30,
 		today.getMonth(),
 		today.getDate(),
 	);
-
 	const birthDate = `${birthday.getFullYear()}-${String(birthday.getMonth() + 1).padStart(2, '0')}-${String(birthday.getDate()).padStart(2, '0')}`;
 	assert.equal(calculateAge(birthDate), 30);
 });

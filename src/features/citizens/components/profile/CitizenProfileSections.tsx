@@ -24,7 +24,6 @@ const tabs = [
 	{ id: 'additional', label: 'Дополнительно' },
 	{ id: 'benefits', label: 'Учёт и льготы' },
 ];
-
 const sectionSearchTerms: Record<string, string> = {
 	personal:
 		'фио фамилия имя отчество дата рождения пол гражданство место рождения',
@@ -56,7 +55,6 @@ export function CitizenProfileSections({
 	onTabChange,
 }: Props) {
 	const [query, setQuery] = useState('');
-
 	const sections: Record<string, React.ReactNode> = {
 		personal: <CitizenPersonalSection citizen={citizen} />,
 		documents: <CitizenDocumentsSection citizen={citizen} />,
@@ -68,7 +66,6 @@ export function CitizenProfileSections({
 		additional: <CitizenAdditionalSection citizen={citizen} />,
 		benefits: <CitizenBenefitsSection citizen={citizen} />,
 	};
-
 	const matchingTabs = useMemo(() => {
 		const normalizedQuery = query.trim().toLocaleLowerCase('ru-RU');
 
@@ -80,7 +77,6 @@ export function CitizenProfileSections({
 			contacts: citizen.contacts,
 			addresses: citizen.addresses,
 			family: {
-				familyStatus: citizen.familyStatus,
 				relatives: citizen.relatives,
 			},
 			education: citizen.education,
@@ -100,11 +96,9 @@ export function CitizenProfileSections({
 			return searchableText.includes(normalizedQuery);
 		});
 	}, [citizen, query]);
-
-	const activeTab =
-		matchingTabs.some((tab) => tab.id === selectedTab) ? selectedTab : (
-			(matchingTabs[0]?.id ?? '')
-		);
+	const activeTab = matchingTabs.some((tab) => tab.id === selectedTab)
+		? selectedTab
+		: (matchingTabs[0]?.id ?? '');
 
 	return (
 		<div className='bg-white border border-slate-200 rounded-xl overflow-x-auto'>
@@ -115,20 +109,18 @@ export function CitizenProfileSections({
 				placeholder='Найти раздел или параметр (например: ИНН, паспорт, вуз, адрес)...'
 				className='mx-5 mt-5 w-[calc(100%-2.5rem)] max-w-xl'
 			/>
-			{matchingTabs.length > 0 ?
-				<Tabs
-					items={matchingTabs}
-					value={activeTab}
-					onChange={onTabChange}>
+			{matchingTabs.length > 0 ? (
+				<Tabs items={matchingTabs} value={activeTab} onChange={onTabChange}>
 					{sections[activeTab]}
 				</Tabs>
-			:	<div className='p-5'>
+			) : (
+				<div className='p-5'>
 					<EmptyState
 						title='Совпадений не найдено'
 						description='Проверьте запрос или попробуйте другое название параметра'
 					/>
 				</div>
-			}
+			)}
 		</div>
 	);
 }

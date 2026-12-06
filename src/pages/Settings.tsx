@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Check } from 'lucide-react';
 import { PageHeader } from '../components/layout/PageHeader';
 import { Button } from '../components/ui/Button';
@@ -6,94 +6,37 @@ import { ConfirmDialog } from '../components/ui/ConfirmDialog';
 import { Input } from '../components/ui/Input';
 import { Select } from '../components/ui/Select';
 import { useCitizens } from '../context/CitizensContext';
-
-const settingsKey = 'registry-settings';
-
-const regions = [
-	'Центральный федеральный округ',
-	'Северо-Западный федеральный округ',
-] as const;
-
-interface GeneralSettings {
-	organization: string;
-	region: (typeof regions)[number];
-	notifications: boolean;
-}
-
-type StoredGeneralSettings = Omit<GeneralSettings, 'notifications'> & {
-	notifications?: boolean;
-};
-
-interface LoadedSettings {
-	settings: GeneralSettings;
-	error: string | null;
-}
-
-const defaultSettings: GeneralSettings = {
-	organization: 'Управление по учёту граждан',
-	region: regions[0],
-	notifications: true,
-};
-
-function isGeneralSettings(value: unknown): value is StoredGeneralSettings {
-	if (typeof value !== 'object' || value === null || Array.isArray(value)) {
-		return false;
-	}
-
-	if (!('organization' in value) || !('region' in value)) return false;
-
-	return (
-		typeof value.organization === 'string' &&
-		regions.some((region) => region === value.region) &&
-		(!('notifications' in value) || typeof value.notifications === 'boolean')
-	);
-}
-
-function loadSettings(): LoadedSettings {
-	try {
-		const stored = window.localStorage.getItem(settingsKey);
-
-		if (!stored) return { settings: defaultSettings, error: null };
-
-		const parsed: unknown = JSON.parse(stored);
-
-		if (!isGeneralSettings(parsed)) {
-			throw new Error('Сохранённые параметры имеют неверный формат.');
-		}
-
-		return {
-			settings: { ...parsed, notifications: parsed.notifications ?? true },
-			error: null,
-		};
-	} catch (error) {
-		const detail =
-			error instanceof Error ? error.message : 'Неизвестная ошибка чтения.';
-		return {
-			settings: defaultSettings,
-			error: `Не удалось загрузить параметры: ${detail}`,
-		};
-	}
-}
+import { Checkbox } from '../components/ui/Checkbox';
+import { getErrorMessage } from '../utils/getErrorMessage';
+import {
+	readSettings,
+	SETTINGS_REGIONS,
+	subscribeSettings,
+	writeSettings,
+} from '../utils/settingsStorage';
 
 export function Settings() {
-	const [loadedSettings] = useState(loadSettings);
-
+	const [loadedSettings] = useState(() => readSettings());
 	const [organization, setOrganization] = useState(
-		loadedSettings.settings.organization,
+		loadedSettings.organization,
 	);
-
-	const [region, setRegion] = useState(loadedSettings.settings.region);
-
+	const [region, setRegion] = useState(loadedSettings.region);
 	const [notifications, setNotifications] = useState(
-		loadedSettings.settings.notifications,
+		loadedSettings.notifications,
 	);
-
 	const [saved, setSaved] = useState(false);
-
-	const [settingsError, setSettingsError] = useState(loadedSettings.error);
-
+	const [settingsError, setSettingsError] = useState<string | null>(null);
 	const [resetDialogOpen, setResetDialogOpen] = useState(false);
-
+	useEffect(
+		() =>
+			subscribeSettings(() => {
+				const next = readSettings();
+				setOrganization(next.organization);
+				setRegion(next.region);
+				setNotifications(next.notifications);
+			}),
+		[],
+	);
 	const {
 		citizens,
 		regenerateCitizens,
@@ -102,19 +45,13 @@ export function Settings() {
 		generationDuration,
 		isGenerating,
 	} = useCitizens();
-
 	const saveSettings = () => {
 		try {
-			window.localStorage.setItem(
-				settingsKey,
-				JSON.stringify({ organization, region, notifications }),
-			);
-			window.dispatchEvent(new Event('registry-settings-updated'));
+			writeSettings({ organization, region, notifications });
 			setSettingsError(null);
 			setSaved(true);
 		} catch (error) {
-			const detail =
-				error instanceof Error ? error.message : 'Неизвестная ошибка записи.';
+			const detail = getErrorMessage(error, 'Неизвестная ошибка записи.');
 			setSettingsError(`Не удалось сохранить параметры: ${detail}`);
 			setSaved(false);
 		}
@@ -122,10 +59,7 @@ export function Settings() {
 
 	return (
 		<div className='space-y-5'>
-			<PageHeader
-				eyebrow='Параметры системы'
-				title='Настройки'
-			/>
+			<PageHeader eyebrow='Параметры системы' title='Настройки' />
 
 			<section className='bg-white p-5 border border-slate-200 rounded-xl max-w-2xl'>
 				<h2 className='font-semibold text-slate-900'>Общие параметры</h2>
@@ -152,22 +86,22 @@ export function Settings() {
 						<Select
 							value={region}
 							onChange={(event) => {
-								const nextRegion = regions.find(
+								const nextRegion = SETTINGS_REGIONS.find(
 									(regionOption) => regionOption === event.target.value,
 								);
 
 								if (nextRegion) setRegion(nextRegion);
 								setSaved(false);
-							}}>
-							{regions.map((regionOption) => (
+							}}
+						>
+							{SETTINGS_REGIONS.map((regionOption) => (
 								<option key={regionOption}>{regionOption}</option>
 							))}
 						</Select>
 					</label>
 
 					<label className='flex items-center gap-2 text-slate-700 text-sm'>
-						<input
-							type='checkbox'
+						<Checkbox
 							checked={notifications}
 							onChange={(event) => {
 								setNotifications(event.target.checked);
@@ -178,16 +112,11 @@ export function Settings() {
 					</label>
 				</div>
 				{settingsError && (
-					<p
-						role='alert'
-						className='mt-4 text-red-700 text-sm'>
+					<p role='alert' className='mt-4 text-red-700 text-sm'>
 						{settingsError}
 					</p>
 				)}
-				<Button
-					type='button'
-					onClick={saveSettings}
-					className='mt-6'>
+				<Button type='button' onClick={saveSettings} className='mt-6'>
 					{saved && <Check size={16} />}
 					{saved ? 'Параметры сохранены' : 'Сохранить настройки'}
 				</Button>
@@ -211,22 +140,19 @@ export function Settings() {
 							variant={citizens.length === count ? 'primary' : 'outline'}
 							aria-pressed={citizens.length === count}
 							loading={isGenerating}
-							onClick={() => regenerateCitizens(count)}>
+							onClick={() => regenerateCitizens(count)}
+						>
 							{count.toLocaleString('ru-RU')} записей
 						</Button>
 					))}
 				</div>
 				{generationDuration !== null && (
-					<p
-						role='status'
-						className='mt-3 text-slate-500 text-xs'>
+					<p role='status' className='mt-3 text-slate-500 text-xs'>
 						Набор сформирован за {generationDuration} мс.
 					</p>
 				)}
 				{storageError && (
-					<p
-						role='alert'
-						className='mt-3 text-amber-800 text-sm'>
+					<p role='alert' className='mt-3 text-amber-800 text-sm'>
 						{storageError}
 					</p>
 				)}
@@ -234,7 +160,8 @@ export function Settings() {
 					type='button'
 					variant='danger'
 					onClick={() => setResetDialogOpen(true)}
-					className='mt-5'>
+					className='mt-5'
+				>
 					Сбросить локальные данные картотеки
 				</Button>
 			</section>

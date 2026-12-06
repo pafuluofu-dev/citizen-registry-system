@@ -9,7 +9,6 @@ import { FormSectionHeader } from './FormSectionHeader';
 
 export function DocumentsContactsSection() {
 	const form = useFormContext<CitizenFormData>();
-
 	const documents = useFieldArray({ control: form.control, name: 'documents' });
 
 	return (
@@ -32,7 +31,8 @@ export function DocumentsContactsSection() {
 									departmentCode: '',
 									expiryDate: '',
 								})
-							}>
+							}
+						>
 							<Plus size={15} />
 							Добавить документ
 						</Button>
@@ -41,16 +41,19 @@ export function DocumentsContactsSection() {
 				{documents.fields.map((field, index) => (
 					<div
 						key={field.id}
-						className='gap-3 grid md:grid-cols-3 lg:grid-cols-4 mb-3 p-4 border border-slate-100 rounded-lg'>
+						className='gap-3 grid md:grid-cols-3 lg:grid-cols-4 mb-3 p-4 border border-slate-100 rounded-lg'
+					>
 						<FormField
 							label='Тип'
-							error={form.formState.errors.documents?.[index]?.type?.message}>
+							error={form.formState.errors.documents?.[index]?.type?.message}
+						>
 							<Input {...form.register(`documents.${index}.type`)} />
 						</FormField>
 
 						<FormField
 							label='Серия'
-							error={form.formState.errors.documents?.[index]?.series?.message}>
+							error={form.formState.errors.documents?.[index]?.series?.message}
+						>
 							<Input
 								className='font-mono'
 								{...form.register(`documents.${index}.series`)}
@@ -59,7 +62,8 @@ export function DocumentsContactsSection() {
 
 						<FormField
 							label='Номер'
-							error={form.formState.errors.documents?.[index]?.number?.message}>
+							error={form.formState.errors.documents?.[index]?.number?.message}
+						>
 							<Input
 								className='font-mono'
 								{...form.register(`documents.${index}.number`)}
@@ -70,7 +74,8 @@ export function DocumentsContactsSection() {
 							label='Дата выдачи'
 							error={
 								form.formState.errors.documents?.[index]?.issueDate?.message
-							}>
+							}
+						>
 							<Input
 								type='date'
 								{...form.register(`documents.${index}.issueDate`)}
@@ -80,7 +85,8 @@ export function DocumentsContactsSection() {
 						<FormField
 							label='Кем выдан'
 							error={form.formState.errors.documents?.[index]?.issuer?.message}
-							className='md:col-span-2'>
+							className='md:col-span-2'
+						>
 							<Input {...form.register(`documents.${index}.issuer`)} />
 						</FormField>
 
@@ -89,7 +95,8 @@ export function DocumentsContactsSection() {
 							error={
 								form.formState.errors.documents?.[index]?.departmentCode
 									?.message
-							}>
+							}
+						>
 							<Input
 								className='font-mono'
 								{...form.register(`documents.${index}.departmentCode`)}
@@ -108,15 +115,14 @@ export function DocumentsContactsSection() {
 							variant='ghost'
 							aria-label='Удалить документ'
 							onClick={() => documents.remove(index)}
-							className='self-end text-red-600'>
+							className='self-end text-red-600'
+						>
 							<Trash2 size={16} />
 						</Button>
 					</div>
 				))}
 				{form.formState.errors.documents?.message && (
-					<p
-						role='alert'
-						className='text-red-600 text-xs'>
+					<p role='alert' className='text-red-600 text-xs'>
 						{form.formState.errors.documents.message}
 					</p>
 				)}
@@ -129,7 +135,8 @@ export function DocumentsContactsSection() {
 					<FormField
 						label='Основной телефон'
 						required
-						error={form.formState.errors.contacts?.primaryPhone?.message}>
+						error={form.formState.errors.contacts?.primaryPhone?.message}
+					>
 						<Input
 							className='font-mono'
 							{...form.register('contacts.primaryPhone')}
@@ -146,11 +153,9 @@ export function DocumentsContactsSection() {
 					<FormField
 						label='Электронная почта'
 						required
-						error={form.formState.errors.contacts?.email?.message}>
-						<Input
-							type='email'
-							{...form.register('contacts.email')}
-						/>
+						error={form.formState.errors.contacts?.email?.message}
+					>
+						<Input type='email' {...form.register('contacts.email')} />
 					</FormField>
 
 					<FormField label='Предпочтительный способ связи'>

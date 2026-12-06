@@ -27,55 +27,26 @@ function App() {
 			<CitizensProvider>
 				<Routes>
 					<Route element={<MainLayout />}>
-						<Route
-							index
-							element={<Dashboard />}
-						/>
+						<Route index element={<Dashboard />} />
 
-						<Route
-							path='/citizens'
-							element={<Citizens />}
-						/>
+						<Route path='/citizens' element={<Citizens />} />
 
-						<Route
-							path='/citizens/new'
-							element={<CitizenForm key='new' />}
-						/>
+						<Route path='/citizens/new' element={<CitizenForm key='new' />} />
 
-						<Route
-							path='/citizens/:id'
-							element={<CitizenDetails />}
-						/>
+						<Route path='/citizens/:id' element={<CitizenDetails />} />
 
 						<Route
 							path='/citizens/:id/edit'
 							element={<EditCitizenFormRoute />}
 						/>
 
-						<Route
-							path='/analytics'
-							element={<Analytics />}
-						/>
+						<Route path='/analytics' element={<Analytics />} />
 
-						<Route
-							path='/applications'
-							element={<Applications />}
-						/>
+						<Route path='/applications' element={<Applications />} />
 
-						<Route
-							path='/settings'
-							element={<Settings />}
-						/>
+						<Route path='/settings' element={<Settings />} />
 
-						<Route
-							path='*'
-							element={
-								<Navigate
-									to='/'
-									replace
-								/>
-							}
-						/>
+						<Route path='*' element={<Navigate to='/' replace />} />
 					</Route>
 				</Routes>
 			</CitizensProvider>

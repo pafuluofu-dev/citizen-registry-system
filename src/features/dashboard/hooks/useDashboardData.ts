@@ -8,7 +8,6 @@ function getLastSixCalendarMonths() {
 
 	return Array.from({ length: 6 }, (_, index) => {
 		const date = new Date(now.getFullYear(), now.getMonth() - 5 + index, 1);
-
 		const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
 
 		return {
@@ -37,7 +36,6 @@ export function useDashboardData(citizens: Citizen[]) {
 		}),
 		[citizens],
 	);
-
 	const ageData = useMemo(() => {
 		const counts = [0, 0, 0, 0];
 		citizens.forEach((citizen) => {
@@ -58,7 +56,6 @@ export function useDashboardData(citizens: Citizen[]) {
 			{ name: '60+', fill: chartPalette[3], value: counts[3] },
 		];
 	}, [citizens]);
-
 	const educationData = useMemo(() => {
 		const levels = [
 			'Среднее общее',
@@ -73,7 +70,6 @@ export function useDashboardData(citizens: Citizen[]) {
 				.length,
 		}));
 	}, [citizens]);
-
 	const maritalData = useMemo(
 		() => [
 			{
@@ -103,7 +99,6 @@ export function useDashboardData(citizens: Citizen[]) {
 		],
 		[citizens],
 	);
-
 	const recent = useMemo(
 		() =>
 			[...citizens]
@@ -111,14 +106,11 @@ export function useDashboardData(citizens: Citizen[]) {
 				.slice(0, 5),
 		[citizens],
 	);
-
 	const monthly = useMemo(() => {
 		const months = getLastSixCalendarMonths();
-
 		const countsByMonth = new Map(months.map(({ key }) => [key, 0]));
 		for (const citizen of citizens) {
 			const monthKey = citizen.registeredAt.slice(0, 7);
-
 			const count = countsByMonth.get(monthKey);
 
 			if (count !== undefined) countsByMonth.set(monthKey, count + 1);

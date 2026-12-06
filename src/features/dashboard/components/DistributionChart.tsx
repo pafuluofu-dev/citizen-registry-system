@@ -32,13 +32,12 @@ export function DistributionChart({
 	return (
 		<ChartCard title={title}>
 			<div className='mt-5 h-56'>
-				<ResponsiveContainer
-					width='100%'
-					height='100%'>
+				<ResponsiveContainer width='100%' height='100%'>
 					<BarChart
 						data={data}
 						layout={vertical ? 'vertical' : 'horizontal'}
-						margin={{ left: vertical ? 25 : -25 }}>
+						margin={{ left: vertical ? 25 : -25 }}
+					>
 						<CartesianGrid
 							stroke='#eef2f7'
 							vertical={!vertical}

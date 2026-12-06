@@ -18,39 +18,20 @@ export function RegistrationChart({ data }: { data: MonthCount[] }) {
 	return (
 		<ChartCard
 			title='Регистрации граждан'
-			description='Изменение за последние 6 месяцев'>
+			description='Изменение за последние 6 месяцев'
+		>
 			<div className='mt-5 h-72'>
-				<ResponsiveContainer
-					width='100%'
-					height='100%'>
-					<AreaChart
-						data={data}
-						margin={{ left: -20, right: 8 }}>
+				<ResponsiveContainer width='100%' height='100%'>
+					<AreaChart data={data} margin={{ left: -20, right: 8 }}>
 						<defs>
-							<linearGradient
-								id='blueFill'
-								x1='0'
-								y1='0'
-								x2='0'
-								y2='1'>
-								<stop
-									offset='0%'
-									stopColor='#1E40AF'
-									stopOpacity={0.18}
-								/>
+							<linearGradient id='blueFill' x1='0' y1='0' x2='0' y2='1'>
+								<stop offset='0%' stopColor='#1E40AF' stopOpacity={0.18} />
 
-								<stop
-									offset='100%'
-									stopColor='#1E40AF'
-									stopOpacity={0}
-								/>
+								<stop offset='100%' stopColor='#1E40AF' stopOpacity={0} />
 							</linearGradient>
 						</defs>
 
-						<CartesianGrid
-							stroke='#eef2f7'
-							vertical={false}
-						/>
+						<CartesianGrid stroke='#eef2f7' vertical={false} />
 
 						<XAxis
 							dataKey='month'

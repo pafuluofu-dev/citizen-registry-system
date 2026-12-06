@@ -1,4 +1,4 @@
-import { memo } from 'react';
+import { memo, useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
 import {
 	ChartNoAxesCombined,
@@ -13,7 +13,7 @@ const navigation = [
 	{ to: '/', label: 'Обзор', icon: LayoutDashboard },
 	{ to: '/citizens', label: 'Картотека граждан', icon: Users },
 	{ to: '/analytics', label: 'Аналитика', icon: ChartNoAxesCombined },
-	{ to: '/applications', label: 'Заявления', icon: FileText },
+	{ to: '/applications', label: 'Обращения', icon: FileText },
 	{ to: '/settings', label: 'Настройки', icon: Settings },
 ];
 
@@ -30,6 +30,18 @@ export const Sidebar = memo(function Sidebar({
 	onCloseMobile,
 	onToggleCollapsed,
 }: Props) {
+	useEffect(() => {
+		if (!mobileOpen) return;
+
+		const closeOnEscape = (event: KeyboardEvent) => {
+			if (event.key === 'Escape') onCloseMobile();
+		};
+
+		window.addEventListener('keydown', closeOnEscape);
+
+		return () => window.removeEventListener('keydown', closeOnEscape);
+	}, [mobileOpen, onCloseMobile]);
+
 	return (
 		<>
 			{mobileOpen && (
@@ -40,7 +52,10 @@ export const Sidebar = memo(function Sidebar({
 				/>
 			)}
 			<aside
-				className={`fixed inset-y-0 left-0 z-40 flex flex-col border-r border-[#1F2937] bg-[#111827] transition-transform duration-200 ${collapsed ? 'w-[76px]' : 'w-[244px]'} ${mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}>
+				aria-hidden={!mobileOpen}
+				inert={!mobileOpen}
+				className={`fixed inset-y-0 left-0 z-40 flex flex-col border-r border-[#1F2937] bg-[#111827] transition-transform duration-200 ${collapsed ? 'w-[76px]' : 'w-[244px]'} ${mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}
+			>
 				<div className='flex items-center px-5 border-[#1F2937] border-b h-[72px]'>
 					<img
 						src={`${import.meta.env.BASE_URL}favicon.svg`}
@@ -66,13 +81,13 @@ export const Sidebar = memo(function Sidebar({
 							key={to}
 							to={to}
 							onClick={onCloseMobile}
+							aria-label={label}
+							title={label}
 							className={({ isActive }) =>
 								`flex h-11 items-center border-l-2 rounded-lg text-sm font-medium transition-colors ${collapsed ? 'justify-center px-0' : 'gap-3 px-3'} ${isActive ? 'border-[#3B82F6] bg-[#1E40AF]/25 text-[#93C5FD]' : 'border-transparent text-slate-300 hover:bg-slate-700 hover:text-white'}`
-							}>
-							<Icon
-								size={19}
-								strokeWidth={1.8}
-							/>
+							}
+						>
+							<Icon size={19} strokeWidth={1.8} />
 							{!collapsed && <span>{label}</span>}
 						</NavLink>
 					))}
@@ -83,7 +98,8 @@ export const Sidebar = memo(function Sidebar({
 					className='hidden lg:flex justify-center items-center hover:bg-slate-700 mr-3 mb-4 ml-auto border border-slate-600 rounded-lg w-9 h-9 text-slate-300'
 					aria-label={
 						collapsed ? 'Развернуть боковое меню' : 'Свернуть боковое меню'
-					}>
+					}
+				>
 					<ChevronLeft
 						className={`transition-transform ${collapsed ? 'rotate-180' : ''}`}
 						size={18}

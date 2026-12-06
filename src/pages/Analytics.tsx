@@ -32,19 +32,15 @@ function getPeriodStartDate(period: string) {
 
 export function Analytics() {
 	const { citizens } = useCitizens();
-
 	const [period, setPeriod] = useState('За год');
-
 	const periodCitizens = useMemo(() => {
 		if (period === 'За всё время') return citizens;
 
 		const start = getPeriodStartDate(period);
-
 		const startDate = `${start.getFullYear()}-${String(start.getMonth() + 1).padStart(2, '0')}-${String(start.getDate()).padStart(2, '0')}`;
 
 		return citizens.filter((citizen) => citizen.registeredAt >= startDate);
 	}, [citizens, period]);
-
 	const genderData = useMemo(
 		() => [
 			{
@@ -64,7 +60,6 @@ export function Analytics() {
 		],
 		[periodCitizens],
 	);
-
 	const citizenshipData = useMemo(() => {
 		const names = [
 			...new Set(periodCitizens.map((item) => item.personal.citizenship)),
@@ -86,7 +81,8 @@ export function Analytics() {
 				actions={
 					<Select
 						value={period}
-						onChange={(event) => setPeriod(event.target.value)}>
+						onChange={(event) => setPeriod(event.target.value)}
+					>
 						<option>За месяц</option>
 						<option>За квартал</option>
 						<option>За год</option>
@@ -98,9 +94,7 @@ export function Analytics() {
 			<div className='gap-6 grid lg:grid-cols-2'>
 				<ChartCard title='Распределение по полу'>
 					<div className='mt-5 h-72'>
-						<ResponsiveContainer
-							width='100%'
-							height='100%'>
+						<ResponsiveContainer width='100%' height='100%'>
 							<PieChart>
 								<Pie
 									data={genderData}
@@ -120,16 +114,9 @@ export function Analytics() {
 
 				<ChartCard title='Гражданство'>
 					<div className='mt-5 h-72'>
-						<ResponsiveContainer
-							width='100%'
-							height='100%'>
-							<BarChart
-								data={citizenshipData}
-								margin={{ left: -20 }}>
-								<CartesianGrid
-									stroke='#eef2f7'
-									vertical={false}
-								/>
+						<ResponsiveContainer width='100%' height='100%'>
+							<BarChart data={citizenshipData} margin={{ left: -20 }}>
+								<CartesianGrid stroke='#eef2f7' vertical={false} />
 
 								<XAxis
 									dataKey='name'
@@ -153,10 +140,7 @@ export function Analytics() {
 								<Bar
 									dataKey='value'
 									shape={(props) => (
-										<Rectangle
-											{...props}
-											radius={[4, 4, 0, 0]}
-										/>
+										<Rectangle {...props} radius={[4, 4, 0, 0]} />
 									)}
 								/>
 							</BarChart>

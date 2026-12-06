@@ -29,8 +29,10 @@ export function CitizenFilters({
 
 				<Select
 					value={filters.gender}
+					aria-label='Фильтр по полу'
 					onChange={(event) => onChange('gender', event.target.value)}
-					className='!w-auto'>
+					className='!w-auto'
+				>
 					<option value=''>Пол</option>
 					<option>Мужской</option>
 					<option>Женский</option>
@@ -38,8 +40,10 @@ export function CitizenFilters({
 
 				<Select
 					value={filters.age}
+					aria-label='Фильтр по возрасту'
 					onChange={(event) => onChange('age', event.target.value)}
-					className='!w-auto'>
+					className='!w-auto'
+				>
 					<option value=''>Возраст</option>
 					<option value='18-30'>18–30</option>
 					<option value='31-45'>31–45</option>
@@ -49,8 +53,10 @@ export function CitizenFilters({
 
 				<Select
 					value={filters.marital}
+					aria-label='Фильтр по семейному положению'
 					onChange={(event) => onChange('marital', event.target.value)}
-					className='!w-auto'>
+					className='!w-auto'
+				>
 					<option value=''>Семейное положение</option>
 					<option>Не женат / не замужем</option>
 					<option>Женат / замужем</option>
@@ -60,8 +66,10 @@ export function CitizenFilters({
 
 				<Select
 					value={filters.education}
+					aria-label='Фильтр по образованию'
 					onChange={(event) => onChange('education', event.target.value)}
-					className='!w-auto'>
+					className='!w-auto'
+				>
 					<option value=''>Образование</option>
 					<option>Среднее общее</option>
 					<option>Среднее профессиональное</option>
@@ -71,17 +79,17 @@ export function CitizenFilters({
 
 				<Select
 					value={filters.status}
+					aria-label='Фильтр по статусу'
 					onChange={(event) => onChange('status', event.target.value)}
-					className='!w-auto'>
+					className='!w-auto'
+				>
 					<option value=''>Статус</option>
 					<option>Активная</option>
 					<option>На проверке</option>
 					<option>Архивная</option>
 				</Select>
 				{hasFilters && (
-					<Button
-						variant='ghost'
-						onClick={onReset}>
+					<Button variant='ghost' onClick={onReset}>
 						<X size={15} />
 						Сбросить
 					</Button>

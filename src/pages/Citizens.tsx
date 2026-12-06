@@ -1,4 +1,3 @@
-import { memo } from 'react';
 import { Link } from 'react-router-dom';
 import { Download, Plus } from 'lucide-react';
 import { PageHeader } from '../components/layout/PageHeader';
@@ -9,7 +8,7 @@ import { useCitizenFilters } from '../features/citizens/hooks/useCitizenFilters'
 import { downloadCitizensCsv } from '../features/citizens/utils/exportCitizensCsv';
 import { useCitizens } from '../context/CitizensContext';
 
-export const Citizens = memo(function Citizens() {
+export function Citizens() {
 	const {
 		citizens,
 		deleteCitizen,
@@ -19,7 +18,6 @@ export const Citizens = memo(function Citizens() {
 		generationDuration,
 		isGenerating,
 	} = useCitizens();
-
 	const { filters, filteredCitizens, updateFilter, resetFilters, hasFilters } =
 		useCitizenFilters(citizens);
 
@@ -35,14 +33,13 @@ export const Citizens = memo(function Citizens() {
 							variant='outline'
 							onClick={() => downloadCitizensCsv(filteredCitizens)}
 							disabled={!filteredCitizens.length}
-							title={`Экспортировать ${filteredCitizens.length} записей`}>
+							title={`Экспортировать ${filteredCitizens.length} записей`}
+						>
 							<Download size={16} />
 							Экспорт
 						</Button>
 
-						<Link
-							to='/citizens/new'
-							className='ui-primary-button'>
+						<Link to='/citizens/new' className='ui-primary-button'>
 							<Plus size={17} />
 							Добавить гражданина
 						</Link>
@@ -64,14 +61,13 @@ export const Citizens = memo(function Citizens() {
 						variant={citizens.length === count ? 'primary' : 'outline'}
 						aria-pressed={citizens.length === count}
 						loading={isGenerating}
-						onClick={() => regenerateCitizens(count)}>
+						onClick={() => regenerateCitizens(count)}
+					>
 						{label}
 					</Button>
 				))}
 				{generationDuration !== null && (
-					<span
-						role='status'
-						className='text-slate-500 text-xs'>
+					<span role='status' className='text-slate-500 text-xs'>
 						Сгенерировано за {generationDuration} мс
 					</span>
 				)}
@@ -84,13 +80,15 @@ export const Citizens = memo(function Citizens() {
 			{storageError && (
 				<div
 					role='alert'
-					className='flex flex-wrap justify-between items-center gap-3 bg-amber-50 p-3 border border-amber-200 rounded-lg text-amber-900 text-sm'>
+					className='flex flex-wrap justify-between items-center gap-3 bg-amber-50 p-3 border border-amber-200 rounded-lg text-amber-900 text-sm'
+				>
 					<span>{storageError}</span>
 					<Button
 						type='button'
 						size='sm'
 						variant='secondary'
-						onClick={resetStorage}>
+						onClick={resetStorage}
+					>
 						Сбросить сохранённые данные
 					</Button>
 				</div>
@@ -110,4 +108,4 @@ export const Citizens = memo(function Citizens() {
 			/>
 		</div>
 	);
-});
+}

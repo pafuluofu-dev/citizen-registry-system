@@ -41,11 +41,8 @@ export const CitizensTable = memo(function CitizensTable({
 	isLargeDataset,
 }: Props) {
 	const [sorting, setSorting] = useState<SortingState>([]);
-
 	const [page, setPage] = useState(1);
-
 	const [pageSize, setPageSize] = useState(isLargeDataset ? 0 : 25);
-
 	const [deleteId, setDeleteId] = useState<string | null>(null);
 
 	useEffect(() => setPage(1), [citizens]);
@@ -66,7 +63,8 @@ export const CitizensTable = memo(function CitizensTable({
 				cell: ({ row }) => (
 					<Link
 						to={`/citizens/${row.original.id}`}
-						className='font-mono font-semibold text-[#1E3A8A]'>
+						className='font-mono font-semibold text-[#1E3A8A]'
+					>
 						{row.original.id}
 					</Link>
 				),
@@ -151,10 +149,7 @@ export const CitizensTable = memo(function CitizensTable({
 				id: 'actions',
 				header: '',
 				cell: ({ row }) => (
-					<CitizenActions
-						citizenId={row.original.id}
-						onDelete={setDeleteId}
-					/>
+					<CitizenActions citizenId={row.original.id} onDelete={setDeleteId} />
 				),
 				size: 120,
 			},
@@ -170,9 +165,7 @@ export const CitizensTable = memo(function CitizensTable({
 		state: { sorting },
 		onSortingChange: setSorting,
 	});
-
 	const tableColumns = table.getAllLeafColumns();
-
 	const columnTemplate = tableColumns
 		.map((column) => `${column.getSize()}px`)
 		.join(' ');
@@ -180,27 +173,25 @@ export const CitizensTable = memo(function CitizensTable({
 		(total, column) => total + column.getSize(),
 		0,
 	);
-
 	const rows = table.getRowModel().rows;
-
 	const pageCount =
 		pageSize === 0 ? 1 : Math.max(1, Math.ceil(rows.length / pageSize));
 	const currentPage = Math.min(page, pageCount);
-
 	const visibleRows =
-		pageSize === 0 ? rows : (
-			rows.slice((currentPage - 1) * pageSize, currentPage * pageSize)
-		);
+		pageSize === 0
+			? rows
+			: rows.slice((currentPage - 1) * pageSize, currentPage * pageSize);
 	const rangeStart =
-		rows.length === 0 ? 0
-		: pageSize === 0 ? 1
-		: (currentPage - 1) * pageSize + 1;
+		rows.length === 0
+			? 0
+			: pageSize === 0
+				? 1
+				: (currentPage - 1) * pageSize + 1;
 	const rangeEnd =
-		pageSize === 0 ?
-			rows.length
-		:	Math.min(currentPage * pageSize, rows.length);
+		pageSize === 0
+			? rows.length
+			: Math.min(currentPage * pageSize, rows.length);
 	const scrollRef = useRef<HTMLDivElement>(null);
-
 	const rowVirtualizer = useVirtualizer({
 		count: visibleRows.length,
 		getScrollElement: () => scrollRef.current,
@@ -222,19 +213,19 @@ export const CitizensTable = memo(function CitizensTable({
 						)}
 					</p>
 				</div>
-				{rows.length === 0 ?
+				{rows.length === 0 ? (
 					<EmptyState
 						title='Записи не найдены'
 						description='Попробуйте изменить параметры поиска или сбросить фильтры'
 					/>
-				:	<div
-						ref={scrollRef}
-						className='h-[560px] overflow-auto'>
+				) : (
+					<div ref={scrollRef} className='h-[560px] overflow-auto'>
 						<div
 							role='grid'
 							aria-rowcount={rows.length + 1}
 							className='text-sm text-left'
-							style={{ minWidth: tableWidth }}>
+							style={{ minWidth: tableWidth }}
+						>
 							<div className='top-0 z-10 sticky bg-slate-50'>
 								{table.getHeaderGroups().map((group) => (
 									<div
@@ -244,31 +235,35 @@ export const CitizensTable = memo(function CitizensTable({
 										style={{
 											gridTemplateColumns: columnTemplate,
 											width: tableWidth,
-										}}>
+										}}
+									>
 										{group.headers.map((header) => (
 											<div
 												key={header.id}
 												role='columnheader'
 												aria-sort={
-													header.column.getIsSorted() === 'asc' ? 'ascending'
-													: header.column.getIsSorted() === 'desc' ?
-														'descending'
-													:	'none'
+													header.column.getIsSorted() === 'asc'
+														? 'ascending'
+														: header.column.getIsSorted() === 'desc'
+															? 'descending'
+															: 'none'
 												}
-												className='flex items-center px-3 py-3 border-slate-200 border-b font-semibold text-slate-500 text-xs uppercase'>
+												className='flex items-center px-3 py-3 border-slate-200 border-b font-semibold text-slate-500 text-xs uppercase'
+											>
 												<button
 													type='button'
 													onClick={header.column.getToggleSortingHandler()}
-													className='flex items-center gap-1'>
+													className='flex items-center gap-1'
+												>
 													{flexRender(
 														header.column.columnDef.header,
 														header.getContext(),
 													)}
-													{header.column.getIsSorted() === 'asc' ?
-														' ↑'
-													: header.column.getIsSorted() === 'desc' ?
-														' ↓'
-													:	''}
+													{header.column.getIsSorted() === 'asc'
+														? ' ↑'
+														: header.column.getIsSorted() === 'desc'
+															? ' ↓'
+															: ''}
 												</button>
 											</div>
 										))}
@@ -282,7 +277,8 @@ export const CitizensTable = memo(function CitizensTable({
 								style={{
 									height: `${rowVirtualizer.getTotalSize()}px`,
 									width: tableWidth,
-								}}>
+								}}
+							>
 								{rowVirtualizer.getVirtualItems().map((virtualRow) => {
 									const row = visibleRows[virtualRow.index];
 
@@ -299,12 +295,14 @@ export const CitizensTable = memo(function CitizensTable({
 												top: virtualRow.start,
 												width: tableWidth,
 												gridTemplateColumns: columnTemplate,
-											}}>
+											}}
+										>
 											{row.getAllCells().map((cell) => (
 												<div
 													key={cell.id}
 													role='gridcell'
-													className='flex items-center px-3 min-w-0 overflow-hidden'>
+													className='flex items-center px-3 min-w-0 overflow-hidden'
+												>
 													{flexRender(
 														cell.column.columnDef.cell,
 														cell.getContext(),
@@ -317,17 +315,19 @@ export const CitizensTable = memo(function CitizensTable({
 							</div>
 						</div>
 					</div>
-				}
+				)}
 				<div className='flex flex-wrap justify-between items-center gap-3 px-4 py-3 border-slate-100 border-t'>
 					<div className='flex items-center gap-2 text-slate-500 text-sm'>
 						<span>На странице</span>
 						<select
 							value={pageSize}
+							aria-label='Количество записей на странице'
 							onChange={(event) => {
 								setPageSize(Number(event.target.value));
 								setPage(1);
 							}}
-							className='px-2 border border-slate-200 rounded-md h-8'>
+							className='px-2 border border-slate-200 rounded-md h-8'
+						>
 							<option value={0}>Все (виртуально)</option>
 							<option value={25}>25</option>
 							<option value={50}>50</option>

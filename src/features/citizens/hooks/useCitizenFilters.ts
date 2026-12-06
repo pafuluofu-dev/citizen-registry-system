@@ -23,21 +23,18 @@ const initialFilters: CitizenFilterValues = {
 
 export function useCitizenFilters(citizens: Citizen[]) {
 	const [searchParams, setSearchParams] = useSearchParams();
-
 	const queryFromUrl = searchParams.get('q') ?? '';
-
 	const [filters, setFilters] = useState({
 		...initialFilters,
 		query: queryFromUrl,
 	});
-
 	const deferredQuery = useDeferredValue(filters.query);
 
 	useEffect(() => {
 		setFilters((current) =>
-			current.query === queryFromUrl ?
-				current
-			:	{ ...current, query: queryFromUrl },
+			current.query === queryFromUrl
+				? current
+				: { ...current, query: queryFromUrl },
 		);
 	}, [queryFromUrl]);
 
@@ -46,7 +43,6 @@ export function useCitizenFilters(citizens: Citizen[]) {
 
 		return citizens.filter((citizen) => {
 			const age = calculateAge(citizen.personal.birthDate);
-
 			const matchesAge =
 				!filters.age ||
 				(filters.age === '18-30' && age >= 18 && age <= 30) ||
@@ -94,7 +90,6 @@ export function useCitizenFilters(citizens: Citizen[]) {
 			);
 		}
 	};
-
 	const resetFilters = () => {
 		setFilters(initialFilters);
 
@@ -110,7 +105,6 @@ export function useCitizenFilters(citizens: Citizen[]) {
 			);
 		}
 	};
-
 	const hasFilters = Object.values(filters).some(Boolean);
 
 	return { filters, filteredCitizens, updateFilter, resetFilters, hasFilters };

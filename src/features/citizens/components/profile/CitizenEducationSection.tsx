@@ -7,26 +7,15 @@ export function CitizenEducationSection({ citizen }: { citizen: Citizen }) {
 			{citizen.education.map((item) => (
 				<div
 					key={item.id}
-					className='gap-x-8 grid md:grid-cols-2 lg:grid-cols-3 p-4 border border-slate-100 rounded-lg'>
-					<InfoField
-						label='Уровень образования'
-						value={item.level}
-					/>
+					className='gap-x-8 grid md:grid-cols-2 lg:grid-cols-3 p-4 border border-slate-100 rounded-lg'
+				>
+					<InfoField label='Уровень образования' value={item.level} />
 
-					<InfoField
-						label='Учебное заведение'
-						value={item.institution}
-					/>
+					<InfoField label='Учебное заведение' value={item.institution} />
 
-					<InfoField
-						label='Специальность'
-						value={item.specialty}
-					/>
+					<InfoField label='Специальность' value={item.specialty} />
 
-					<InfoField
-						label='Квалификация'
-						value={item.qualification}
-					/>
+					<InfoField label='Квалификация' value={item.qualification} />
 
 					<InfoField
 						label='Год поступления'
@@ -40,10 +29,7 @@ export function CitizenEducationSection({ citizen }: { citizen: Citizen }) {
 						numeric
 					/>
 
-					<InfoField
-						label='Статус обучения'
-						value={item.status}
-					/>
+					<InfoField label='Статус обучения' value={item.status} />
 				</div>
 			))}
 		</div>

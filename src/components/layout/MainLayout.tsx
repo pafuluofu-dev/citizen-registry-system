@@ -1,4 +1,4 @@
-import { memo, useCallback, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { Header } from './Header';
 import { Sidebar } from './Sidebar';
@@ -7,25 +7,17 @@ const routeTitles = [
 	{ path: '/', title: 'Обзор' },
 	{ path: '/citizens', title: 'Картотека граждан' },
 	{ path: '/analytics', title: 'Аналитика' },
-	{ path: '/applications', title: 'Заявления' },
+	{ path: '/applications', title: 'Обращения' },
 	{ path: '/settings', title: 'Настройки' },
 ];
 
-const StableOutlet = memo(Outlet);
-
 export function MainLayout() {
 	const [collapsed, setCollapsed] = useState(false);
-
 	const [mobileOpen, setMobileOpen] = useState(false);
-
 	const { pathname } = useLocation();
-
 	const closeMobile = useCallback(() => setMobileOpen(false), []);
-
 	const openMobile = useCallback(() => setMobileOpen(true), []);
-
 	const toggleSidebar = useCallback(() => setCollapsed((value) => !value), []);
-
 	const title =
 		routeTitles.find(({ path }) =>
 			path === '/' ? pathname === '/' : pathname.startsWith(path),
@@ -48,7 +40,7 @@ export function MainLayout() {
 				/>
 
 				<main className='p-4 sm:p-6 lg:p-8'>
-					<StableOutlet />
+					<Outlet />
 				</main>
 			</div>
 		</div>

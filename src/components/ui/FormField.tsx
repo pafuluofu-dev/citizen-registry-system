@@ -20,14 +20,12 @@ export function FormField({
 	className = '',
 }: Props) {
 	const generatedId = useId();
-
-	const child =
-		isValidElement<Record<string, unknown>>(children) ? children : null;
+	const child = isValidElement<Record<string, unknown>>(children)
+		? children
+		: null;
 	const fieldId = htmlFor ?? generatedId;
-
-	const control =
-		child ?
-			cloneElement(child, {
+	const control = child
+		? cloneElement(child, {
 				id: fieldId,
 				'aria-required': required || undefined,
 				'aria-invalid': error ? true : undefined,
@@ -36,13 +34,14 @@ export function FormField({
 						.filter(Boolean)
 						.join(' ') || undefined,
 			})
-		:	children;
+		: children;
 
 	return (
 		<div className={`block ${className}`}>
 			<label
 				htmlFor={fieldId}
-				className='block mb-1.5 font-medium text-slate-700 text-sm'>
+				className='block mb-1.5 font-medium text-slate-700 text-sm'
+			>
 				{label}
 				{required && <span aria-hidden='true'> *</span>}
 			</label>
@@ -51,7 +50,8 @@ export function FormField({
 				<p
 					id={`${fieldId}-error`}
 					role='alert'
-					className='mt-1 text-red-600 text-xs'>
+					className='mt-1 text-red-600 text-xs'
+				>
 					{error}
 				</p>
 			)}

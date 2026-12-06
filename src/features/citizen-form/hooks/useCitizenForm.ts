@@ -16,7 +16,7 @@ function getStepErrors(errors: FieldErrors<CitizenFormData>) {
 		Boolean(errors.personal),
 		Boolean(errors.documents || errors.contacts),
 		Boolean(errors.addresses),
-		Boolean(errors.familyStatus || errors.relatives || errors.education),
+		Boolean(errors.relatives || errors.education),
 		Boolean(
 			errors.employments ||
 			errors.additional ||
@@ -32,15 +32,10 @@ export function useCitizenForm(
 	onInvalidStep?: (step: number) => void,
 ) {
 	const navigate = useNavigate();
-
 	const { addCitizen, updateCitizen } = useCitizens();
-
 	const [saved, setSaved] = useState(false);
-
 	const [navigationTarget, setNavigationTarget] = useState<string | null>(null);
-
 	const [defaultValues] = useState(() => getCitizenFormDefaults(existing));
-
 	const form = useForm<CitizenFormData>({
 		resolver: zodResolver(citizenFormSchema),
 		defaultValues,
@@ -48,7 +43,6 @@ export function useCitizenForm(
 		reValidateMode: 'onChange',
 		shouldFocusError: true,
 	});
-
 	const stepErrors = getStepErrors(form.formState.errors);
 
 	useEffect(() => {

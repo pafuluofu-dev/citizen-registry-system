@@ -9,45 +9,31 @@ export function PersonalInfoSection() {
 		register,
 		formState: { errors },
 	} = useFormContext<CitizenFormData>();
-
 	const fields = errors.personal;
 
 	return (
 		<div className='gap-4 grid md:grid-cols-2 lg:grid-cols-3'>
-			<FormField
-				label='Фамилия'
-				required
-				error={fields?.lastName?.message}>
+			<FormField label='Фамилия' required error={fields?.lastName?.message}>
 				<Input {...register('personal.lastName')} />
 			</FormField>
 
-			<FormField
-				label='Имя'
-				required
-				error={fields?.firstName?.message}>
+			<FormField label='Имя' required error={fields?.firstName?.message}>
 				<Input {...register('personal.firstName')} />
 			</FormField>
 
-			<FormField
-				label='Отчество'
-				required
-				error={fields?.middleName?.message}>
+			<FormField label='Отчество' required error={fields?.middleName?.message}>
 				<Input {...register('personal.middleName')} />
 			</FormField>
 
 			<FormField
 				label='Дата рождения'
 				required
-				error={fields?.birthDate?.message}>
-				<Input
-					type='date'
-					{...register('personal.birthDate')}
-				/>
+				error={fields?.birthDate?.message}
+			>
+				<Input type='date' {...register('personal.birthDate')} />
 			</FormField>
 
-			<FormField
-				label='Пол'
-				required>
+			<FormField label='Пол' required>
 				<Select {...register('personal.gender')}>
 					<option>Мужской</option>
 					<option>Женский</option>
@@ -57,20 +43,20 @@ export function PersonalInfoSection() {
 			<FormField
 				label='Место рождения'
 				required
-				error={fields?.birthPlace?.message}>
+				error={fields?.birthPlace?.message}
+			>
 				<Input {...register('personal.birthPlace')} />
 			</FormField>
 
 			<FormField
 				label='Гражданство'
 				required
-				error={fields?.citizenship?.message}>
+				error={fields?.citizenship?.message}
+			>
 				<Input {...register('personal.citizenship')} />
 			</FormField>
 
-			<FormField
-				label='Семейное положение'
-				required>
+			<FormField label='Семейное положение' required>
 				<Select {...register('personal.maritalStatus')}>
 					<option>Не женат / не замужем</option>
 					<option>Женат / замужем</option>
@@ -82,7 +68,8 @@ export function PersonalInfoSection() {
 			<FormField
 				label='Национальность'
 				required
-				error={fields?.nationality?.message}>
+				error={fields?.nationality?.message}
+			>
 				<Input {...register('personal.nationality')} />
 			</FormField>
 		</div>

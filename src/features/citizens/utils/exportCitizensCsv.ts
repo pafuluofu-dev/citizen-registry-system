@@ -9,7 +9,7 @@ const columns: Array<[string, (citizen: Citizen) => string]> = [
 	['Документы', (citizen) => JSON.stringify(citizen.documents)],
 	['Контакты', (citizen) => JSON.stringify(citizen.contacts)],
 	['Адреса', (citizen) => JSON.stringify(citizen.addresses)],
-	['Семейное положение', (citizen) => citizen.familyStatus],
+	['Семейное положение', (citizen) => citizen.personal.maritalStatus],
 	['Родственники', (citizen) => JSON.stringify(citizen.relatives)],
 	['Образование', (citizen) => JSON.stringify(citizen.education)],
 	['Трудовая деятельность', (citizen) => JSON.stringify(citizen.employments)],
@@ -34,13 +34,10 @@ export function downloadCitizensCsv(citizens: Citizen[]) {
 				.join(';'),
 		),
 	].join('\r\n');
-
 	const blob = new Blob([`\uFEFF${csv}`], {
 		type: 'text/csv;charset=utf-8',
 	});
-
 	const url = URL.createObjectURL(blob);
-
 	const link = document.createElement('a');
 	link.href = url;
 	link.download = `registry-citizens-${getLocalDateString()}.csv`;

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Search } from 'lucide-react';
 import { PageHeader } from '../components/layout/PageHeader';
+import { SearchInput } from '../components/ui/SearchInput';
 import { useCitizens } from '../context/CitizensContext';
 import { getCitizenFullName } from '../utils/citizen';
 
@@ -31,9 +31,7 @@ const applications = [
 
 export function Applications() {
 	const [query, setQuery] = useState('');
-
 	const { citizens } = useCitizens();
-
 	const filtered = applications.filter((item) =>
 		`${item.id} ${item.citizen} ${item.type}`
 			.toLowerCase()
@@ -44,25 +42,19 @@ export function Applications() {
 		<div className='space-y-5'>
 			<PageHeader
 				eyebrow='Документооборот'
-				title='Заявления'
+				title='Обращения'
 				description='Демонстрационный журнал обращений граждан'
 			/>
 
 			<div className='bg-white border border-slate-200 rounded-xl'>
 				<div className='p-4 border-slate-100 border-b'>
-					<label className='flex items-center gap-2 px-3 border border-slate-200 rounded-lg max-w-md h-10'>
-						<Search
-							size={16}
-							className='text-slate-400'
-						/>
-
-						<input
-							value={query}
-							onChange={(event) => setQuery(event.target.value)}
-							className='outline-none w-full text-sm'
-							placeholder='Поиск заявлений'
-						/>
-					</label>
+					<SearchInput
+						value={query}
+						onChange={(event) => setQuery(event.target.value)}
+						className='max-w-md'
+						aria-label='Поиск обращений'
+						placeholder='Поиск обращений'
+					/>
 				</div>
 
 				<div className='overflow-x-auto'>
@@ -84,21 +76,22 @@ export function Applications() {
 								);
 
 								return (
-									<tr
-										key={item.id}
-										className='border-slate-100 border-t'>
+									<tr key={item.id} className='border-slate-100 border-t'>
 										<td className='px-5 py-4 font-mono font-medium text-[#1E3A8A]'>
 											{item.id}
 										</td>
 
 										<td className='px-5 py-4'>
-											{citizen ?
+											{citizen ? (
 												<Link
 													to={`/citizens/${citizen.id}`}
-													className='text-[#1E3A8A] hover:underline'>
+													className='text-[#1E3A8A] hover:underline'
+												>
 													{item.citizen}
 												</Link>
-											:	item.citizen}
+											) : (
+												item.citizen
+											)}
 										</td>
 
 										<td className='px-5 py-4 text-slate-600'>{item.type}</td>

@@ -1,10 +1,6 @@
 @reference "../index.css";
 
 @layer components {
-	.ui-card {
-		@apply bg-white border border-slate-200 rounded-xl;
-	}
-
 	.ui-card-padded {
 		@apply bg-white p-5 border border-slate-200 rounded-xl;
 	}
@@ -25,11 +21,4 @@
 		@apply font-bold text-slate-900 text-2xl;
 	}
 
-	.ui-section-title {
-		@apply font-semibold text-slate-900;
-	}
-
-	.ui-table-header {
-		@apply bg-slate-50 font-semibold text-slate-500 text-xs uppercase;
-	}
 }

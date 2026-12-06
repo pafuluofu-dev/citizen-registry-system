@@ -21,7 +21,6 @@ export function createCitizenRecord(
 	return {
 		id: existing?.id ?? createCitizenId(),
 		...data,
-		familyStatus: data.personal.maritalStatus,
 		additional: {
 			...data.additional,
 			updatedAt: getLocalDateString(),

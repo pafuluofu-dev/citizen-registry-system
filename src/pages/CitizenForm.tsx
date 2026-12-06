@@ -9,20 +9,15 @@ import { FormStepper } from '../features/citizen-form/components/FormStepper';
 import { useCitizenForm } from '../features/citizen-form/hooks/useCitizenForm';
 import { formSteps } from '../features/citizen-form/steps';
 import { getCitizenFullName } from '../utils/citizen';
+import { Button } from '../components/ui/Button';
 
 export function CitizenForm() {
 	const { id } = useParams();
-
 	const navigate = useNavigate();
-
 	const { citizens } = useCitizens();
-
 	const existing = citizens.find((citizen) => citizen.id === id);
-
 	const [step, setStep] = useState(0);
-
 	const { form, save, saved, stepErrors } = useCitizenForm(existing, setStep);
-
 	const validateStep = (stepIndex: number) => {
 		switch (stepIndex) {
 			case 0:
@@ -32,7 +27,7 @@ export function CitizenForm() {
 			case 2:
 				return form.trigger('addresses');
 			case 3:
-				return form.trigger(['familyStatus', 'relatives', 'education']);
+				return form.trigger(['relatives', 'education']);
 			case 4:
 				return form.trigger([
 					'employments',
@@ -44,7 +39,6 @@ export function CitizenForm() {
 				return Promise.resolve(true);
 		}
 	};
-
 	const changeStep = async (targetStep: number) => {
 		if (targetStep <= step) {
 			setStep(targetStep);
@@ -60,7 +54,6 @@ export function CitizenForm() {
 		}
 		setStep(targetStep);
 	};
-
 	const goToNextStep = async () => {
 		if (await validateStep(step)) {
 			setStep((current) => Math.min(current + 1, formSteps.length - 1));
@@ -76,7 +69,8 @@ export function CitizenForm() {
 
 				<Link
 					to='/citizens'
-					className='inline-block mt-4 text-[#1E3A8A] text-sm'>
+					className='inline-block mt-4 text-[#1E3A8A] text-sm'
+				>
 					Вернуться к картотеке
 				</Link>
 			</div>
@@ -91,23 +85,24 @@ export function CitizenForm() {
 						{ label: 'Обзор', to: '/' },
 						{ label: 'Картотека граждан', to: '/citizens' },
 						{
-							label:
-								existing ?
-									`Редактирование: ${getCitizenFullName(existing)}`
-								:	'Новый гражданин',
+							label: existing
+								? `Редактирование: ${getCitizenFullName(existing)}`
+								: 'Новый гражданин',
 						},
 					]}
 				/>
 
-				<button
+				<Button
 					type='button'
+					variant='ghost'
 					onClick={() =>
 						navigate(existing ? `/citizens/${existing.id}` : '/citizens')
 					}
-					className='flex items-center gap-2 font-medium text-slate-500 text-sm'>
+					className='w-fit'
+				>
 					<ArrowLeft size={16} />
 					Вернуться
-				</button>
+				</Button>
 
 				<div className='bg-white p-5 border border-slate-200 rounded-xl'>
 					<h1 className='font-bold text-slate-900 text-xl'>
@@ -123,31 +118,36 @@ export function CitizenForm() {
 
 				<form
 					onSubmit={save}
-					className='bg-white p-5 border border-slate-200 rounded-xl'>
+					className='bg-white p-5 border border-slate-200 rounded-xl'
+				>
 					<CitizenFormSteps step={step} />
 
 					<div className='flex justify-between items-center mt-6 pt-5 border-slate-100 border-t'>
-						<button
+						<Button
 							type='button'
+							variant='outline'
 							disabled={step === 0}
 							onClick={() => setStep((current) => current - 1)}
-							className='disabled:opacity-40 px-4 py-2 border border-slate-200 rounded-lg font-medium text-sm'>
+						>
 							Назад
-						</button>
-						{step < formSteps.length - 1 ?
-							<button
+						</Button>
+						{step < formSteps.length - 1 ? (
+							<Button
 								type='button'
 								onClick={goToNextStep}
-								className='bg-[#1E3A8A] hover:bg-[#172554] px-5 py-2 rounded-lg font-semibold text-white text-sm'>
+							>
 								Далее
-							</button>
-						:	<button
+							</Button>
+						) : (
+							<Button
 								type='submit'
+								variant='primary'
 								disabled={saved}
-								className='bg-emerald-600 px-5 py-2 rounded-lg font-semibold text-white text-sm'>
+								className='bg-emerald-600 hover:bg-emerald-700'
+							>
 								{saved ? 'Сохранено' : 'Сохранить гражданина'}
-							</button>
-						}
+							</Button>
+						)}
 					</div>
 				</form>
 			</div>
