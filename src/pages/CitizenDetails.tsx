@@ -10,7 +10,7 @@ import { getCitizenFullName } from '../utils/citizen';
 export function CitizenDetails() {
 	const { id } = useParams();
 	const navigate = useNavigate();
-	const { citizens, deleteCitizen } = useCitizens();
+	const { citizens, deleteCitizen, updateCitizen } = useCitizens();
 	const citizen = citizens.find((item) => item.id === id);
 	const [selectedTab, setSelectedTab] = useState('personal');
 	const [confirmDelete, setConfirmDelete] = useState(false);
@@ -45,6 +45,7 @@ export function CitizenDetails() {
 			<CitizenProfileHeader
 				citizen={citizen}
 				onDelete={() => setConfirmDelete(true)}
+				onAvatarChange={(avatarUrl) => updateCitizen({ ...citizen, avatarUrl })}
 			/>
 
 			<CitizenProfileSections

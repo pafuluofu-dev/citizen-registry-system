@@ -8,6 +8,7 @@ const routeTitles = [
 	{ path: '/citizens', title: 'Картотека граждан' },
 	{ path: '/analytics', title: 'Аналитика' },
 	{ path: '/applications', title: 'Обращения' },
+	{ path: '/work', title: 'Проекты и задачи' },
 	{ path: '/settings', title: 'Настройки' },
 ];
 

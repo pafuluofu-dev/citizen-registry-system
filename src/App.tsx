@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import {
 	BrowserRouter,
 	Navigate,
@@ -14,6 +15,15 @@ import { CitizenForm } from './pages/CitizenForm';
 import { Analytics } from './pages/Analytics';
 import { Applications } from './pages/Applications';
 import { Settings } from './pages/Settings';
+import { AppealsProvider } from './context/AppealsContext';
+import { useCitizens } from './context/CitizensContext';
+import { ProjectsTasks } from './pages/ProjectsTasks';
+
+function PortalProviders({ children }: { children: ReactNode }) {
+	const { citizens } = useCitizens();
+
+	return <AppealsProvider citizens={citizens}>{children}</AppealsProvider>;
+}
 
 function EditCitizenFormRoute() {
 	const { id } = useParams();
@@ -25,7 +35,8 @@ function App() {
 	return (
 		<BrowserRouter basename={import.meta.env.BASE_URL}>
 			<CitizensProvider>
-				<Routes>
+				<PortalProviders>
+					<Routes>
 					<Route element={<MainLayout />}>
 						<Route index element={<Dashboard />} />
 
@@ -43,12 +54,15 @@ function App() {
 						<Route path='/analytics' element={<Analytics />} />
 
 						<Route path='/applications' element={<Applications />} />
+						<Route path='/applications/:id' element={<Applications />} />
+						<Route path='/work' element={<ProjectsTasks />} />
 
 						<Route path='/settings' element={<Settings />} />
 
 						<Route path='*' element={<Navigate to='/' replace />} />
 					</Route>
-				</Routes>
+					</Routes>
+				</PortalProviders>
 			</CitizensProvider>
 		</BrowserRouter>
 	);

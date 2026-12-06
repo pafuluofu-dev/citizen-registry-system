@@ -10,6 +10,7 @@ import { useCitizenForm } from '../features/citizen-form/hooks/useCitizenForm';
 import { formSteps } from '../features/citizen-form/steps';
 import { getCitizenFullName } from '../utils/citizen';
 import { Button } from '../components/ui/Button';
+import { AvatarUpload } from '../components/ui/AvatarUpload';
 
 export function CitizenForm() {
 	const { id } = useParams();
@@ -103,6 +104,14 @@ export function CitizenForm() {
 					<ArrowLeft size={16} />
 					Вернуться
 				</Button>
+
+				<div className='bg-white p-5 border border-slate-200 rounded-xl'>
+					<AvatarUpload
+						name={`${form.watch('personal.lastName')} ${form.watch('personal.firstName')}`}
+						value={form.watch('avatarUrl')}
+						onChange={(avatarUrl) => form.setValue('avatarUrl', avatarUrl)}
+					/>
+				</div>
 
 				<div className='bg-white p-5 border border-slate-200 rounded-xl'>
 					<h1 className='font-bold text-slate-900 text-xl'>

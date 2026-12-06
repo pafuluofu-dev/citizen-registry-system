@@ -14,16 +14,17 @@ export function RecentCitizens({ citizens }: { citizens: Citizen[] }) {
 					</p>
 				</div>
 
-				<Link to='/citizens' className='font-semibold text-[#1E3A8A] text-sm'>
+				<Link
+					to='/citizens'
+					className='font-semibold text-[#1E3A8A] text-sm'>
 					Все записи
 				</Link>
 			</div>
-			{citizens.length === 0 ? (
+			{citizens.length === 0 ?
 				<p className='p-5 text-slate-500 text-sm'>
 					В картотеке пока нет записей.
 				</p>
-			) : (
-				<div className='overflow-x-auto'>
+			:	<div className='overflow-x-auto'>
 					<table className='w-full text-sm text-left'>
 						<thead className='bg-slate-50 text-slate-400 text-xs uppercase'>
 							<tr>
@@ -36,12 +37,13 @@ export function RecentCitizens({ citizens }: { citizens: Citizen[] }) {
 
 						<tbody>
 							{citizens.map((citizen) => (
-								<tr key={citizen.id} className='border-slate-100 border-t'>
+								<tr
+									key={citizen.id}
+									className='border-slate-100 border-t'>
 									<td className='px-5 py-3'>
 										<Link
 											to={`/citizens/${citizen.id}`}
-											className='font-medium text-slate-800 hover:text-[#1E3A8A]'
-										>
+											className='font-medium text-slate-800 hover:text-[#1E3A8A]'>
 											{getCitizenFullName(citizen)}
 										</Link>
 									</td>
@@ -62,7 +64,7 @@ export function RecentCitizens({ citizens }: { citizens: Citizen[] }) {
 						</tbody>
 					</table>
 				</div>
-			)}
+			}
 		</section>
 	);
 }

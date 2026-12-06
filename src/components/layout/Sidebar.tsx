@@ -4,17 +4,41 @@ import {
 	ChartNoAxesCombined,
 	ChevronLeft,
 	FileText,
+	FolderKanban,
 	LayoutDashboard,
 	Settings,
 	Users,
+	UserRoundPlus,
 } from 'lucide-react';
 
-const navigation = [
-	{ to: '/', label: 'Обзор', icon: LayoutDashboard },
-	{ to: '/citizens', label: 'Картотека граждан', icon: Users },
-	{ to: '/analytics', label: 'Аналитика', icon: ChartNoAxesCombined },
-	{ to: '/applications', label: 'Обращения', icon: FileText },
-	{ to: '/settings', label: 'Настройки', icon: Settings },
+const navigationGroups = [
+	{
+		title: 'Портал',
+		items: [{ to: '/', label: 'Обзор', icon: LayoutDashboard }],
+	},
+	{
+		title: 'Картотека',
+		items: [
+			{ to: '/citizens', label: 'Граждане', icon: Users },
+			{ to: '/citizens/new', label: 'Добавить гражданина', icon: UserRoundPlus },
+		],
+	},
+	{
+		title: 'Документооборот',
+		items: [{ to: '/applications', label: 'Обращения', icon: FileText }],
+	},
+	{
+		title: 'Проекты',
+		items: [{ to: '/work', label: 'Проекты и задачи', icon: FolderKanban }],
+	},
+	{
+		title: 'Отчёты',
+		items: [{ to: '/analytics', label: 'Аналитика', icon: ChartNoAxesCombined }],
+	},
+	{
+		title: 'Администрирование',
+		items: [{ to: '/settings', label: 'Настройки', icon: Settings }],
+	},
 ];
 
 interface Props {
@@ -52,8 +76,6 @@ export const Sidebar = memo(function Sidebar({
 				/>
 			)}
 			<aside
-				aria-hidden={!mobileOpen}
-				inert={!mobileOpen}
 				className={`fixed inset-y-0 left-0 z-40 flex flex-col border-r border-[#1F2937] bg-[#111827] transition-transform duration-200 ${collapsed ? 'w-[76px]' : 'w-[244px]'} ${mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}
 			>
 				<div className='flex items-center px-5 border-[#1F2937] border-b h-[72px]'>
@@ -75,21 +97,33 @@ export const Sidebar = memo(function Sidebar({
 					)}
 				</div>
 
-				<nav className='flex-1 space-y-1 px-3 py-5'>
-					{navigation.map(({ to, label, icon: Icon }) => (
-						<NavLink
-							key={to}
-							to={to}
-							onClick={onCloseMobile}
-							aria-label={label}
-							title={label}
-							className={({ isActive }) =>
-								`flex h-11 items-center border-l-2 rounded-lg text-sm font-medium transition-colors ${collapsed ? 'justify-center px-0' : 'gap-3 px-3'} ${isActive ? 'border-[#3B82F6] bg-[#1E40AF]/25 text-[#93C5FD]' : 'border-transparent text-slate-300 hover:bg-slate-700 hover:text-white'}`
-							}
-						>
-							<Icon size={19} strokeWidth={1.8} />
-							{!collapsed && <span>{label}</span>}
-						</NavLink>
+				<nav className='flex-1 space-y-4 px-3 py-5 overflow-y-auto'>
+					{navigationGroups.map((group) => (
+						<div key={group.title}>
+							{!collapsed && (
+								<p className='mb-1 px-3 font-semibold text-[10px] text-slate-500 uppercase tracking-[0.12em]'>
+									{group.title}
+								</p>
+							)}
+							<div className='space-y-1'>
+								{group.items.map(({ to, label, icon: Icon }) => (
+									<NavLink
+										key={to}
+										to={to}
+										end={to === '/' || to === '/citizens'}
+										onClick={onCloseMobile}
+										aria-label={label}
+										title={label}
+										className={({ isActive }) =>
+											`flex h-11 items-center border-l-2 rounded-lg text-sm font-medium transition-colors ${collapsed ? 'justify-center px-0' : 'gap-3 px-3'} ${isActive ? 'border-[#3B82F6] bg-[#1E40AF]/25 text-[#93C5FD]' : 'border-transparent text-slate-300 hover:bg-slate-700 hover:text-white'}`
+										}
+									>
+										<Icon size={19} strokeWidth={1.8} />
+										{!collapsed && <span>{label}</span>}
+									</NavLink>
+								))}
+							</div>
+						</div>
 					))}
 				</nav>
 

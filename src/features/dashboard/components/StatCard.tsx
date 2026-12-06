@@ -20,9 +20,11 @@ export function StatCard({ label, value, subtitle, icon: Icon, tone }: Props) {
 				</div>
 
 				<div
-					className={`flex h-10 w-10 items-center justify-center rounded-lg ${tone}`}
-				>
-					<Icon size={19} strokeWidth={1.9} />
+					className={`flex h-10 w-10 items-center justify-center rounded-lg ${tone}`}>
+					<Icon
+						size={19}
+						strokeWidth={1.9}
+					/>
 				</div>
 			</div>
 
