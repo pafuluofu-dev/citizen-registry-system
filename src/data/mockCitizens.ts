@@ -310,9 +310,9 @@ export function generateCitizens(count = 48, offset = 0): Citizen[] {
 			gender === 'Женский'
 				? pick(random, patronymicsFemale)
 				: pick(random, patronymics);
-		const birthYear = 1962 + ((recordIndex * 7) % 44);
-		const birthMonth = 1 + ((recordIndex * 3) % 12);
-		const birthDay = 1 + ((recordIndex * 5) % 28);
+		const birthYear = 1962 + Math.floor(random() * 44);
+		const birthMonth = 1 + Math.floor(random() * 12);
+		const birthDay = 1 + Math.floor(random() * 28);
 		const level = pick(random, educationLevels);
 		const status = pick(random, [
 			'Активная',
@@ -344,10 +344,10 @@ export function generateCitizens(count = 48, offset = 0): Citizen[] {
 				organization: pick(random, organizations),
 				position: pick(random, positions),
 				industry: pick(random, industries),
-				startDate: `${2020 + (recordIndex % 4)}-04-01`,
+				startDate: `${2020 + Math.floor(random() * 4)}-04-01`,
 				endDate: '',
 				current: true,
-				workPhone: `+7 (495) ${100 + recordIndex}-77-22`,
+				workPhone: `+7 (495) ${100 + Math.floor(random() * 900)}-${twoDigitStrings[Math.floor(random() * 100)]}-${twoDigitStrings[Math.floor(random() * 100)]}`,
 			},
 		];
 		const address: Address = {
@@ -357,13 +357,13 @@ export function generateCitizens(count = 48, offset = 0): Citizen[] {
 			region: 'Центральный федеральный округ',
 			city,
 			street: pick(random, streets),
-			house: String(10 + (recordIndex % 90)),
-			building: recordIndex % 5 === 0 ? '2' : '',
-			apartment: String(1 + (recordIndex % 240)),
-			postalCode: String(100000 + (recordIndex % 900000)),
+			house: String(10 + Math.floor(random() * 90)),
+			building: random() < 0.2 ? '2' : '',
+			apartment: String(1 + Math.floor(random() * 240)),
+			postalCode: String(100000 + Math.floor(random() * 900000)),
 		};
 		const relatives: FamilyMember[] =
-			recordIndex % 4 === 0
+			random() < 0.25
 				? []
 				: [
 						{
@@ -371,11 +371,13 @@ export function generateCitizens(count = 48, offset = 0): Citizen[] {
 							fullName: random() > 0.5
 								? `${pick(random, lastNames)}а ${pick(random, firstNamesFemale)} ${pick(random, patronymicsFemale)}`
 								: `${pick(random, lastNames)} ${pick(random, firstNamesMale)} ${pick(random, patronymics)}`,
-							birthDate: `${1988 + (recordIndex % 15)}-06-12`,
-							relation: recordIndex % 2 === 0 ? 'Супруг / супруга' : 'Ребёнок',
+							birthDate: `${1988 + Math.floor(random() * 15)}-${twoDigitStrings[1 + Math.floor(random() * 12)]}-${twoDigitStrings[1 + Math.floor(random() * 28)]}`,
+							relation: random() < 0.5 ? 'Супруг / супруга' : 'Ребёнок',
 							details: 'Контактные сведения подтверждены',
 						},
 					];
+		const createdDaysAgo = Math.floor(random() * dates.length);
+		const updatedDaysAgo = Math.floor(random() * (createdDaysAgo + 1));
 
 		citizens[index] = {
 			id: `REG-${String(10001 + recordIndex).padStart(5, '0')}`,
@@ -387,26 +389,26 @@ export function generateCitizens(count = 48, offset = 0): Citizen[] {
 				gender,
 				birthPlace: city,
 				citizenship,
-				maritalStatus: maritalStatuses[recordIndex % maritalStatuses.length],
-				nationality: nationalities[recordIndex % nationalities.length],
-				bloodGroup: ['I(0)+', 'II(A)+', 'III(B)+', 'IV(AB)+'][recordIndex % 4],
+				maritalStatus: pick(random, maritalStatuses),
+				nationality: pick(random, nationalities),
+				bloodGroup: pick(random, ['I(0)+', 'II(A)+', 'III(B)+', 'IV(AB)+']),
 				omsNumber: String(1000000000000000 + recordIndex),
 				registrationPlace: address.city,
 				residencePlace: address.city,
 				emergencyContactName: relatives[0]?.fullName ?? 'Не указан',
 				emergencyContactPhone: relatives.length ? '+7 (495) 555-10-20' : '',
-				messengers: recordIndex % 3 === 0 ? ['Telegram', 'WhatsApp'] : ['Telegram'],
+				messengers: random() < 0.35 ? ['Telegram', 'WhatsApp'] : ['Telegram'],
 			},
 			documents: [
 				citizenship === 'Российская Федерация'
 					? {
 					id: `doc-${recordIndex}-1`,
 					type: 'Паспорт гражданина РФ',
-					series: passportSeries[recordIndex % passportSeries.length],
+					series: pick(random, passportSeries),
 					number: String(100000 + ((recordIndex * 37) % 900000)),
 					issueDate: `${birthYear + 14}-08-15`,
 					issuer: `ОУФМС России по городу ${city}`,
-					departmentCode: departmentCodes[recordIndex % departmentCodes.length],
+					departmentCode: pick(random, departmentCodes),
 					expiryDate: birthYear + 14 + 20 + '-08-15',
 					}
 					: {
@@ -416,29 +418,29 @@ export function generateCitizens(count = 48, offset = 0): Citizen[] {
 						number: String(100000 + ((recordIndex * 37) % 900000)),
 						issueDate: `${birthYear + 14}-08-15`,
 						issuer: `Миграционная служба Российской Федерации`,
-						departmentCode: departmentCodes[recordIndex % departmentCodes.length],
+						departmentCode: pick(random, departmentCodes),
 						expiryDate: `${birthYear + 14 + 20}-08-15`,
 					},
 			],
 			contacts: {
-				primaryPhone: phoneNumbers[recordIndex % phoneNumbers.length],
-				secondaryPhone: recordIndex % 3 === 0 ? '+7 (495) 555-10-20' : '',
+				primaryPhone: pick(random, phoneNumbers),
+				secondaryPhone: random() < 0.35 ? pick(random, phoneNumbers) : '',
 				email: `${pick(random, firstNamesLatin)}.${emailLastName}${recordIndex + 1}@example.ru`,
-				preferredContact: recordIndex % 2 === 0 ? 'Телефон' : 'Email',
+				preferredContact: pick(random, ['Телефон', 'Email']),
 			},
 			addresses: [address],
 			relatives,
 			education,
 			employments,
-			certifications: recordIndex % 4 === 0 ? [{
+			certifications: random() < 0.25 ? [{
 				id: `cert-${recordIndex}-1`,
 				name: 'Повышение квалификации',
 				issuer: 'Государственный образовательный центр',
-				issueDate: `${2022 + (recordIndex % 3)}-05-20`,
-				expiryDate: `${2027 + (recordIndex % 3)}-05-20`,
+				issueDate: `${2022 + Math.floor(random() * 3)}-05-20`,
+				expiryDate: `${2027 + Math.floor(random() * 3)}-05-20`,
 				number: `ПК-${recordIndex}-2026`,
 			}] : [],
-			militaryRecords: recordIndex % 5 === 0 ? [{
+			militaryRecords: random() < 0.2 ? [{
 				id: `mil-${recordIndex}-1`,
 				registrationNumber: `ВУ-${recordIndex}`,
 				commission: 'Военный комиссариат города',
@@ -446,11 +448,11 @@ export function generateCitizens(count = 48, offset = 0): Citizen[] {
 				category: 'Годный',
 				validUntil: '2028-12-31',
 			}] : [],
-			benefitPayments: recordIndex % 6 === 0 ? [{
+			benefitPayments: random() < 0.17 ? [{
 				id: `benefit-${recordIndex}-1`,
 				category: 'Региональная льгота',
 				type: 'Ежемесячная выплата',
-				amount: 2500 + (recordIndex % 10) * 100,
+				amount: 2500 + Math.floor(random() * 10) * 100,
 				startDate: '2026-01-01',
 				endDate: '2026-12-31',
 				status: 'Назначена',
@@ -459,27 +461,27 @@ export function generateCitizens(count = 48, offset = 0): Citizen[] {
 				id: `tax-${recordIndex}-1`,
 				year: 2025,
 				type: 'Налоговая декларация',
-				amount: 12_000 + (recordIndex % 20) * 500,
+				amount: 12_000 + Math.floor(random() * 20) * 500,
 				status: 'Принята',
 				authority: 'ФНС России',
 			}],
-			vehicles: recordIndex % 7 === 0 ? [{
+			vehicles: random() < 0.14 ? [{
 				id: `vehicle-${recordIndex}-1`,
 				type: 'Легковой автомобиль',
 				brand: 'Лада',
 				model: 'Vesta',
-				registrationNumber: `А${100 + (recordIndex % 899)}АА77`,
+				registrationNumber: `А${100 + Math.floor(random() * 900)}АА77`,
 				vin: `XTA210001${String(recordIndex).padStart(7, '0')}`,
 			}] : [],
-			properties: recordIndex % 8 === 0 ? [{
+			properties: random() < 0.125 ? [{
 				id: `property-${recordIndex}-1`,
 				type: 'Квартира',
 				address: `${address.city}, ул. ${address.street}, д. ${address.house}`,
 				cadastralNumber: `77:${recordIndex}:100`,
-				area: 45 + (recordIndex % 50),
-				ownershipShare: 100,
+				area: 45 + Math.floor(random() * 50),
+				ownershipShare: pick(random, [0.25, 0.5, 1]),
 			}] : [],
-			bankAccounts: recordIndex % 9 === 0 ? [{
+			bankAccounts: random() < 0.11 ? [{
 				id: `bank-${recordIndex}-1`,
 				bankName: 'Банк ППК',
 				accountNumber: `408178100999100${String(recordIndex).padStart(7, '0')}`,
@@ -502,14 +504,14 @@ export function generateCitizens(count = 48, offset = 0): Citizen[] {
 				dose: 'Первая доза',
 				clinic: 'Городская поликлиника',
 			}],
-			awards: recordIndex % 11 === 0 ? [{
+			awards: random() < 0.09 ? [{
 				id: `award-${recordIndex}-1`,
 				name: 'Благодарность',
 				issuer: 'Администрация региона',
 				date: '2025-06-12',
 				number: `Б-${recordIndex}`,
 			}] : [],
-			penalties: recordIndex % 13 === 0 ? [{
+			penalties: random() < 0.08 ? [{
 				id: `penalty-${recordIndex}-1`,
 				type: 'Административное взыскание',
 				date: '2025-08-20',
@@ -519,56 +521,54 @@ export function generateCitizens(count = 48, offset = 0): Citizen[] {
 			}] : [],
 			auditLog: [{
 				id: `audit-${recordIndex}-1`,
-				date: '2026-12-06',
+				date: dateToString(new Date()),
 				actor: 'Система',
 				action: 'Запись создана',
 				comment: 'Данные подготовлены демонстрационным генератором',
 			}],
 			additional: {
-				languages:
-					recordIndex % 3 === 0 ? ['Русский', 'Английский'] : ['Русский'],
-				qualifications: recordIndex % 4 === 0 ? ['Управление проектами'] : [],
-				driverCategories: recordIndex % 5 === 0 ? ['B'] : [],
-				comments: comments[recordIndex % comments.length],
-				createdAt: dates[recordIndex % dates.length],
-				updatedAt: dates[recordIndex % 20],
+				languages: random() < 0.35 ? ['Русский', 'Английский'] : ['Русский'],
+				qualifications: random() < 0.25 ? ['Управление проектами'] : [],
+				driverCategories: random() < 0.2 ? ['B'] : [],
+				comments: pick(random, comments),
+				createdAt: dates[createdDaysAgo]!,
+				updatedAt: dates[updatedDaysAgo]!,
 			},
 			benefits: {
 				inn: String(7700000000 + recordIndex),
 				snils: `${snilsDigits.slice(0, 3)}-${snilsDigits.slice(3, 6)}-${snilsDigits.slice(6, 9)} ${snilsDigits.slice(9)}`,
 				omsNumber: String(1000000000000000 + recordIndex),
-				militaryStatus:
-					recordIndex % 4 === 0
-						? 'Военнообязанный'
-						: recordIndex % 4 === 1
-							? 'В запасе'
-							: recordIndex % 4 === 2
-								? 'Освобождён'
-								: 'Не военнообязанный',
-				militaryRank: recordIndex % 4 === 0 ? 'Рядовой' : '',
+				militaryStatus: pick(random, [
+					'Военнообязанный',
+					'В запасе',
+					'Освобождён',
+					'Не военнообязанный',
+				]),
+				militaryRank:
+					random() < 0.5 ? pick(random, ['Рядовой', 'Сержант', 'Лейтенант']) : '',
 				disabilityGroup:
-					recordIndex % 20 === 0
+					random() < 0.05
 						? 'I группа'
-						: recordIndex % 15 === 0
+						: random() < 0.08
 							? 'II группа'
-							: recordIndex % 10 === 0
+							: random() < 0.12
 								? 'III группа'
 								: 'Нет',
 				benefitCategory:
-					recordIndex % 25 === 0
+					random() < 0.04
 						? 'Ветеран труда'
-						: recordIndex % 12 === 0
+						: random() < 0.07
 							? 'Многодетная семья'
-							: recordIndex % 10 === 0
+							: random() < 0.08
 								? 'Инвалид'
 								: birthYear < 1965
 									? 'Пенсионер'
 									: 'Нет',
-				taxDeduction: recordIndex % 3 === 0,
+				taxDeduction: random() < 0.33,
 				pensioner: birthYear < 1965,
 			},
 			status,
-			registeredAt: dates[recordIndex % dates.length],
+			registeredAt: dates[createdDaysAgo]!,
 		};
 	}
 

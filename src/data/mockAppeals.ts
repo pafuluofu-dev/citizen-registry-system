@@ -16,6 +16,29 @@ function validateCount(count: number): void {
 	}
 }
 
+const summaries: Record<AppealKind, string[]> = {
+	'Изменение персональных данных': [
+		'Заявитель просит обновить адрес регистрации.',
+		'Необходимо исправить сведения о документе в карточке гражданина.',
+	],
+	'Уточнение документов': [
+		'Нужно проверить комплект документов, приложенных к заявлению.',
+		'Заявитель просит уточнить статус переданных документов.',
+	],
+	'Оформление льгот': [
+		'Проверить право на региональную меру поддержки.',
+		'Нужно уточнить дату начала выплаты.',
+	],
+	'Справка из реестра': [
+		'Подготовить справку о сведениях, внесённых в реестр.',
+		'Заявитель просит повторно направить справку.',
+	],
+	'Жалоба / обращение': [
+		'Заявитель сообщает о задержке ответа.',
+		'Просьба проверить ход рассмотрения предыдущего обращения.',
+	],
+};
+
 export function generateAppeals(
 	citizens: Citizen[],
 	count = 48,
@@ -47,31 +70,34 @@ export function generateAppeals(
 		const kind = kinds[Math.floor(random() * kinds.length)]!;
 		const status = statuses[Math.floor(random() * statuses.length)]!;
 		const priority = priorities[Math.floor(random() * priorities.length)]!;
-		const dueOffset = [0, -1, -3, -7, 2, 5, 10][recordIndex % 7]!;
+		const dueOffsets = [0, -1, -3, -7, 2, 5, 10];
+		const dueOffset = dueOffsets[Math.floor(random() * dueOffsets.length)]!;
 		const dueDate = new Date(today);
 		dueDate.setDate(today.getDate() + dueOffset);
 		const created = new Date(today);
-		created.setDate(today.getDate() - (1 + (recordIndex % 20)));
+		created.setDate(today.getDate() - (1 + Math.floor(random() * 20)));
+		const completedAt = status === 'Исполнено' ? dateString(today) : null;
+		const summaryOptions = summaries[kind];
 
 		return {
 			id: `appeal-${recordIndex + 1}`,
-			number: `ОБР-2026-${String(10001 + recordIndex)}`,
+			number: `ОБР-${today.getFullYear()}-${String(10001 + recordIndex)}`,
 			citizenId: citizen.id,
 			kind,
 			status,
 			priority,
 			dueDate: dateString(dueDate),
 			createdAt: dateString(created),
-			completedAt: status === 'Исполнено' ? dateString(dueDate) : null,
+			completedAt,
 			registrar: 'Гаврилова Н.А.',
 			assignee: assignees[Math.floor(random() * assignees.length)]!,
-			summary: `${kind}. Требуется проверка и решение по обращения гражданина.`,
-			onControl: recordIndex % 5 === 0,
-			files: recordIndex % 3 === 0
+			summary: summaryOptions[Math.floor(random() * summaryOptions.length)]!,
+			onControl: random() < 0.2,
+			files: random() < 1 / 3
 				? [{
 						id: `file-${recordIndex}-1`,
 						name: 'Заявление.pdf',
-						size: 240_000 + (recordIndex % 900) * 100,
+						size: 240_000 + Math.floor(random() * 90_000),
 						uploadedAt: dateString(created),
 					}]
 				: [],
