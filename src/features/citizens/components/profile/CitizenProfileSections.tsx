@@ -47,8 +47,7 @@ const sectionSearchTerms: Record<string, string> = {
 		'дополнительно языки квалификации водительские категории комментарии дата создания',
 	benefits:
 		'льготы инн снилс полис омс воинская обязанность инвалидность налоговый вычет пенсионер',
-	appeals:
-		'обращения заявление номер статус срок исполнитель контроль',
+	appeals: 'обращения заявление номер статус срок исполнитель контроль',
 	records:
 		'сертификат воинский учёт выплаты налог транспорт недвижимость банковский счёт медицина вакцинация награды штраф история изменений',
 };
@@ -66,7 +65,9 @@ export function CitizenProfileSections({
 }: Props) {
 	const [query, setQuery] = useState('');
 	const { appeals } = useAppeals();
-	const citizenAppeals = appeals.filter((appeal) => appeal.citizenId === citizen.id);
+	const citizenAppeals = appeals.filter(
+		(appeal) => appeal.citizenId === citizen.id,
+	);
 	const today = getLocalDateString();
 	const sections: Record<string, React.ReactNode> = {
 		personal: <CitizenPersonalSection citizen={citizen} />,
@@ -79,35 +80,51 @@ export function CitizenProfileSections({
 		additional: <CitizenAdditionalSection citizen={citizen} />,
 		benefits: <CitizenBenefitsSection citizen={citizen} />,
 		records: <CitizenExtendedRecordsSection citizen={citizen} />,
-		appeals: citizenAppeals.length === 0 ? (
-			<EmptyState
-				title='Обращений не найдено'
-				description='Для этого гражданина обращения не зарегистрированы'
-			/>
-		) : (
-			<div className='divide-y divide-slate-100'>
-				{citizenAppeals.map((appeal) => {
-					const overdue = appeal.dueDate < today && appeal.status !== 'Исполнено';
-					const todayDue = appeal.dueDate === today;
-					return (
-						<Link
-							key={appeal.id}
-							to={`/applications/${appeal.id}`}
-							className={`flex items-center justify-between gap-3 px-5 py-4 ${overdue ? 'bg-red-50' : todayDue ? 'bg-amber-50' : 'hover:bg-slate-50'}`}
-						>
-							<span>
-								<span className='block font-mono font-semibold text-[#1E3A8A] text-sm'>{appeal.number}</span>
-								<span className='mt-1 block text-slate-700 text-sm'>{appeal.kind}</span>
-							</span>
-							<span className='text-right'>
-								<span className='block text-slate-700 text-sm'>{appeal.status}</span>
-								<span className={`mt-1 block font-mono text-xs ${overdue ? 'text-red-700' : todayDue ? 'text-amber-800' : 'text-slate-500'}`}>{appeal.dueDate}</span>
-							</span>
-						</Link>
-					);
-				})}
-			</div>
-		),
+		appeals:
+			citizenAppeals.length === 0 ?
+				<EmptyState
+					title='Обращений не найдено'
+					description='Для этого гражданина обращения не зарегистрированы'
+				/>
+			:	<div className='divide-y divide-slate-100'>
+					{citizenAppeals.map((appeal) => {
+						const overdue =
+							appeal.dueDate < today && appeal.status !== 'Исполнено';
+						const todayDue = appeal.dueDate === today;
+						return (
+							<Link
+								key={appeal.id}
+								to={`/applications/${appeal.id}`}
+								className={`flex items-center justify-between gap-3 px-5 py-4 ${
+									overdue ? 'bg-red-50'
+									: todayDue ? 'bg-amber-50'
+									: 'hover:bg-slate-50'
+								}`}>
+								<span>
+									<span className='block font-mono font-semibold text-[#1E3A8A] text-sm'>
+										{appeal.number}
+									</span>
+									<span className='mt-1 block text-slate-700 text-sm'>
+										{appeal.kind}
+									</span>
+								</span>
+								<span className='text-right'>
+									<span className='block text-slate-700 text-sm'>
+										{appeal.status}
+									</span>
+									<span
+										className={`mt-1 block font-mono text-xs ${
+											overdue ? 'text-red-700'
+											: todayDue ? 'text-amber-800'
+											: 'text-slate-500'
+										}`}>
+										{appeal.dueDate}
+									</span>
+								</span>
+							</Link>
+						);
+					})}
+				</div>,
 	};
 	const matchingTabs = useMemo(() => {
 		const normalizedQuery = query.trim().toLocaleLowerCase('ru-RU');
@@ -127,7 +144,20 @@ export function CitizenProfileSections({
 			additional: citizen.additional,
 			benefits: citizen.benefits,
 			appeals: citizenAppeals,
-			records: [citizen.certifications, citizen.militaryRecords, citizen.benefitPayments, citizen.taxRecords, citizen.vehicles, citizen.properties, citizen.bankAccounts, citizen.medicalRecords, citizen.vaccinations, citizen.awards, citizen.penalties, citizen.auditLog],
+			records: [
+				citizen.certifications,
+				citizen.militaryRecords,
+				citizen.benefitPayments,
+				citizen.taxRecords,
+				citizen.vehicles,
+				citizen.properties,
+				citizen.bankAccounts,
+				citizen.medicalRecords,
+				citizen.vaccinations,
+				citizen.awards,
+				citizen.penalties,
+				citizen.auditLog,
+			],
 		};
 
 		return tabs.filter(({ id, label }) => {
@@ -141,9 +171,10 @@ export function CitizenProfileSections({
 			return searchableText.includes(normalizedQuery);
 		});
 	}, [citizen, citizenAppeals, query]);
-	const activeTab = matchingTabs.some((tab) => tab.id === selectedTab)
-		? selectedTab
-		: (matchingTabs[0]?.id ?? '');
+	const activeTab =
+		matchingTabs.some((tab) => tab.id === selectedTab) ? selectedTab : (
+			(matchingTabs[0]?.id ?? '')
+		);
 
 	return (
 		<div className='bg-white border border-slate-200 rounded-xl overflow-x-auto'>
@@ -154,18 +185,20 @@ export function CitizenProfileSections({
 				placeholder='Найти раздел или параметр (например: ИНН, паспорт, вуз, адрес)...'
 				className='mx-5 mt-5 w-[calc(100%-2.5rem)] max-w-xl'
 			/>
-			{matchingTabs.length > 0 ? (
-				<Tabs items={matchingTabs} value={activeTab} onChange={onTabChange}>
+			{matchingTabs.length > 0 ?
+				<Tabs
+					items={matchingTabs}
+					value={activeTab}
+					onChange={onTabChange}>
 					{sections[activeTab]}
 				</Tabs>
-			) : (
-				<div className='p-5'>
+			:	<div className='p-5'>
 					<EmptyState
 						title='Совпадений не найдено'
 						description='Проверьте запрос или попробуйте другое название параметра'
 					/>
 				</div>
-			)}
+			}
 		</div>
 	);
 }

@@ -20,7 +20,11 @@ const navigationGroups = [
 		title: 'Картотека',
 		items: [
 			{ to: '/citizens', label: 'Граждане', icon: Users },
-			{ to: '/citizens/new', label: 'Добавить гражданина', icon: UserRoundPlus },
+			{
+				to: '/citizens/new',
+				label: 'Добавить гражданина',
+				icon: UserRoundPlus,
+			},
 		],
 	},
 	{
@@ -33,7 +37,9 @@ const navigationGroups = [
 	},
 	{
 		title: 'Отчёты',
-		items: [{ to: '/analytics', label: 'Аналитика', icon: ChartNoAxesCombined }],
+		items: [
+			{ to: '/analytics', label: 'Аналитика', icon: ChartNoAxesCombined },
+		],
 	},
 	{
 		title: 'Администрирование',
@@ -55,7 +61,8 @@ export const Sidebar = memo(function Sidebar({
 	onToggleCollapsed,
 }: Props) {
 	const { pathname } = useLocation();
-	const citizenDetailRoute = pathname.startsWith('/citizens/') && pathname !== '/citizens/new';
+	const citizenDetailRoute =
+		pathname.startsWith('/citizens/') && pathname !== '/citizens/new';
 
 	useEffect(() => {
 		if (!mobileOpen) return;
@@ -79,8 +86,7 @@ export const Sidebar = memo(function Sidebar({
 				/>
 			)}
 			<aside
-				className={`fixed inset-y-0 left-0 z-40 flex flex-col border-r border-[#1F2937] bg-[#111827] transition-transform duration-200 ${collapsed ? 'w-[76px]' : 'w-[244px]'} ${mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}
-			>
+				className={`fixed inset-y-0 left-0 z-40 flex flex-col border-r border-[#1F2937] bg-[#111827] transition-transform duration-200 ${collapsed ? 'w-[76px]' : 'w-[244px]'} ${mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}>
 				<div className='flex items-center px-5 border-[#1F2937] border-b h-[72px]'>
 					<img
 						src={`${import.meta.env.BASE_URL}favicon.svg`}
@@ -118,13 +124,14 @@ export const Sidebar = memo(function Sidebar({
 										aria-label={label}
 										title={label}
 										className={({ isActive }) => {
-											const active = isActive || (to === '/citizens' && citizenDetailRoute);
+											const active =
+												isActive || (to === '/citizens' && citizenDetailRoute);
 											return `flex h-11 items-center border-l-2 rounded-lg text-sm font-medium transition-colors ${collapsed ? 'justify-center px-0' : 'gap-3 px-3'} ${active ? 'border-[#3B82F6] bg-[#1E40AF]/25 text-[#93C5FD]' : 'border-transparent text-slate-300 hover:bg-slate-700 hover:text-white'}`;
-										}
-										}
-									>
-
-										<Icon size={19} strokeWidth={1.8} />
+										}}>
+										<Icon
+											size={19}
+											strokeWidth={1.8}
+										/>
 										{!collapsed && <span>{label}</span>}
 									</NavLink>
 								))}
@@ -138,8 +145,7 @@ export const Sidebar = memo(function Sidebar({
 					className='hidden lg:flex justify-center items-center hover:bg-slate-700 mr-3 mb-4 ml-auto border border-slate-600 rounded-lg w-9 h-9 text-slate-300'
 					aria-label={
 						collapsed ? 'Развернуть боковое меню' : 'Свернуть боковое меню'
-					}
-				>
+					}>
 					<ChevronLeft
 						className={`transition-transform ${collapsed ? 'rotate-180' : ''}`}
 						size={18}

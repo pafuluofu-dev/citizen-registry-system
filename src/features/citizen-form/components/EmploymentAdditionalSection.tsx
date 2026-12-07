@@ -34,21 +34,18 @@ function EmploymentFields({
 			<FormField
 				label='Организация'
 				error={formState.errors.employments?.[index]?.organization?.message}>
-
 				<Input {...register(`employments.${index}.organization`)} />
 			</FormField>
 
 			<FormField
 				label='Должность'
 				error={formState.errors.employments?.[index]?.position?.message}>
-
 				<Input {...register(`employments.${index}.position`)} />
 			</FormField>
 
 			<FormField
 				label='Сфера деятельности'
 				error={formState.errors.employments?.[index]?.industry?.message}>
-
 				<Input {...register(`employments.${index}.industry`)} />
 			</FormField>
 
@@ -90,7 +87,6 @@ function EmploymentFields({
 				aria-label='Удалить место работы'
 				onClick={onRemove}
 				className='self-end text-red-600'>
-
 				<Trash2 size={16} />
 			</Button>
 		</div>
@@ -159,7 +155,6 @@ export function EmploymentAdditionalSection() {
 									workPhone: '',
 								})
 							}>
-
 							<Plus size={15} />
 							Добавить место работы
 						</Button>

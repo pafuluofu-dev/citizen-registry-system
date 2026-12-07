@@ -55,8 +55,7 @@ function readInitialCitizens(): InitialCitizensState {
 			error,
 		);
 
-		const detail =
-			getErrorMessage(error, 'Неизвестная ошибка чтения.');
+		const detail = getErrorMessage(error, 'Неизвестная ошибка чтения.');
 
 		return {
 			citizens: generateCitizens(),
@@ -84,8 +83,7 @@ export function CitizensProvider({ children }: { children: ReactNode }) {
 			try {
 				window.localStorage.removeItem(CITIZENS_STORAGE_KEY);
 			} catch (error) {
-				const detail =
-					getErrorMessage(error, 'Неизвестная ошибка удаления.');
+				const detail = getErrorMessage(error, 'Неизвестная ошибка удаления.');
 				window.setTimeout(() => {
 					setStorageError(
 						`Не удалось удалить большой набор из хранилища: ${detail}`,

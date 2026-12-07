@@ -98,16 +98,20 @@ export const CitizensTable = memo(function CitizensTable({
 	const [columnMenuOpen, setColumnMenuOpen] = useState(false);
 	const columnMenuRef = useRef<HTMLDivElement>(null);
 	const [columnStorageError, setColumnStorageError] = useState('');
-	const [columnVisibility, setColumnVisibility] = useState<ColumnVisibilityState>(() => {
-		try {
-			const saved = window.localStorage.getItem('registry-citizen-columns');
-			return saved
-				? { ...hiddenByDefault, ...JSON.parse(saved) as ColumnVisibilityState }
-				: hiddenByDefault;
-		} catch {
-			return hiddenByDefault;
-		}
-	});
+	const [columnVisibility, setColumnVisibility] =
+		useState<ColumnVisibilityState>(() => {
+			try {
+				const saved = window.localStorage.getItem('registry-citizen-columns');
+				return saved ?
+						{
+							...hiddenByDefault,
+							...(JSON.parse(saved) as ColumnVisibilityState),
+						}
+					:	hiddenByDefault;
+			} catch {
+				return hiddenByDefault;
+			}
+		});
 	const [page, setPage] = useState(1);
 	const [pageSize, setPageSize] = useState(isLargeDataset ? 0 : 25);
 	const [deleteId, setDeleteId] = useState<string | null>(null);
@@ -116,10 +120,15 @@ export const CitizensTable = memo(function CitizensTable({
 
 	useEffect(() => {
 		try {
-			window.localStorage.setItem('registry-citizen-columns', JSON.stringify(columnVisibility));
+			window.localStorage.setItem(
+				'registry-citizen-columns',
+				JSON.stringify(columnVisibility),
+			);
 			setColumnStorageError('');
 		} catch {
-			setColumnStorageError('Настройки колонок не удалось сохранить в этом браузере.');
+			setColumnStorageError(
+				'Настройки колонок не удалось сохранить в этом браузере.',
+			);
 		}
 	}, [columnVisibility]);
 
@@ -158,8 +167,7 @@ export const CitizensTable = memo(function CitizensTable({
 				cell: ({ row }) => (
 					<Link
 						to={`/citizens/${row.original.id}`}
-						className='font-mono font-semibold text-[#1E3A8A]'
-					>
+						className='font-mono font-semibold text-[#1E3A8A]'>
 						{row.original.id}
 					</Link>
 				),
@@ -239,13 +247,19 @@ export const CitizensTable = memo(function CitizensTable({
 			{
 				id: 'city',
 				header: 'Город',
-				accessorFn: (row) => row.addresses.find((address) => address.type === 'Регистрация')?.city ?? '',
+				accessorFn: (row) =>
+					row.addresses.find((address) => address.type === 'Регистрация')
+						?.city ?? '',
 				size: 160,
 			},
 			{
 				id: 'employer',
 				header: 'Работодатель',
-				accessorFn: (row) => row.employments.find((employment) => employment.current)?.organization ?? row.employments[0]?.organization ?? '',
+				accessorFn: (row) =>
+					row.employments.find((employment) => employment.current)
+						?.organization ??
+					row.employments[0]?.organization ??
+					'',
 				size: 220,
 			},
 			{
@@ -280,7 +294,10 @@ export const CitizensTable = memo(function CitizensTable({
 				id: 'actions',
 				header: '',
 				cell: ({ row }) => (
-					<CitizenActions citizenId={row.original.id} onDelete={setDeleteId} />
+					<CitizenActions
+						citizenId={row.original.id}
+						onDelete={setDeleteId}
+					/>
 				),
 				size: 120,
 			},
@@ -289,7 +306,10 @@ export const CitizensTable = memo(function CitizensTable({
 	);
 
 	const columns = useMemo(
-		() => columnDefinitions.filter((column) => columnVisibility[column.id ?? ''] !== false),
+		() =>
+			columnDefinitions.filter(
+				(column) => columnVisibility[column.id ?? ''] !== false,
+			),
 		[columnDefinitions, columnVisibility],
 	);
 	const table = useTable({
@@ -313,19 +333,17 @@ export const CitizensTable = memo(function CitizensTable({
 		pageSize === 0 ? 1 : Math.max(1, Math.ceil(rows.length / pageSize));
 	const currentPage = Math.min(page, pageCount);
 	const visibleRows =
-		pageSize === 0
-			? rows
-			: rows.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+		pageSize === 0 ? rows : (
+			rows.slice((currentPage - 1) * pageSize, currentPage * pageSize)
+		);
 	const rangeStart =
-		rows.length === 0
-			? 0
-			: pageSize === 0
-				? 1
-				: (currentPage - 1) * pageSize + 1;
+		rows.length === 0 ? 0
+		: pageSize === 0 ? 1
+		: (currentPage - 1) * pageSize + 1;
 	const rangeEnd =
-		pageSize === 0
-			? rows.length
-			: Math.min(currentPage * pageSize, rows.length);
+		pageSize === 0 ?
+			rows.length
+		:	Math.min(currentPage * pageSize, rows.length);
 	const scrollRef = useRef<HTMLDivElement>(null);
 	const rowVirtualizer = useVirtualizer({
 		count: visibleRows.length,
@@ -338,7 +356,9 @@ export const CitizensTable = memo(function CitizensTable({
 		<>
 			<div className='bg-white border border-slate-200 rounded-xl overflow-hidden'>
 				{columnStorageError && (
-					<p role='status' className='px-4 py-2 text-amber-800 text-xs'>
+					<p
+						role='status'
+						className='px-4 py-2 text-amber-800 text-xs'>
 						{columnStorageError}
 					</p>
 				)}
@@ -352,57 +372,68 @@ export const CitizensTable = memo(function CitizensTable({
 							<span className='ml-2 text-[#1E3A8A]'>· виртуальный список</span>
 						)}
 					</p>
-					<div className='relative' ref={columnMenuRef}>
+					<div
+						className='relative'
+						ref={columnMenuRef}>
 						<Button
 							type='button'
 							size='sm'
 							variant='outline'
-							onClick={() => setColumnMenuOpen((open) => !open)}
-						>
+							onClick={() => setColumnMenuOpen((open) => !open)}>
 							Настройка колонок
 						</Button>
 						{columnMenuOpen && (
 							<div className='top-10 right-0 z-20 absolute bg-white shadow-lg p-3 border border-slate-200 rounded-lg w-64'>
 								<div className='space-y-2 max-h-72 overflow-y-auto'>
-									{columnDefinitions.filter((column) => column.id !== 'actions').map((column) => {
-										const columnId = column.id ?? '';
-										return (
-										<label key={columnId} className='flex items-center gap-2 text-slate-700 text-sm'>
-											<Checkbox
-												checked={columnVisibility[columnId] !== false}
-												onChange={(event) => setColumnVisibility((current) => ({ ...current, [columnId]: event.target.checked }))}
-											/>
-											{typeof column.header === 'string' ? column.header : (columnId || 'Колонка')}
-										</label>
-										);
-									})}
+									{columnDefinitions
+										.filter((column) => column.id !== 'actions')
+										.map((column) => {
+											const columnId = column.id ?? '';
+											return (
+												<label
+													key={columnId}
+													className='flex items-center gap-2 text-slate-700 text-sm'>
+													<Checkbox
+														checked={columnVisibility[columnId] !== false}
+														onChange={(event) =>
+															setColumnVisibility((current) => ({
+																...current,
+																[columnId]: event.target.checked,
+															}))
+														}
+													/>
+													{typeof column.header === 'string' ?
+														column.header
+													:	columnId || 'Колонка'}
+												</label>
+											);
+										})}
 								</div>
 								<Button
 									type='button'
 									size='sm'
 									variant='ghost'
 									className='mt-3'
-									onClick={() => setColumnVisibility(hiddenByDefault)}
-								>
+									onClick={() => setColumnVisibility(hiddenByDefault)}>
 									Сбросить
 								</Button>
 							</div>
 						)}
 					</div>
 				</div>
-				{rows.length === 0 ? (
+				{rows.length === 0 ?
 					<EmptyState
 						title='Записи не найдены'
 						description='Попробуйте изменить параметры поиска или сбросить фильтры'
 					/>
-				) : (
-					<div ref={scrollRef} className='h-[560px] overflow-auto'>
+				:	<div
+						ref={scrollRef}
+						className='h-[560px] overflow-auto'>
 						<div
 							role='grid'
 							aria-rowcount={rows.length + 1}
 							className='text-sm text-left'
-							style={{ minWidth: tableWidth }}
-						>
+							style={{ minWidth: tableWidth }}>
 							<div className='top-0 z-10 sticky bg-slate-50'>
 								{table.getHeaderGroups().map((group) => (
 									<div
@@ -412,35 +443,31 @@ export const CitizensTable = memo(function CitizensTable({
 										style={{
 											gridTemplateColumns: columnTemplate,
 											width: tableWidth,
-										}}
-									>
+										}}>
 										{group.headers.map((header) => (
 											<div
 												key={header.id}
 												role='columnheader'
 												aria-sort={
-													header.column.getIsSorted() === 'asc'
-														? 'ascending'
-														: header.column.getIsSorted() === 'desc'
-															? 'descending'
-															: 'none'
+													header.column.getIsSorted() === 'asc' ? 'ascending'
+													: header.column.getIsSorted() === 'desc' ?
+														'descending'
+													:	'none'
 												}
-												className='flex items-center px-3 py-3 border-slate-200 border-b font-semibold text-slate-500 text-xs uppercase'
-											>
+												className='flex items-center px-3 py-3 border-slate-200 border-b font-semibold text-slate-500 text-xs uppercase'>
 												<button
 													type='button'
 													onClick={header.column.getToggleSortingHandler()}
-													className='flex items-center gap-1'
-												>
+													className='flex items-center gap-1'>
 													{flexRender(
 														header.column.columnDef.header,
 														header.getContext(),
 													)}
-													{header.column.getIsSorted() === 'asc'
-														? ' ↑'
-														: header.column.getIsSorted() === 'desc'
-															? ' ↓'
-															: ''}
+													{header.column.getIsSorted() === 'asc' ?
+														' ↑'
+													: header.column.getIsSorted() === 'desc' ?
+														' ↓'
+													:	''}
 												</button>
 											</div>
 										))}
@@ -454,8 +481,7 @@ export const CitizensTable = memo(function CitizensTable({
 								style={{
 									height: `${rowVirtualizer.getTotalSize()}px`,
 									width: tableWidth,
-								}}
-							>
+								}}>
 								{rowVirtualizer.getVirtualItems().map((virtualRow) => {
 									const row = visibleRows[virtualRow.index];
 
@@ -463,7 +489,9 @@ export const CitizensTable = memo(function CitizensTable({
 										<VirtualCitizenRow
 											key={row.id}
 											row={row}
-											ariaRowIndex={(currentPage - 1) * pageSize + virtualRow.index + 2}
+											ariaRowIndex={
+												(currentPage - 1) * pageSize + virtualRow.index + 2
+											}
 											height={virtualRow.size}
 											top={virtualRow.start}
 											tableWidth={tableWidth}
@@ -474,7 +502,7 @@ export const CitizensTable = memo(function CitizensTable({
 							</div>
 						</div>
 					</div>
-				)}
+				}
 				<div className='flex flex-wrap justify-between items-center gap-3 px-4 py-3 border-slate-100 border-t'>
 					<div className='flex items-center gap-2 text-slate-500 text-sm'>
 						<span>На странице</span>
@@ -485,8 +513,7 @@ export const CitizensTable = memo(function CitizensTable({
 								setPageSize(Number(event.target.value));
 								setPage(1);
 							}}
-							className='!w-auto !h-8 px-2'
-						>
+							className='!w-auto !h-8 px-2'>
 							<option value={0}>Все (виртуально)</option>
 							<option value={25}>25</option>
 							<option value={50}>50</option>

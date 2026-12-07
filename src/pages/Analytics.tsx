@@ -40,7 +40,10 @@ export function Analytics() {
 	const [period, setPeriod] = useState('За год');
 	const [report, setReport] = useState('citizens');
 	const today = getLocalDateString();
-	const disciplineData = useMemo(() => getDisciplineRows(appeals, today), [appeals, today]);
+	const disciplineData = useMemo(
+		() => getDisciplineRows(appeals, today),
+		[appeals, today],
+	);
 	const periodCitizens = useMemo(() => {
 		if (period === 'За всё время') return citizens;
 
@@ -86,16 +89,18 @@ export function Analytics() {
 			<PageHeader
 				eyebrow='Отчётность'
 				title='Аналитика'
-				actions={report === 'citizens' ? (
-					<Select
-						value={period}
-						onChange={(event) => setPeriod(event.target.value)}>
-						<option>За месяц</option>
-						<option>За квартал</option>
-						<option>За год</option>
-						<option>За всё время</option>
-					</Select>
-				) : undefined}
+				actions={
+					report === 'citizens' ?
+						<Select
+							value={period}
+							onChange={(event) => setPeriod(event.target.value)}>
+							<option>За месяц</option>
+							<option>За квартал</option>
+							<option>За год</option>
+							<option>За всё время</option>
+						</Select>
+					:	undefined
+				}
 			/>
 
 			<Tabs
@@ -194,7 +199,6 @@ export function Analytics() {
 							<ResponsiveContainer
 								width='100%'
 								height='100%'>
-
 								<PieChart>
 									<Pie
 										data={genderData}

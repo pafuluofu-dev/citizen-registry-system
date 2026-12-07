@@ -30,7 +30,10 @@ export function toLocalDateString(date: Date) {
 	return `${year}-${month}-${day}`;
 }
 
-export function getDaysUntilNextBirthday(birthDate: string, today = new Date()) {
+export function getDaysUntilNextBirthday(
+	birthDate: string,
+	today = new Date(),
+) {
 	const [, birthMonth = 1, birthDay = 1] = birthDate.split('-').map(Number);
 	const todayDate = Date.UTC(
 		today.getFullYear(),

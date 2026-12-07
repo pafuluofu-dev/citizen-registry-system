@@ -15,7 +15,8 @@ import { FormSectionHeader } from './FormSectionHeader';
 type Collection = (typeof recordCollections)[number];
 
 function CollectionEditor({ collection }: { collection: Collection }) {
-	const { control, register, getFieldState, formState } = useFormContext<CitizenFormData>();
+	const { control, register, getFieldState, formState } =
+		useFormContext<CitizenFormData>();
 	const name = collection.name as FieldArrayPath<CitizenFormData>;
 	const { fields, append, remove } = useFieldArray({ control, name });
 
@@ -34,7 +35,6 @@ function CollectionEditor({ collection }: { collection: Collection }) {
 								...collection.empty,
 							} as never)
 						}>
-
 						<Plus size={14} /> Добавить запись
 					</Button>
 				}
@@ -78,7 +78,6 @@ function CollectionEditor({ collection }: { collection: Collection }) {
 								size='sm'
 								className='text-red-600'
 								onClick={() => remove(index)}>
-
 								<Trash2 size={15} /> Удалить
 							</Button>
 						</div>

@@ -254,11 +254,16 @@ export function Applications() {
 		setCreateOpen(true);
 	};
 	const matchingCitizens = useMemo(() => {
-		const normalizedQuery = deferredCitizenQuery.trim().toLocaleLowerCase('ru-RU');
+		const normalizedQuery = deferredCitizenQuery
+			.trim()
+			.toLocaleLowerCase('ru-RU');
 		if (normalizedQuery.length < 2) return [];
 		const matches: Citizen[] = [];
 		for (const citizen of citizens) {
-			const searchable = `${getCitizenFullName(citizen)} ${citizen.id}`.toLocaleLowerCase('ru-RU');
+			const searchable =
+				`${getCitizenFullName(citizen)} ${citizen.id}`.toLocaleLowerCase(
+					'ru-RU',
+				);
 			if (!searchable.includes(normalizedQuery)) continue;
 			matches.push(citizen);
 			if (matches.length === 20) break;
@@ -479,7 +484,7 @@ export function Applications() {
 							className='block mb-1.5 font-medium text-slate-700 text-sm'>
 							Гражданин
 						</label>
-						{selectedCitizen ? (
+						{selectedCitizen ?
 							<div className='flex justify-between items-center gap-3 px-3 border border-slate-200 rounded-lg min-h-10'>
 								<span className='text-slate-800 text-sm'>
 									{getCitizenFullName(selectedCitizen)} · {selectedCitizen.id}
@@ -495,8 +500,7 @@ export function Applications() {
 									Изменить
 								</Button>
 							</div>
-						) : (
-							<SearchInput
+						:	<SearchInput
 								id='appeal-citizen'
 								value={citizenQuery}
 								onChange={(event) => {
@@ -506,7 +510,7 @@ export function Applications() {
 								aria-label='Найти гражданина для обращения'
 								placeholder='Введите ФИО или ID'
 							/>
-						)}
+						}
 						{form.formState.errors.citizenId?.message && (
 							<p
 								role='alert'

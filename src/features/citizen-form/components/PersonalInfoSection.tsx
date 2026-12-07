@@ -19,10 +19,17 @@ export function PersonalInfoSection() {
 	} = useFormContext<CitizenFormData>();
 	const fields = errors.personal;
 	const messengers = useWatch({ control, name: 'personal.messengers' }) ?? [];
-	const standardMessengers = ['Telegram', 'WhatsApp', 'VK Мессенджер', 'Другое'];
+	const standardMessengers = [
+		'Telegram',
+		'WhatsApp',
+		'VK Мессенджер',
+		'Другое',
+	];
 	const messengerOptions = [
 		...standardMessengers,
-		...messengers.filter((messenger) => !standardMessengers.includes(messenger)),
+		...messengers.filter(
+			(messenger) => !standardMessengers.includes(messenger),
+		),
 	];
 
 	function addMessenger() {
@@ -45,7 +52,6 @@ export function PersonalInfoSection() {
 				label='Фамилия'
 				required
 				error={fields?.lastName?.message}>
-
 				<Input {...register('personal.lastName')} />
 			</FormField>
 
@@ -53,7 +59,6 @@ export function PersonalInfoSection() {
 				label='Имя'
 				required
 				error={fields?.firstName?.message}>
-
 				<Input {...register('personal.firstName')} />
 			</FormField>
 
@@ -61,7 +66,6 @@ export function PersonalInfoSection() {
 				label='Отчество'
 				required
 				error={fields?.middleName?.message}>
-
 				<Input {...register('personal.middleName')} />
 			</FormField>
 
@@ -78,7 +82,6 @@ export function PersonalInfoSection() {
 			<FormField
 				label='Пол'
 				required>
-
 				<Select {...register('personal.gender')}>
 					<option>Мужской</option>
 					<option>Женский</option>
@@ -89,7 +92,6 @@ export function PersonalInfoSection() {
 				label='Место рождения'
 				required
 				error={fields?.birthPlace?.message}>
-
 				<Input {...register('personal.birthPlace')} />
 			</FormField>
 
@@ -97,14 +99,12 @@ export function PersonalInfoSection() {
 				label='Гражданство'
 				required
 				error={fields?.citizenship?.message}>
-
 				<Input {...register('personal.citizenship')} />
 			</FormField>
 
 			<FormField
 				label='Семейное положение'
 				required>
-
 				<Select {...register('personal.maritalStatus')}>
 					<option>Не женат / не замужем</option>
 					<option>Женат / замужем</option>
@@ -117,7 +117,6 @@ export function PersonalInfoSection() {
 				label='Национальность'
 				required
 				error={fields?.nationality?.message}>
-
 				<Input {...register('personal.nationality')} />
 			</FormField>
 			<div className='md:col-span-2 lg:col-span-3 mt-2 pt-4 border-slate-100 border-t'>
@@ -150,25 +149,25 @@ export function PersonalInfoSection() {
 				<p className='mb-2 font-medium text-slate-700 text-sm'>Мессенджеры</p>
 				<div className='flex flex-wrap gap-4'>
 					{messengerOptions.map((messenger) => (
-							<label
-								key={messenger}
-								className='flex items-center gap-2 text-slate-700 text-sm'>
-								<Checkbox
-									checked={messengers.includes(messenger)}
-									onChange={(event) => {
-										const current = getValues('personal.messengers') ?? [];
-										setValue(
-											'personal.messengers',
-											event.target.checked ?
-												[...current, messenger]
-											:	current.filter((item) => item !== messenger),
-											{ shouldDirty: true },
-										);
-									}}
-								/>
-								{messenger}
-							</label>
-						))}
+						<label
+							key={messenger}
+							className='flex items-center gap-2 text-slate-700 text-sm'>
+							<Checkbox
+								checked={messengers.includes(messenger)}
+								onChange={(event) => {
+									const current = getValues('personal.messengers') ?? [];
+									setValue(
+										'personal.messengers',
+										event.target.checked ?
+											[...current, messenger]
+										:	current.filter((item) => item !== messenger),
+										{ shouldDirty: true },
+									);
+								}}
+							/>
+							{messenger}
+						</label>
+					))}
 				</div>
 				<div className='flex gap-2 mt-3 max-w-md'>
 					<Input

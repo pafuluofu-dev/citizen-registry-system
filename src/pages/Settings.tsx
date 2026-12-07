@@ -17,9 +17,7 @@ import {
 
 export function Settings() {
 	const [loadedSettings] = useState(() => readSettings());
-	const [organization, setOrganization] = useState(
-		loadedSettings.organization,
-	);
+	const [organization, setOrganization] = useState(loadedSettings.organization);
 	const [region, setRegion] = useState(loadedSettings.region);
 	const [notifications, setNotifications] = useState(
 		loadedSettings.notifications,
@@ -60,7 +58,10 @@ export function Settings() {
 
 	return (
 		<div className='space-y-5'>
-			<PageHeader eyebrow='Параметры системы' title='Настройки' />
+			<PageHeader
+				eyebrow='Параметры системы'
+				title='Настройки'
+			/>
 
 			<section className='bg-white p-5 border border-slate-200 rounded-xl max-w-2xl'>
 				<h2 className='font-semibold text-slate-900'>Общие параметры</h2>
@@ -93,8 +94,7 @@ export function Settings() {
 
 								if (nextRegion) setRegion(nextRegion);
 								setSaved(false);
-							}}
-						>
+							}}>
 							{SETTINGS_REGIONS.map((regionOption) => (
 								<option key={regionOption}>{regionOption}</option>
 							))}
@@ -113,12 +113,17 @@ export function Settings() {
 					</label>
 				</div>
 				{settingsError && (
-					<p role='alert' className='mt-4 text-red-700 text-sm'>
+					<p
+						role='alert'
+						className='mt-4 text-red-700 text-sm'>
 						{settingsError}
 					</p>
 				)}
 
-				<Button type='button' onClick={saveSettings} className='mt-6'>
+				<Button
+					type='button'
+					onClick={saveSettings}
+					className='mt-6'>
 					{saved && <Check size={16} />}
 					{saved ? 'Параметры сохранены' : 'Сохранить настройки'}
 				</Button>
@@ -142,19 +147,22 @@ export function Settings() {
 							variant={citizens.length === count ? 'primary' : 'outline'}
 							aria-pressed={citizens.length === count}
 							loading={isGenerating}
-							onClick={() => regenerateCitizens(count)}
-						>
+							onClick={() => regenerateCitizens(count)}>
 							{count.toLocaleString('ru-RU')} записей
 						</Button>
 					))}
 				</div>
 				{generationDuration !== null && (
-					<p role='status' className='mt-3 text-slate-500 text-xs'>
+					<p
+						role='status'
+						className='mt-3 text-slate-500 text-xs'>
 						Набор сформирован за {generationDuration} мс.
 					</p>
 				)}
 				{storageError && (
-					<p role='alert' className='mt-3 text-amber-800 text-sm'>
+					<p
+						role='alert'
+						className='mt-3 text-amber-800 text-sm'>
 						{storageError}
 					</p>
 				)}
@@ -162,8 +170,7 @@ export function Settings() {
 					type='button'
 					variant='danger'
 					onClick={() => setResetDialogOpen(true)}
-					className='mt-5'
-				>
+					className='mt-5'>
 					Сбросить локальные данные картотеки
 				</Button>
 			</section>

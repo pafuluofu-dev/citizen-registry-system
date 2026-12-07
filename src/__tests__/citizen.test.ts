@@ -9,7 +9,11 @@ import {
 	generateCitizens,
 	generateCitizensAsync,
 } from '../data/mockCitizens.ts';
-import { calculateAge, getCitizenFullName, getDaysUntilNextBirthday } from '../utils/citizen.ts';
+import {
+	calculateAge,
+	getCitizenFullName,
+	getDaysUntilNextBirthday,
+} from '../utils/citizen.ts';
 import { generateAppeals } from '../data/mockAppeals.ts';
 import { escapeCsvValue } from '../features/citizens/utils/exportCitizensCsv.ts';
 import { getNextAppealNumber } from '../utils/appealNumber.ts';
@@ -231,10 +235,23 @@ test('appeal numbering advances beyond the largest existing suffix', () => {
 });
 
 test('discipline rows count only completions finished by their deadline as on time', () => {
-	const rows = getDisciplineRows([
-		{ assignee: 'Иванова', status: 'Исполнено', completedAt: '2026-06-02', dueDate: '2026-06-03' },
-		{ assignee: 'Иванова', status: 'Исполнено', completedAt: '2026-06-04', dueDate: '2026-06-03' },
-	], '2026-06-05');
+	const rows = getDisciplineRows(
+		[
+			{
+				assignee: 'Иванова',
+				status: 'Исполнено',
+				completedAt: '2026-06-02',
+				dueDate: '2026-06-03',
+			},
+			{
+				assignee: 'Иванова',
+				status: 'Исполнено',
+				completedAt: '2026-06-04',
+				dueDate: '2026-06-03',
+			},
+		],
+		'2026-06-05',
+	);
 
 	assert.equal(rows[0]?.completed, 2);
 	assert.equal(rows[0]?.onTime, 1);
@@ -268,9 +285,17 @@ test('citizen storage keeps legacy empty rows loadable for repair in the form', 
 test('saved task status does not overwrite the refreshed demo deadline', () => {
 	const [seed] = workTasks;
 	assert.ok(seed);
-	const merged = mergeSavedWorkTasks([seed], [
-		{ ...seed, dueDate: '2000-01-01', status: 'На проверке', onControl: true },
-	]);
+	const merged = mergeSavedWorkTasks(
+		[seed],
+		[
+			{
+				...seed,
+				dueDate: '2000-01-01',
+				status: 'На проверке',
+				onControl: true,
+			},
+		],
+	);
 
 	assert.equal(merged[0]?.dueDate, seed.dueDate);
 	assert.equal(merged[0]?.status, 'На проверке');
@@ -278,7 +303,10 @@ test('saved task status does not overwrite the refreshed demo deadline', () => {
 });
 
 test('CSV keeps a Russian phone number free of a leading apostrophe', () => {
-	assert.equal(escapeCsvValue('+7 (999) 123-45-67', true), '"+7 (999) 123-45-67"');
+	assert.equal(
+		escapeCsvValue('+7 (999) 123-45-67', true),
+		'"+7 (999) 123-45-67"',
+	);
 });
 
 test('appeal generator uses existing citizens and includes deadline variants', () => {
@@ -286,14 +314,26 @@ test('appeal generator uses existing citizens and includes deadline variants', (
 	const appeals = generateAppeals(citizens, 48);
 	const citizenIds = new Set(citizens.map((citizen) => citizen.id));
 
-	assert.equal(appeals.every((appeal) => citizenIds.has(appeal.citizenId)), true);
+	assert.equal(
+		appeals.every((appeal) => citizenIds.has(appeal.citizenId)),
+		true,
+	);
 
 	const today = new Date();
 	const todayDate = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
 
-	assert.equal(appeals.some((appeal) => appeal.dueDate === todayDate), true);
-	assert.equal(appeals.some((appeal) => appeal.dueDate < todayDate), true);
-	assert.equal(appeals.some((appeal) => appeal.dueDate > todayDate), true);
+	assert.equal(
+		appeals.some((appeal) => appeal.dueDate === todayDate),
+		true,
+	);
+	assert.equal(
+		appeals.some((appeal) => appeal.dueDate < todayDate),
+		true,
+	);
+	assert.equal(
+		appeals.some((appeal) => appeal.dueDate > todayDate),
+		true,
+	);
 });
 
 test('deterministic citizen generation covers 100000 records and array end', () => {
@@ -310,10 +350,22 @@ test('CSV escaping protects formulas and quote characters', () => {
 
 test('calculateAge handles birthday boundaries', () => {
 	const today = new Date();
-	const dateBeforeBirthday = new Date(today.getFullYear() - 30, today.getMonth(), today.getDate());
+	const dateBeforeBirthday = new Date(
+		today.getFullYear() - 30,
+		today.getMonth(),
+		today.getDate(),
+	);
 	dateBeforeBirthday.setDate(dateBeforeBirthday.getDate() - 1);
-	const dateAtBirthday = new Date(today.getFullYear() - 30, today.getMonth(), today.getDate());
-	const dateAfterBirthday = new Date(today.getFullYear() - 30, today.getMonth(), today.getDate());
+	const dateAtBirthday = new Date(
+		today.getFullYear() - 30,
+		today.getMonth(),
+		today.getDate(),
+	);
+	const dateAfterBirthday = new Date(
+		today.getFullYear() - 30,
+		today.getMonth(),
+		today.getDate(),
+	);
 	dateAfterBirthday.setDate(dateAfterBirthday.getDate() + 1);
 	const format = (date: Date) =>
 		`${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;

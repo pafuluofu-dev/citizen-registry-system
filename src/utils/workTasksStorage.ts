@@ -10,9 +10,9 @@ export function mergeSavedWorkTasks(
 	const savedById = new Map(saved.map((task) => [task.id, task]));
 	return seed.map((task) => {
 		const savedTask = savedById.get(task.id);
-		return savedTask
-			? { ...task, status: savedTask.status, onControl: savedTask.onControl }
-			: task;
+		return savedTask ?
+				{ ...task, status: savedTask.status, onControl: savedTask.onControl }
+			:	task;
 	});
 }
 

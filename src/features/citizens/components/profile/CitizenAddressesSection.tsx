@@ -7,18 +7,31 @@ export function CitizenAddressesSection({ citizen }: { citizen: Citizen }) {
 			{citizen.addresses.map((address) => (
 				<div
 					key={address.id}
-					className='gap-x-8 grid md:grid-cols-2 lg:grid-cols-3 p-4 border border-slate-100 rounded-lg'
-				>
+					className='gap-x-8 grid md:grid-cols-2 lg:grid-cols-3 p-4 border border-slate-100 rounded-lg'>
+					<InfoField
+						label='Тип адреса'
+						value={address.type}
+					/>
 
-					<InfoField label='Тип адреса' value={address.type} />
+					<InfoField
+						label='Страна'
+						value={address.country}
+					/>
 
-					<InfoField label='Страна' value={address.country} />
+					<InfoField
+						label='Регион'
+						value={address.region}
+					/>
 
-					<InfoField label='Регион' value={address.region} />
+					<InfoField
+						label='Город'
+						value={address.city}
+					/>
 
-					<InfoField label='Город' value={address.city} />
-
-					<InfoField label='Улица' value={address.street} />
+					<InfoField
+						label='Улица'
+						value={address.street}
+					/>
 
 					<InfoField
 						label='Дом / корпус'
@@ -26,7 +39,11 @@ export function CitizenAddressesSection({ citizen }: { citizen: Citizen }) {
 						numeric
 					/>
 
-					<InfoField label='Квартира' value={address.apartment} numeric />
+					<InfoField
+						label='Квартира'
+						value={address.apartment}
+						numeric
+					/>
 
 					<InfoField
 						label='Почтовый индекс'

@@ -14,10 +14,18 @@ import { EmptyState } from '../components/ui/EmptyState';
 import { Select } from '../components/ui/Select';
 import { workProjects } from '../data/mockWork';
 import type { WorkProject, WorkStatus, WorkTask } from '../types/work';
-import { readWorkTasks, WORK_TASKS_STORAGE_KEY } from '../utils/workTasksStorage';
+import {
+	readWorkTasks,
+	WORK_TASKS_STORAGE_KEY,
+} from '../utils/workTasksStorage';
 import { getLocalDateString } from '../utils/citizen';
 
-const statuses: WorkStatus[] = ['Новая', 'В работе', 'На проверке', 'Выполнена'];
+const statuses: WorkStatus[] = [
+	'Новая',
+	'В работе',
+	'На проверке',
+	'Выполнена',
+];
 
 function formatDate(value: string) {
 	return new Intl.DateTimeFormat('ru-RU', {
@@ -47,22 +55,27 @@ function isDueToday(task: WorkTask) {
 
 export function ProjectsTasks() {
 	const [tasks, setTasks] = useState(readWorkTasks);
-	const [selectedProjectId, setSelectedProjectId] = useState(workProjects[0].id);
+	const [selectedProjectId, setSelectedProjectId] = useState(
+		workProjects[0].id,
+	);
 	const [statusFilter, setStatusFilter] = useState<'Все' | WorkStatus>('Все');
 	const project =
 		workProjects.find(({ id }) => id === selectedProjectId) ?? workProjects[0];
 	const projectTasks = tasks.filter((task) => task.projectId === project.id);
 	const visibleTasks =
-		statusFilter === 'Все'
-			? projectTasks
-			: projectTasks.filter((task) => task.status === statusFilter);
+		statusFilter === 'Все' ? projectTasks : (
+			projectTasks.filter((task) => task.status === statusFilter)
+		);
 	const completedCount = projectTasks.filter(
 		(task) => task.status === 'Выполнена',
 	).length;
 
 	useEffect(() => {
 		try {
-			window.localStorage.setItem(WORK_TASKS_STORAGE_KEY, JSON.stringify(tasks));
+			window.localStorage.setItem(
+				WORK_TASKS_STORAGE_KEY,
+				JSON.stringify(tasks),
+			);
 		} catch (error) {
 			console.warn('Не удалось сохранить задачи в браузере.', error);
 		}
@@ -70,9 +83,7 @@ export function ProjectsTasks() {
 
 	function updateTask(id: string, changes: Partial<WorkTask>) {
 		setTasks((current) =>
-			current.map((task) =>
-				task.id === id ? { ...task, ...changes } : task,
-			),
+			current.map((task) => (task.id === id ? { ...task, ...changes } : task)),
 		);
 	}
 
@@ -109,8 +120,7 @@ export function ProjectsTasks() {
 								key={item.id}
 								type='button'
 								onClick={() => setSelectedProjectId(item.id)}
-								className={`block w-full rounded-xl border p-4 text-left transition-colors ${item.id === project.id ? 'border-blue-300 bg-blue-50' : 'border-slate-200 bg-white hover:border-slate-300'}`}
-							>
+								className={`block w-full rounded-xl border p-4 text-left transition-colors ${item.id === project.id ? 'border-blue-300 bg-blue-50' : 'border-slate-200 bg-white hover:border-slate-300'}`}>
 								<span className='font-semibold text-slate-800 text-sm'>
 									{item.name}
 								</span>
@@ -119,9 +129,7 @@ export function ProjectsTasks() {
 								</span>
 								<span className='flex justify-between mt-3 text-xs'>
 									<span className='text-slate-500'>Открытых задач</span>
-									<span className='font-semibold text-slate-700'>
-										{count}
-									</span>
+									<span className='font-semibold text-slate-700'>{count}</span>
 								</span>
 							</button>
 						);
@@ -149,8 +157,7 @@ export function ProjectsTasks() {
 								value={statusFilter}
 								onChange={(event) =>
 									setStatusFilter(event.target.value as 'Все' | WorkStatus)
-								}
-							>
+								}>
 								<option>Все</option>
 								{statuses.map((status) => (
 									<option key={status}>{status}</option>
@@ -158,13 +165,12 @@ export function ProjectsTasks() {
 							</Select>
 						</div>
 
-						{visibleTasks.length === 0 ? (
+						{visibleTasks.length === 0 ?
 							<EmptyState
 								title='Задач нет'
 								description='Для выбранного статуса в проекте пока нет задач.'
 							/>
-						) : (
-							<div className='space-y-3'>
+						:	<div className='space-y-3'>
 								{visibleTasks.map((task) => (
 									<TaskCard
 										key={task.id}
@@ -178,7 +184,7 @@ export function ProjectsTasks() {
 									/>
 								))}
 							</div>
-						)}
+						}
 					</section>
 				</div>
 			</div>
@@ -207,22 +213,33 @@ function ProjectSummary({
 					</h2>
 				</div>
 
-				<Badge variant='info' className='min-w-[220px] items-center justify-center text-center'>
+				<Badge
+					variant='info'
+					className='min-w-[220px] items-center justify-center text-center'>
 					{completedCount} из {taskCount} задач завершено
 				</Badge>
 			</div>
 			<p className='text-slate-600 text-sm'>{project.goal}</p>
 			<div className='gap-4 grid sm:grid-cols-3 text-sm'>
 				<p className='flex items-center gap-2 text-slate-600'>
-					<UserRound size={16} className='text-slate-400' />
+					<UserRound
+						size={16}
+						className='text-slate-400'
+					/>
 					{project.manager}
 				</p>
 				<p className='flex items-center gap-2 text-slate-600'>
-					<ClipboardList size={16} className='text-slate-400' />
+					<ClipboardList
+						size={16}
+						className='text-slate-400'
+					/>
 					{project.department}
 				</p>
 				<p className='flex items-center gap-2 text-slate-600'>
-					<CalendarDays size={16} className='text-slate-400' />
+					<CalendarDays
+						size={16}
+						className='text-slate-400'
+					/>
 					{formatDate(project.startDate)} — {formatDate(project.endDate)}
 				</p>
 			</div>
@@ -243,15 +260,26 @@ function TaskCard({
 	const dueToday = isDueToday(task);
 
 	return (
-		<article className={`space-y-3 bg-white p-4 border rounded-xl ${dueToday ? 'border-amber-300 bg-amber-50' : 'border-slate-200'}`}>
+		<article
+			className={`space-y-3 bg-white p-4 border rounded-xl ${dueToday ? 'border-amber-300 bg-amber-50' : 'border-slate-200'}`}>
 			<div className='flex flex-wrap justify-between items-start gap-3'>
 				<div>
 					<h3 className='font-medium text-slate-800'>{task.name}</h3>
 					<p className='mt-1 text-slate-500 text-sm'>{task.assignee}</p>
 				</div>
 				<div className='flex items-center gap-2'>
-					<Badge variant={overdue ? 'danger' : dueToday ? 'warning' : statusVariant(task.status)}>
-						{overdue ? 'Просрочена' : dueToday ? 'Срок сегодня' : task.status}
+					<Badge
+						variant={
+							overdue ? 'danger'
+							: dueToday ?
+								'warning'
+							:	statusVariant(task.status)
+						}>
+						{overdue ?
+							'Просрочена'
+						: dueToday ?
+							'Срок сегодня'
+						:	task.status}
 					</Badge>
 
 					{task.onControl && <Badge variant='warning'>На контроле</Badge>}
@@ -259,26 +287,31 @@ function TaskCard({
 			</div>
 			<div className='flex flex-wrap justify-between items-center gap-3'>
 				<p
-					className={`flex items-center gap-1.5 text-xs ${overdue ? 'text-red-600' : dueToday ? 'text-amber-800' : 'text-slate-500'}`}
-				>
-
-					<CalendarDays size={14} />Срок: {formatDate(task.dueDate)}
+					className={`flex items-center gap-1.5 text-xs ${
+						overdue ? 'text-red-600'
+						: dueToday ? 'text-amber-800'
+						: 'text-slate-500'
+					}`}>
+					<CalendarDays size={14} />
+					Срок: {formatDate(task.dueDate)}
 				</p>
 				<div className='flex flex-wrap gap-2'>
-					<Button size='sm' variant='outline' onClick={onToggleControl}>
+					<Button
+						size='sm'
+						variant='outline'
+						onClick={onToggleControl}>
 						<Flag size={14} />
 						{task.onControl ? 'Снять с контроля' : 'На контроль'}
 					</Button>
 					{task.status !== 'Выполнена' && (
-						<Button size='sm' variant='secondary' onClick={onAdvance}>
-							{task.status === 'На проверке' ? (
+						<Button
+							size='sm'
+							variant='secondary'
+							onClick={onAdvance}>
+							{task.status === 'На проверке' ?
 								<CircleCheck size={14} />
-							) : (
-								<CircleDot size={14} />
-							)}
-							{task.status === 'На проверке'
-								? 'Завершить'
-								: 'Следующий статус'}
+							:	<CircleDot size={14} />}
+							{task.status === 'На проверке' ? 'Завершить' : 'Следующий статус'}
 						</Button>
 					)}
 				</div>

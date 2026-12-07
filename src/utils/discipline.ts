@@ -49,7 +49,8 @@ export function getDisciplineRows(
 	}
 
 	for (const row of rows.values()) {
-		row.compliance = row.completed === 0 ? 0 : Math.round((row.onTime / row.completed) * 100);
+		row.compliance =
+			row.completed === 0 ? 0 : Math.round((row.onTime / row.completed) * 100);
 	}
 
 	return [...rows.values()];

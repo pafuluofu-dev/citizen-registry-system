@@ -32,7 +32,6 @@ export function DocumentsContactsSection() {
 									expiryDate: '',
 								})
 							}>
-
 							<Plus size={15} />
 							Добавить документ
 						</Button>
@@ -45,7 +44,6 @@ export function DocumentsContactsSection() {
 						<FormField
 							label='Тип'
 							error={form.formState.errors.documents?.[index]?.type?.message}>
-
 							<Input {...form.register(`documents.${index}.type`)} />
 						</FormField>
 
@@ -82,7 +80,6 @@ export function DocumentsContactsSection() {
 							label='Кем выдан'
 							error={form.formState.errors.documents?.[index]?.issuer?.message}
 							className='md:col-span-2'>
-
 							<Input {...form.register(`documents.${index}.issuer`)} />
 						</FormField>
 
@@ -111,7 +108,6 @@ export function DocumentsContactsSection() {
 							aria-label='Удалить документ'
 							onClick={() => documents.remove(index)}
 							className='self-end text-red-600'>
-
 							<Trash2 size={16} />
 						</Button>
 					</div>

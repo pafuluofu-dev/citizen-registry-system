@@ -78,9 +78,12 @@ export function useCitizenFilters(citizens: Citizen[]) {
 					citizen.documents.some((document) =>
 						document.number.toLowerCase().includes(query),
 					)) &&
-				(!currentFilters.gender || citizen.personal.gender === currentFilters.gender) &&
-				(!currentFilters.marital || citizen.personal.maritalStatus === currentFilters.marital) &&
-				(!currentFilters.education || citizen.education[0]?.level === currentFilters.education) &&
+				(!currentFilters.gender ||
+					citizen.personal.gender === currentFilters.gender) &&
+				(!currentFilters.marital ||
+					citizen.personal.maritalStatus === currentFilters.marital) &&
+				(!currentFilters.education ||
+					citizen.education[0]?.level === currentFilters.education) &&
 				(!currentFilters.status || citizen.status === currentFilters.status) &&
 				matchesAge
 			);
@@ -108,5 +111,11 @@ export function useCitizenFilters(citizens: Citizen[]) {
 	};
 	const hasFilters = Object.values(currentFilters).some(Boolean);
 
-	return { filters: currentFilters, filteredCitizens, updateFilter, resetFilters, hasFilters };
+	return {
+		filters: currentFilters,
+		filteredCitizens,
+		updateFilter,
+		resetFilters,
+		hasFilters,
+	};
 }

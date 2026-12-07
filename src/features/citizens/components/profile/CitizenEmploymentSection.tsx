@@ -7,14 +7,21 @@ export function CitizenEmploymentSection({ citizen }: { citizen: Citizen }) {
 			{citizen.employments.map((item) => (
 				<div
 					key={item.id}
-					className='gap-x-8 grid md:grid-cols-2 lg:grid-cols-3 p-4 border border-slate-100 rounded-lg'
-				>
+					className='gap-x-8 grid md:grid-cols-2 lg:grid-cols-3 p-4 border border-slate-100 rounded-lg'>
+					<InfoField
+						label='Организация'
+						value={item.organization}
+					/>
 
-					<InfoField label='Организация' value={item.organization} />
+					<InfoField
+						label='Должность'
+						value={item.position}
+					/>
 
-					<InfoField label='Должность' value={item.position} />
-
-					<InfoField label='Сфера деятельности' value={item.industry} />
+					<InfoField
+						label='Сфера деятельности'
+						value={item.industry}
+					/>
 
 					<InfoField
 						label='Дата трудоустройства'
@@ -22,14 +29,22 @@ export function CitizenEmploymentSection({ citizen }: { citizen: Citizen }) {
 						numeric
 					/>
 
-					<InfoField label='Дата увольнения' value={item.endDate} numeric />
+					<InfoField
+						label='Дата увольнения'
+						value={item.endDate}
+						numeric
+					/>
 
 					<InfoField
 						label='Текущая работа'
 						value={item.current ? 'Да' : 'Нет'}
 					/>
 
-					<InfoField label='Рабочий телефон' value={item.workPhone} numeric />
+					<InfoField
+						label='Рабочий телефон'
+						value={item.workPhone}
+						numeric
+					/>
 				</div>
 			))}
 		</div>

@@ -27,9 +27,9 @@ export function Modal({
 		if (!open) return;
 
 		const previousActiveElement =
-			document.activeElement instanceof HTMLElement
-				? document.activeElement
-				: null;
+			document.activeElement instanceof HTMLElement ?
+				document.activeElement
+			:	null;
 		const previousOverflow = document.body.style.overflow;
 		document.body.style.overflow = 'hidden';
 
@@ -97,8 +97,7 @@ export function Modal({
 	return (
 		<div
 			className='z-50 fixed inset-0 flex justify-center items-center bg-slate-950/30 p-4'
-			onMouseDown={onClose}
-		>
+			onMouseDown={onClose}>
 			<section
 				role='dialog'
 				aria-modal='true'
@@ -106,17 +105,14 @@ export function Modal({
 				ref={dialogRef}
 				tabIndex={-1}
 				className={`w-full rounded-xl bg-white p-5 shadow-xl ${className}`}
-				onMouseDown={(event) => event.stopPropagation()}
-			>
+				onMouseDown={(event) => event.stopPropagation()}>
 				<div className='flex justify-between items-center mb-4'>
 					<h2 className='font-semibold text-slate-900 text-lg'>{title}</h2>
 					<button
 						type='button'
 						onClick={onClose}
 						aria-label='Закрыть'
-						className='hover:bg-slate-100 p-1 rounded-md text-slate-400'
-					>
-
+						className='hover:bg-slate-100 p-1 rounded-md text-slate-400'>
 						<X size={18} />
 					</button>
 				</div>

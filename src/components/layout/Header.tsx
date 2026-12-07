@@ -70,18 +70,14 @@ export const Header = memo(function Header({
 				<button
 					onClick={onOpenMobile}
 					className='lg:hidden flex justify-center items-center border border-slate-200 rounded-lg w-9 h-9 text-slate-600'
-					aria-label='Открыть меню'
-				>
-
+					aria-label='Открыть меню'>
 					<Menu size={19} />
 				</button>
 
 				<button
 					onClick={onToggleSidebar}
 					className='hidden lg:flex justify-center items-center border border-slate-200 rounded-lg w-9 h-9 text-slate-600'
-					aria-label='Свернуть боковое меню'
-				>
-
+					aria-label='Свернуть боковое меню'>
 					<Menu size={19} />
 				</button>
 
@@ -90,7 +86,7 @@ export const Header = memo(function Header({
 						{generalSettings.organization}
 					</p>
 					<p className='font-semibold text-slate-800 text-sm'>{title}</p>
-					<p className='text-slate-400 text-[11px]'>{generalSettings.region}</p>
+					<p className='text-[11px] text-slate-400'>{generalSettings.region}</p>
 				</div>
 			</div>
 
@@ -111,39 +107,39 @@ export const Header = memo(function Header({
 					/>
 				)}
 
-				<div ref={menuRef} className='relative'>
+				<div
+					ref={menuRef}
+					className='relative'>
 					<button
 						onClick={() => setUserOpen((value) => !value)}
 						aria-expanded={userOpen}
 						aria-haspopup='menu'
-						className='flex items-center gap-2 hover:bg-slate-50 px-1.5 rounded-lg h-10'
-					>
+						className='flex items-center gap-2 hover:bg-slate-50 px-1.5 rounded-lg h-10'>
 						<div className='flex justify-center items-center bg-slate-800 rounded-full w-8 h-8 font-semibold text-white text-xs'>
 							ГП
 						</div>
 
 						<div
 							title='Павлов-Косов Георгий Игоревич'
-							className='hidden md:block text-left'
-						>
+							className='hidden md:block text-left'>
 							<p className='font-semibold text-slate-800 text-xs'>Георгий П.</p>
 							<p className='text-[11px] text-slate-400'>Оператор</p>
 						</div>
 
-						<ChevronDown size={14} className='hidden md:block text-slate-400' />
+						<ChevronDown
+							size={14}
+							className='hidden md:block text-slate-400'
+						/>
 					</button>
 					{userOpen && (
 						<div
 							role='menu'
-							className='top-12 right-0 absolute bg-white shadow-lg p-2 border border-slate-200 rounded-xl w-52'
-						>
+							className='top-12 right-0 absolute bg-white shadow-lg p-2 border border-slate-200 rounded-xl w-52'>
 							<NavLink
 								to='/settings'
 								role='menuitem'
 								onClick={() => setUserOpen(false)}
-								className='flex items-center gap-2 hover:bg-slate-50 px-3 py-2 rounded-lg text-slate-600 text-sm'
-							>
-
+								className='flex items-center gap-2 hover:bg-slate-50 px-3 py-2 rounded-lg text-slate-600 text-sm'>
 								<Settings size={16} />
 								Настройки
 							</NavLink>

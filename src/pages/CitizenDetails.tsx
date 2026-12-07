@@ -24,8 +24,7 @@ export function CitizenDetails() {
 
 				<Link
 					to='/citizens'
-					className='inline-block mt-4 text-[#1E3A8A] text-sm'
-				>
+					className='inline-block mt-4 text-[#1E3A8A] text-sm'>
 					Вернуться к картотеке
 				</Link>
 			</div>

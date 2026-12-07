@@ -19,7 +19,10 @@ export function CitizenAdditionalSection({ citizen }: { citizen: Citizen }) {
 				value={citizen.additional.driverCategories.join(', ')}
 			/>
 
-			<InfoField label='Комментарии' value={citizen.additional.comments} />
+			<InfoField
+				label='Комментарии'
+				value={citizen.additional.comments}
+			/>
 
 			<InfoField
 				label='Дата создания'

@@ -5,17 +5,69 @@ import type { Citizen } from '../types/citizen';
 export const CITIZENS_STORAGE_KEY = 'registry-citizens';
 
 const storedCollections = {
-	certifications: z.array(citizenFormSchema.shape.certifications.element.extend({ name: z.string() })).default([]),
-	militaryRecords: z.array(citizenFormSchema.shape.militaryRecords.element.extend({ registrationNumber: z.string() })).default([]),
-	benefitPayments: z.array(citizenFormSchema.shape.benefitPayments.element.extend({ category: z.string() })).default([]),
-	taxRecords: z.array(citizenFormSchema.shape.taxRecords.element.extend({ type: z.string() })).default([]),
-	vehicles: z.array(citizenFormSchema.shape.vehicles.element.extend({ type: z.string() })).default([]),
-	properties: z.array(citizenFormSchema.shape.properties.element.extend({ type: z.string() })).default([]),
-	bankAccounts: z.array(citizenFormSchema.shape.bankAccounts.element.extend({ bankName: z.string() })).default([]),
-	medicalRecords: z.array(citizenFormSchema.shape.medicalRecords.element.extend({ type: z.string() })).default([]),
-	vaccinations: z.array(citizenFormSchema.shape.vaccinations.element.extend({ name: z.string() })).default([]),
-	awards: z.array(citizenFormSchema.shape.awards.element.extend({ name: z.string() })).default([]),
-	penalties: z.array(citizenFormSchema.shape.penalties.element.extend({ type: z.string() })).default([]),
+	certifications: z
+		.array(
+			citizenFormSchema.shape.certifications.element.extend({
+				name: z.string(),
+			}),
+		)
+		.default([]),
+	militaryRecords: z
+		.array(
+			citizenFormSchema.shape.militaryRecords.element.extend({
+				registrationNumber: z.string(),
+			}),
+		)
+		.default([]),
+	benefitPayments: z
+		.array(
+			citizenFormSchema.shape.benefitPayments.element.extend({
+				category: z.string(),
+			}),
+		)
+		.default([]),
+	taxRecords: z
+		.array(
+			citizenFormSchema.shape.taxRecords.element.extend({ type: z.string() }),
+		)
+		.default([]),
+	vehicles: z
+		.array(
+			citizenFormSchema.shape.vehicles.element.extend({ type: z.string() }),
+		)
+		.default([]),
+	properties: z
+		.array(
+			citizenFormSchema.shape.properties.element.extend({ type: z.string() }),
+		)
+		.default([]),
+	bankAccounts: z
+		.array(
+			citizenFormSchema.shape.bankAccounts.element.extend({
+				bankName: z.string(),
+			}),
+		)
+		.default([]),
+	medicalRecords: z
+		.array(
+			citizenFormSchema.shape.medicalRecords.element.extend({
+				type: z.string(),
+			}),
+		)
+		.default([]),
+	vaccinations: z
+		.array(
+			citizenFormSchema.shape.vaccinations.element.extend({ name: z.string() }),
+		)
+		.default([]),
+	awards: z
+		.array(citizenFormSchema.shape.awards.element.extend({ name: z.string() }))
+		.default([]),
+	penalties: z
+		.array(
+			citizenFormSchema.shape.penalties.element.extend({ type: z.string() }),
+		)
+		.default([]),
 };
 
 export const citizenStorageSchema = citizenFormSchema.extend({

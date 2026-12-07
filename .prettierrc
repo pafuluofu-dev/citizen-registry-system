@@ -1,0 +1,12 @@
+{
+	"bracketSpacing": true,
+	"endOfLine": "auto",
+	"experimentalTernaries": true,
+	"singleAttributePerLine": true,
+	"singleQuote": true,
+	"jsxSingleQuote": true,
+	"vueIndentScriptAndStyle": true,
+	"useTabs": true,
+	"tabWidth": 2,
+	"bracketSameLine": true
+}

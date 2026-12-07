@@ -1,31 +1,30 @@
 {
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": [
-    "react",
-    "typescript",
-    "oxc"
-  ],
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": [
-      "warn",
-      {
-        "allowConstantExport": true
-      }
-    ]
-  },
-  "overrides": [
-    {
-      "files": ["src/context/AppealsContext.tsx", "src/context/CitizensContext.tsx"],
-      "rules": {
-        "react/only-export-components": "off"
-      }
-    },
-    {
-      "files": ["src/pages/Applications.tsx"],
-      "rules": {
-        "react/incompatible-library": "off"
-      }
-    }
-  ]
+	"$schema": "./node_modules/oxlint/configuration_schema.json",
+	"plugins": ["react", "typescript", "oxc"],
+	"rules": {
+		"react/rules-of-hooks": "error",
+		"react/only-export-components": [
+			"warn",
+			{
+				"allowConstantExport": true
+			}
+		]
+	},
+	"overrides": [
+		{
+			"files": [
+				"src/context/AppealsContext.tsx",
+				"src/context/CitizensContext.tsx"
+			],
+			"rules": {
+				"react/only-export-components": "off"
+			}
+		},
+		{
+			"files": ["src/pages/Applications.tsx"],
+			"rules": {
+				"react/incompatible-library": "off"
+			}
+		}
+	]
 }

@@ -84,8 +84,7 @@ export function CitizenForm() {
 
 				<Link
 					to='/citizens'
-					className='inline-block mt-4 text-[#1E3A8A] text-sm'
-				>
+					className='inline-block mt-4 text-[#1E3A8A] text-sm'>
 					Вернуться к картотеке
 				</Link>
 			</div>
@@ -100,9 +99,10 @@ export function CitizenForm() {
 						{ label: 'Обзор', to: '/' },
 						{ label: 'Картотека граждан', to: '/citizens' },
 						{
-							label: existing
-								? `Редактирование: ${getCitizenFullName(existing)}`
-								: 'Новый гражданин',
+							label:
+								existing ?
+									`Редактирование: ${getCitizenFullName(existing)}`
+								:	'Новый гражданин',
 						},
 					]}
 				/>
@@ -113,9 +113,7 @@ export function CitizenForm() {
 					onClick={() =>
 						navigate(existing ? `/citizens/${existing.id}` : '/citizens')
 					}
-					className='w-fit'
-				>
-
+					className='w-fit'>
 					<ArrowLeft size={16} />
 					Вернуться
 				</Button>
@@ -142,9 +140,7 @@ export function CitizenForm() {
 
 				<form
 					onSubmit={save}
-					className='bg-white p-5 border border-slate-200 rounded-xl'
-				>
-
+					className='bg-white p-5 border border-slate-200 rounded-xl'>
 					<CitizenFormSteps step={step} />
 
 					<div className='flex justify-between items-center mt-6 pt-5 border-slate-100 border-t'>
@@ -152,27 +148,23 @@ export function CitizenForm() {
 							type='button'
 							variant='outline'
 							disabled={step === 0}
-							onClick={() => setStep((current) => current - 1)}
-						>
+							onClick={() => setStep((current) => current - 1)}>
 							Назад
 						</Button>
-						{step < formSteps.length - 1 ? (
+						{step < formSteps.length - 1 ?
 							<Button
 								type='button'
-								onClick={goToNextStep}
-							>
+								onClick={goToNextStep}>
 								Далее
 							</Button>
-						) : (
-							<Button
+						:	<Button
 								type='submit'
 								variant='primary'
 								disabled={saved}
-								className='bg-emerald-600 hover:bg-emerald-700'
-							>
+								className='bg-emerald-600 hover:bg-emerald-700'>
 								{saved ? 'Сохранено' : 'Сохранить гражданина'}
 							</Button>
-						)}
+						}
 					</div>
 				</form>
 			</div>

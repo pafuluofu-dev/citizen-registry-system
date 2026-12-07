@@ -33,10 +33,13 @@ export function Button({
 		<button
 			{...props}
 			disabled={disabled || loading}
-			className={`inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${variants[variant]} ${sizes[size]} ${className}`}
-		>
+			className={`inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${variants[variant]} ${sizes[size]} ${className}`}>
 			{loading && (
-				<LoaderCircle size={16} className='animate-spin' aria-hidden='true' />
+				<LoaderCircle
+					size={16}
+					className='animate-spin'
+					aria-hidden='true'
+				/>
 			)}
 			{children}
 		</button>

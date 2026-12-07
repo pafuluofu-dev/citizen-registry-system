@@ -25,7 +25,6 @@ export function RecentCitizens({ citizens }: { citizens: Citizen[] }) {
 					В картотеке пока нет записей.
 				</p>
 			:	<div className='overflow-x-auto'>
-
 					<table className='w-full text-sm text-left'>
 						<thead className='bg-slate-50 text-slate-400 text-xs uppercase'>
 							<tr>

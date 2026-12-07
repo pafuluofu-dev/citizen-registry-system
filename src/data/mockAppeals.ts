@@ -1,11 +1,18 @@
 import type { Citizen } from '../types/citizen';
-import type { Appeal, AppealKind, AppealPriority, AppealStatus } from '../types/appeal';
+import type {
+	Appeal,
+	AppealKind,
+	AppealPriority,
+	AppealStatus,
+} from '../types/appeal';
 import { createSeededRandom } from '../utils/seededRandom';
 import { toLocalDateString } from '../utils/citizen';
 
 function validateCount(count: number): void {
 	if (!Number.isInteger(count) || count < 0) {
-		throw new RangeError('Количество обращений должно быть целым неотрицательным числом');
+		throw new RangeError(
+			'Количество обращений должно быть целым неотрицательным числом',
+		);
 	}
 }
 
@@ -51,9 +58,20 @@ export function generateAppeals(
 		'Справка из реестра',
 		'Жалоба / обращение',
 	];
-	const statuses: AppealStatus[] = ['Новое', 'В работе', 'На согласовании', 'Исполнено'];
+	const statuses: AppealStatus[] = [
+		'Новое',
+		'В работе',
+		'На согласовании',
+		'Исполнено',
+	];
 	const priorities: AppealPriority[] = ['Обычный', 'Высокий', 'Срочный'];
-	const assignees = ['Иванова Е.А.', 'Петров С.М.', 'Сидорова А.В.', 'Кузнецов Р.Д.', 'Николаева О.П.'];
+	const assignees = [
+		'Иванова Е.А.',
+		'Петров С.М.',
+		'Сидорова А.В.',
+		'Кузнецов Р.Д.',
+		'Николаева О.П.',
+	];
 	const today = new Date();
 
 	return Array.from({ length: count }, (_, index) => {
@@ -69,7 +87,8 @@ export function generateAppeals(
 		dueDate.setDate(today.getDate() + dueOffset);
 		const created = new Date(today);
 		created.setDate(today.getDate() - (1 + Math.floor(random() * 20)));
-		const completedAt = status === 'Исполнено' ? toLocalDateString(today) : null;
+		const completedAt =
+			status === 'Исполнено' ? toLocalDateString(today) : null;
 		const summaryOptions = summaries[kind];
 
 		return {
@@ -86,14 +105,17 @@ export function generateAppeals(
 			assignee: assignees[Math.floor(random() * assignees.length)]!,
 			summary: summaryOptions[Math.floor(random() * summaryOptions.length)]!,
 			onControl: random() < 0.2,
-			files: random() < 1 / 3
-				? [{
-						id: `file-${recordIndex}-1`,
-						name: 'Заявление.pdf',
-						size: 240_000 + Math.floor(random() * 90_000),
-						uploadedAt: toLocalDateString(created),
-					}]
-				: [],
+			files:
+				random() < 1 / 3 ?
+					[
+						{
+							id: `file-${recordIndex}-1`,
+							name: 'Заявление.pdf',
+							size: 240_000 + Math.floor(random() * 90_000),
+							uploadedAt: toLocalDateString(created),
+						},
+					]
+				:	[],
 			history: [
 				{
 					id: `history-${recordIndex}-1`,

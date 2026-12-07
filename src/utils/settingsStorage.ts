@@ -52,7 +52,8 @@ export function readSettings(): GeneralSettings {
 		if (!isSettings(parsed)) return { ...DEFAULT_GENERAL_SETTINGS };
 
 		return {
-			organization: parsed.organization.trim() || DEFAULT_GENERAL_SETTINGS.organization,
+			organization:
+				parsed.organization.trim() || DEFAULT_GENERAL_SETTINGS.organization,
 			region: parsed.region,
 			notifications: parsed.notifications ?? true,
 		};

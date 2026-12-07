@@ -105,8 +105,11 @@ const columns: Array<[string, (citizen: Citizen) => string]> = [
 
 export function escapeCsvValue(value: string, phone = false) {
 	const isRussianPhone =
-		phone && /^\+7[\d\s()-]+$/.test(value) && value.replace(/\D/g, '').length === 11;
-	const safeValue = !isRussianPhone && /^[\s\t\r]*[=+\-@]/.test(value) ? `'${value}` : value;
+		phone &&
+		/^\+7[\d\s()-]+$/.test(value) &&
+		value.replace(/\D/g, '').length === 11;
+	const safeValue =
+		!isRussianPhone && /^[\s\t\r]*[=+\-@]/.test(value) ? `'${value}` : value;
 
 	return `"${safeValue.replaceAll('"', '""')}"`;
 }
@@ -122,11 +125,12 @@ export function downloadCitizensCsv(citizens: Citizen[]) {
 			.slice(offset, offset + 500)
 			.map((citizen) =>
 				columns
-				.map(([, getValue]) => {
-					const value = getValue(citizen);
-					const isPhone = value.startsWith('+7') && value.replace(/\D/g, '').length === 11;
-					return escapeCsvValue(value, isPhone);
-				})
+					.map(([, getValue]) => {
+						const value = getValue(citizen);
+						const isPhone =
+							value.startsWith('+7') && value.replace(/\D/g, '').length === 11;
+						return escapeCsvValue(value, isPhone);
+					})
 					.join(';'),
 			)
 			.join('\r\n');

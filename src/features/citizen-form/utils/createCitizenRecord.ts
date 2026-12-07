@@ -20,7 +20,8 @@ export function createCitizenRecord(
 ): Citizen {
 	const today = getLocalDateString();
 	const auditLog = existing?.auditLog ?? [];
-	const auditEntryId = globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${auditLog.length}`;
+	const auditEntryId =
+		globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${auditLog.length}`;
 
 	return {
 		id: existing?.id ?? createCitizenId(),
@@ -32,9 +33,10 @@ export function createCitizenRecord(
 				date: today,
 				actor: 'Система',
 				action: existing ? 'Данные обновлены' : 'Запись создана',
-				comment: existing
-					? 'Изменения сохранены через карточку гражданина.'
-					: 'Карточка гражданина создана.',
+				comment:
+					existing ?
+						'Изменения сохранены через карточку гражданина.'
+					:	'Карточка гражданина создана.',
 			},
 		],
 		additional: {

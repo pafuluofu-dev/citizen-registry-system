@@ -19,14 +19,24 @@ export function ConfirmDialog({
 	confirmLabel = 'Удалить',
 }: Props) {
 	return (
-		<Modal open={open} onClose={onCancel} title={title} className='max-w-sm'>
+		<Modal
+			open={open}
+			onClose={onCancel}
+			title={title}
+			className='max-w-sm'>
 			<p className='text-slate-500 text-sm'>{message}</p>
 			<div className='flex justify-end gap-2 mt-5'>
-				<Button type='button' variant='outline' onClick={onCancel}>
+				<Button
+					type='button'
+					variant='outline'
+					onClick={onCancel}>
 					Отмена
 				</Button>
 
-				<Button type='button' variant='danger' onClick={onConfirm}>
+				<Button
+					type='button'
+					variant='danger'
+					onClick={onConfirm}>
 					{confirmLabel}
 				</Button>
 			</div>
