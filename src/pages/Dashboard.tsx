@@ -103,13 +103,11 @@ export function Dashboard() {
 			</div>
 
 			<div className='gap-6 grid lg:grid-cols-2'>
-
 				<section className='bg-white p-5 border border-slate-200 rounded-xl'>
 					<h2 className='font-semibold text-slate-900'>Задания и обращения</h2>
 					<div className='mt-4'>
 						<h3 className='mb-2 font-medium text-slate-600 text-sm'>Обращения</h3>
 						<div className='gap-3 grid sm:grid-cols-2'>
-
 							<Link to='/applications?status=Новое' className='bg-emerald-50 p-4 border border-emerald-200 rounded-lg'>
 								<p className='text-emerald-800 text-xs'>Новые обращения</p>
 								<p className='mt-1 font-bold text-emerald-800 text-2xl'>{appealCounters.new}</p>
@@ -159,7 +157,6 @@ export function Dashboard() {
 
 				<section className='bg-white p-5 border border-slate-200 rounded-xl'>
 					<div className='flex items-center gap-2'>
-
 						<Cake size={18} className='text-[#1E3A8A]' />
 						<h2 className='font-semibold text-slate-900'>Ближайшие дни рождения</h2>
 					</div>
@@ -200,14 +197,12 @@ export function Dashboard() {
 			</section>
 
 			<div className='gap-6 grid xl:grid-cols-[minmax(0,1.7fr)_minmax(280px,1fr)]'>
-
 				<RegistrationChart data={monthly} />
 
 				<AgeDistributionChart data={ageData} />
 			</div>
 
 			<div className='gap-6 grid md:grid-cols-2'>
-
 				<DistributionChart title='Уровень образования' data={educationData} />
 
 				<DistributionChart

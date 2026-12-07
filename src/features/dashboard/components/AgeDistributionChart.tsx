@@ -8,13 +8,10 @@ interface AgeGroup {
 }
 
 export function AgeDistributionChart({ data }: { data: AgeGroup[] }) {
-
 	return (
 		<ChartCard title='Возрастные группы' description='Распределение записей'>
 			<div className='mt-5 h-72'>
-
 				<ResponsiveContainer width='100%' height='100%'>
-
 					<PieChart>
 						<Pie
 							data={data}

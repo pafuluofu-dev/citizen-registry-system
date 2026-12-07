@@ -35,7 +35,6 @@ function statusVariant(status: WorkStatus) {
 }
 
 function isOverdue(task: WorkTask) {
-
 	return (
 		task.status !== 'Выполнена' &&
 		new Date(`${task.dueDate}T23:59:59`) < new Date()
@@ -64,7 +63,9 @@ export function ProjectsTasks() {
 	useEffect(() => {
 		try {
 			window.localStorage.setItem(WORK_TASKS_STORAGE_KEY, JSON.stringify(tasks));
-		} catch {}
+		} catch (error) {
+			console.warn('Не удалось сохранить задачи в браузере.', error);
+		}
 	}, [tasks]);
 
 	function updateTask(id: string, changes: Partial<WorkTask>) {
@@ -90,7 +91,6 @@ export function ProjectsTasks() {
 				description='Планы подразделений, исполнители, сроки и контроль поручений.'
 			/>
 			<div className='gap-5 grid lg:grid-cols-[280px_minmax(0,1fr)]'>
-
 				<aside className='space-y-3'>
 					<h2 className='font-semibold text-slate-800'>
 						Проекты{' '}
@@ -195,7 +195,6 @@ function ProjectSummary({
 	taskCount: number;
 	completedCount: number;
 }) {
-
 	return (
 		<section className='space-y-4 bg-white p-5 border border-slate-200 rounded-xl'>
 			<div className='flex flex-wrap justify-between gap-3'>
@@ -215,17 +214,14 @@ function ProjectSummary({
 			<p className='text-slate-600 text-sm'>{project.goal}</p>
 			<div className='gap-4 grid sm:grid-cols-3 text-sm'>
 				<p className='flex items-center gap-2 text-slate-600'>
-
 					<UserRound size={16} className='text-slate-400' />
 					{project.manager}
 				</p>
 				<p className='flex items-center gap-2 text-slate-600'>
-
 					<ClipboardList size={16} className='text-slate-400' />
 					{project.department}
 				</p>
 				<p className='flex items-center gap-2 text-slate-600'>
-
 					<CalendarDays size={16} className='text-slate-400' />
 					{formatDate(project.startDate)} — {formatDate(project.endDate)}
 				</p>
@@ -254,7 +250,6 @@ function TaskCard({
 					<p className='mt-1 text-slate-500 text-sm'>{task.assignee}</p>
 				</div>
 				<div className='flex items-center gap-2'>
-
 					<Badge variant={overdue ? 'danger' : dueToday ? 'warning' : statusVariant(task.status)}>
 						{overdue ? 'Просрочена' : dueToday ? 'Срок сегодня' : task.status}
 					</Badge>
@@ -270,9 +265,7 @@ function TaskCard({
 					<CalendarDays size={14} />Срок: {formatDate(task.dueDate)}
 				</p>
 				<div className='flex flex-wrap gap-2'>
-
 					<Button size='sm' variant='outline' onClick={onToggleControl}>
-
 						<Flag size={14} />
 						{task.onControl ? 'Снять с контроля' : 'На контроль'}
 					</Button>

@@ -108,7 +108,6 @@ export function Analytics() {
 				{report === 'discipline' ?
 					<div className='space-y-5'>
 						<div className='bg-white border border-slate-200 rounded-xl overflow-x-auto'>
-
 							<table className='w-full text-sm text-left'>
 								<thead className='bg-slate-50 text-slate-500 text-xs uppercase'>
 									<tr>
@@ -190,7 +189,6 @@ export function Analytics() {
 
 			{report === 'citizens' && (
 				<div className='gap-6 grid lg:grid-cols-2'>
-
 					<ChartCard title='Распределение по полу'>
 						<div className='mt-5 h-72'>
 							<ResponsiveContainer

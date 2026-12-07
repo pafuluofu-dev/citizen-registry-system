@@ -41,7 +41,6 @@ export function Citizens() {
 						</Button>
 
 						<Link to='/citizens/new' className='ui-primary-button'>
-
 							<Plus size={17} />
 							Добавить гражданина
 						</Link>

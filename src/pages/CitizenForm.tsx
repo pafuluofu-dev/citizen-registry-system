@@ -76,7 +76,6 @@ export function CitizenForm() {
 	};
 
 	if (id && !existing) {
-
 		return (
 			<div className='bg-white p-10 border border-slate-200 rounded-xl text-center'>
 				<h1 className='font-semibold text-slate-900 text-lg'>

@@ -13,7 +13,6 @@ export function ChartCard({
 	children,
 	className = '',
 }: Props) {
-
 	return (
 		<section className={`ui-card-padded ${className}`}>
 			<h2 className='font-semibold text-slate-900'>{title}</h2>

@@ -32,16 +32,11 @@ function EditCitizenFormRoute() {
 }
 
 function App() {
-
 	return (
 		<BrowserRouter basename={import.meta.env.BASE_URL}>
-
 			<CitizensProvider>
-
 				<PortalProviders>
-
 					<Routes>
-
 					<Route element={<MainLayout />}>
 
 						<Route index element={<Dashboard />} />

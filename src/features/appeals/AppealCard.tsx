@@ -11,11 +11,9 @@ interface Props {
 }
 
 export function AppealCard({ appeal, citizenExists = true, onStatus, onToggleControl }: Props) {
-
 	return (
 		<div className='grid gap-5 lg:grid-cols-[minmax(240px,0.8fr)_minmax(0,1.4fr)]'>
 			<div className='space-y-5'>
-
 				<section className='bg-white p-4 border border-slate-200 rounded-xl'>
 					<h3 className='font-semibold text-slate-900'>
 						Системная информация
@@ -65,7 +63,6 @@ export function AppealCard({ appeal, citizenExists = true, onStatus, onToggleCon
 
 				<section className='bg-white p-4 border border-slate-200 rounded-xl'>
 					<div className='flex items-center gap-2'>
-
 						<FileText size={17} className='text-slate-500' />
 						<h3 className='font-semibold text-slate-900'>Файлы</h3>
 					</div>
@@ -114,7 +111,6 @@ export function AppealCard({ appeal, citizenExists = true, onStatus, onToggleCon
 					)}
 
 					<Button size='sm' variant='ghost' onClick={onToggleControl}>
-
 						<ShieldCheck size={15} />
 						{appeal.onControl ? 'Снять с контроля' : 'Поставить на контроль'}
 					</Button>

@@ -267,7 +267,6 @@ export function Applications() {
 	}, [citizens, deferredCitizenQuery]);
 
 	if (id) {
-
 		return (
 			<div className='space-y-5'>
 				<PageHeader
@@ -306,7 +305,6 @@ export function Applications() {
 				description='СЭД и журнал исполнительского процесса'
 				actions={
 					<Button onClick={openCreate}>
-
 						<Plus size={16} />
 						Новое обращение
 					</Button>

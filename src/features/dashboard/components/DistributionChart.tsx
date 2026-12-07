@@ -32,7 +32,6 @@ export function DistributionChart({
 	return (
 		<ChartCard title={title}>
 			<div className='mt-5 h-56'>
-
 				<ResponsiveContainer width='100%' height='100%'>
 					<BarChart
 						data={data}
