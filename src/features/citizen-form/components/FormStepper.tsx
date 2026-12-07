@@ -11,7 +11,6 @@ export function FormStepper({
 	stepErrors: boolean[];
 	onStepChange: (step: number) => void;
 }) {
-
 	return (
 		<div className='gap-3 grid grid-cols-2 md:grid-cols-7 mt-5'>
 			{formSteps.map((label, index) => (

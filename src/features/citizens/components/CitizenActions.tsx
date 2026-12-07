@@ -7,7 +7,6 @@ interface Props {
 }
 
 export function CitizenActions({ citizenId, onDelete }: Props) {
-
 	return (
 		<div className='flex justify-end items-center gap-1'>
 			<Link

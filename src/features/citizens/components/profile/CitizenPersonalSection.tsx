@@ -6,7 +6,6 @@ export function CitizenPersonalSection({ citizen }: { citizen: Citizen }) {
 
 	return (
 		<div className='gap-x-8 grid md:grid-cols-2 lg:grid-cols-3'>
-
 			<InfoField label='Фамилия' value={personal.lastName} />
 
 			<InfoField label='Имя' value={personal.firstName} />

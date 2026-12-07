@@ -13,7 +13,6 @@ interface Props {
 }
 
 export function CitizenProfileHeader({ citizen, onDelete, onAvatarChange }: Props) {
-
 	return (
 		<>
 			<Link

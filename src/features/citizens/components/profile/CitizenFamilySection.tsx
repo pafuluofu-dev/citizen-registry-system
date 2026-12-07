@@ -2,7 +2,6 @@ import type { Citizen } from '../../../../types/citizen';
 import { InfoField } from './InfoField';
 
 export function CitizenFamilySection({ citizen }: { citizen: Citizen }) {
-
 	return (
 		<div>
 			<div className='mb-4'>

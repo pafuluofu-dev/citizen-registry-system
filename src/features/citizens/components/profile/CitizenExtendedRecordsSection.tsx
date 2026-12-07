@@ -14,7 +14,6 @@ function renderValue(value: unknown) {
 }
 
 export function CitizenExtendedRecordsSection({ citizen }: { citizen: Citizen }) {
-
 	return (
 		<div className='space-y-7'>
 			{recordCollections.map((collection) => {
@@ -46,7 +45,6 @@ export function CitizenExtendedRecordsSection({ citizen }: { citizen: Citizen })
 					<div className='space-y-3'>
 						{citizen.auditLog.map((entry) => (
 							<div key={entry.id} className='gap-x-8 grid md:grid-cols-2 lg:grid-cols-3 p-4 border border-slate-200 rounded-lg'>
-
 								{auditFields.map((field) => <InfoField key={`${entry.id}-${field.name}`} label={field.label} value={entry[field.name]} />)}
 							</div>
 						))}

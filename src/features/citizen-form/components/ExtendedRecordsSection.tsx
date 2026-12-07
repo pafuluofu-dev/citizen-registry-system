@@ -90,10 +90,8 @@ function CollectionEditor({ collection }: { collection: Collection }) {
 }
 
 export function ExtendedRecordsSection() {
-
 	return (
 		<div>
-
 			<FormSectionHeader title='Дополнительные связанные записи' />
 			<p className='mb-4 text-slate-500 text-sm'>
 				Добавляйте связанные сведения только при наличии данных. Журнал

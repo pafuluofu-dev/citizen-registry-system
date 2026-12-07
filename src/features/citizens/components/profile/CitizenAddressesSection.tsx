@@ -2,7 +2,6 @@ import type { Citizen } from '../../../../types/citizen';
 import { InfoField } from './InfoField';
 
 export function CitizenAddressesSection({ citizen }: { citizen: Citizen }) {
-
 	return (
 		<div className='space-y-3'>
 			{citizen.addresses.map((address) => (

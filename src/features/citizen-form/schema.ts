@@ -303,7 +303,6 @@ export function getCitizenFormDefaults(citizen?: Citizen): CitizenFormData {
 	const today = getLocalDateString();
 
 	if (citizen) {
-
 		return {
 			avatarUrl: citizen.avatarUrl,
 			personal: citizen.personal,

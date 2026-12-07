@@ -45,7 +45,6 @@ export function AddressesSection() {
 					className='gap-3 grid md:grid-cols-3 mb-3 p-4 border border-slate-100 rounded-lg'>
 
 					<FormField label='Тип адреса'>
-
 						<Select {...form.register(`addresses.${index}.type`)}>
 							<option>Регистрация</option>
 							<option>Фактический</option>

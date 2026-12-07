@@ -4,7 +4,6 @@ export function Textarea({
 	className = '',
 	...props
 }: TextareaHTMLAttributes<HTMLTextAreaElement>) {
-
 	return (
 		<textarea
 			{...props}

@@ -4,7 +4,6 @@ export function Checkbox({
 	className = '',
 	...props
 }: InputHTMLAttributes<HTMLInputElement>) {
-
 	return (
 		<input
 			{...props}

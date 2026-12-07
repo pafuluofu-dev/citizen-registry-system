@@ -19,7 +19,6 @@ export function Badge({
 	variant?: Variant;
 	className?: string;
 }) {
-
 	return (
 		<span
 			className={`inline-flex rounded-full px-2.5 py-1 text-xs font-medium ${variants[variant]} ${className}`}

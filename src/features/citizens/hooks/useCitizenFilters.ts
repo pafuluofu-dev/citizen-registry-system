@@ -1,4 +1,4 @@
-import { useDeferredValue, useMemo, useState } from 'react';
+import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import type { Citizen } from '../../../types/citizen';
 import { calculateAge, getCitizenFullName } from '../../../utils/citizen';
@@ -24,10 +24,35 @@ const initialFilters: CitizenFilterValues = {
 export function useCitizenFilters(citizens: Citizen[]) {
 	const [searchParams, setSearchParams] = useSearchParams();
 	const queryFromUrl = searchParams.get('q') ?? '';
+	const [queryInput, setQueryInput] = useState(queryFromUrl);
+	const [syncedQuery, setSyncedQuery] = useState(queryFromUrl);
+	if (syncedQuery !== queryFromUrl) {
+		setSyncedQuery(queryFromUrl);
+		setQueryInput(queryFromUrl);
+	}
 	const [filters, setFilters] = useState(initialFilters);
-	const currentFilters = { ...filters, query: queryFromUrl };
+	const currentFilters = { ...filters, query: queryInput };
 	const deferredQuery = useDeferredValue(currentFilters.query);
 
+	useEffect(() => {
+		if (queryInput === queryFromUrl) return;
+
+		const timeoutId = window.setTimeout(() => {
+			setSearchParams(
+				(current) => {
+					const next = new URLSearchParams(current);
+
+					if (queryInput.trim()) next.set('q', queryInput);
+					else next.delete('q');
+
+					return next;
+				},
+				{ replace: true },
+			);
+		}, 150);
+
+		return () => window.clearTimeout(timeoutId);
+	}, [queryFromUrl, queryInput, setSearchParams]);
 
 	const filteredCitizens = useMemo(() => {
 		const query = deferredQuery.trim().toLowerCase();
@@ -72,35 +97,14 @@ export function useCitizenFilters(citizens: Citizen[]) {
 
 	const updateFilter = (key: keyof CitizenFilterValues, value: string) => {
 		if (key === 'query') {
-			setSearchParams(
-				(current) => {
-					const next = new URLSearchParams(current);
-
-					if (value.trim()) next.set('q', value);
-					else next.delete('q');
-
-					return next;
-				},
-				{ replace: true },
-			);
+			setQueryInput(value);
 		} else {
 			setFilters((current) => ({ ...current, [key]: value }));
 		}
 	};
 	const resetFilters = () => {
 		setFilters(initialFilters);
-
-		if (searchParams.has('q')) {
-			setSearchParams(
-				(current) => {
-					const next = new URLSearchParams(current);
-					next.delete('q');
-
-					return next;
-				},
-				{ replace: true },
-			);
-		}
+		setQueryInput('');
 	};
 	const hasFilters = Object.values(currentFilters).some(Boolean);
 

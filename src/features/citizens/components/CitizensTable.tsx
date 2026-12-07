@@ -58,7 +58,6 @@ const VirtualCitizenRow = memo(function VirtualCitizenRow({
 	tableWidth,
 	columnTemplate,
 }: VirtualCitizenRowProps) {
-
 	return (
 		<div
 			role='row'
@@ -97,6 +96,7 @@ export const CitizensTable = memo(function CitizensTable({
 }: Props) {
 	const [sorting, setSorting] = useState<SortingState>([]);
 	const [columnMenuOpen, setColumnMenuOpen] = useState(false);
+	const columnMenuRef = useRef<HTMLDivElement>(null);
 	const [columnStorageError, setColumnStorageError] = useState('');
 	const [columnVisibility, setColumnVisibility] = useState<ColumnVisibilityState>(() => {
 		try {
@@ -127,6 +127,25 @@ export const CitizensTable = memo(function CitizensTable({
 		setPage(1);
 		setPageSize(isLargeDataset ? 0 : 25);
 	}, [isLargeDataset]);
+	useEffect(() => {
+		if (!columnMenuOpen) return;
+
+		const closeOnOutsideClick = (event: PointerEvent) => {
+			if (!columnMenuRef.current?.contains(event.target as Node)) {
+				setColumnMenuOpen(false);
+			}
+		};
+		const closeOnEscape = (event: KeyboardEvent) => {
+			if (event.key === 'Escape') setColumnMenuOpen(false);
+		};
+
+		document.addEventListener('pointerdown', closeOnOutsideClick);
+		document.addEventListener('keydown', closeOnEscape);
+		return () => {
+			document.removeEventListener('pointerdown', closeOnOutsideClick);
+			document.removeEventListener('keydown', closeOnEscape);
+		};
+	}, [columnMenuOpen]);
 
 	const columnDefinitions = useMemo<
 		ColumnDef<typeof tableFeaturesForCitizens, Citizen>[]
@@ -269,10 +288,14 @@ export const CitizensTable = memo(function CitizensTable({
 		[],
 	);
 
+	const columns = useMemo(
+		() => columnDefinitions.filter((column) => columnVisibility[column.id ?? ''] !== false),
+		[columnDefinitions, columnVisibility],
+	);
 	const table = useTable({
 		features: tableFeaturesForCitizens,
 		data: citizens,
-		columns: columnDefinitions.filter((column) => columnVisibility[column.id ?? ''] !== false),
+		columns,
 		defaultColumn: { sortFn: 'basic' },
 		state: { sorting },
 		onSortingChange: setSorting,
@@ -329,7 +352,7 @@ export const CitizensTable = memo(function CitizensTable({
 							<span className='ml-2 text-[#1E3A8A]'>· виртуальный список</span>
 						)}
 					</p>
-					<div className='relative'>
+					<div className='relative' ref={columnMenuRef}>
 						<Button
 							type='button'
 							size='sm'
@@ -359,7 +382,7 @@ export const CitizensTable = memo(function CitizensTable({
 									size='sm'
 									variant='ghost'
 									className='mt-3'
-									onClick={() => setColumnVisibility({})}
+									onClick={() => setColumnVisibility(hiddenByDefault)}
 								>
 									Сбросить
 								</Button>

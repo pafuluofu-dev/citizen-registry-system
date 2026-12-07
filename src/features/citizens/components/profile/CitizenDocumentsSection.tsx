@@ -2,7 +2,6 @@ import type { Citizen } from '../../../../types/citizen';
 import { InfoField } from './InfoField';
 
 export function CitizenDocumentsSection({ citizen }: { citizen: Citizen }) {
-
 	return (
 		<div className='space-y-3'>
 			{citizen.documents.map((document) => (

@@ -7,7 +7,6 @@ export interface BreadcrumbItem {
 }
 
 export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
-
 	return (
 		<nav
 			aria-label='Навигационная цепочка'

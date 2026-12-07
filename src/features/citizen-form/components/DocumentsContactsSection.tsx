@@ -13,7 +13,6 @@ export function DocumentsContactsSection() {
 
 	return (
 		<div className='space-y-6'>
-
 			<section>
 				<FormSectionHeader
 					title='Документы'
@@ -127,7 +126,6 @@ export function DocumentsContactsSection() {
 			</section>
 
 			<section>
-
 				<FormSectionHeader title='Контактная информация' />
 
 				<div className='gap-4 grid md:grid-cols-2'>
@@ -159,7 +157,6 @@ export function DocumentsContactsSection() {
 					</FormField>
 
 					<FormField label='Предпочтительный способ связи'>
-
 						<Select {...form.register('contacts.preferredContact')}>
 							<option>Телефон</option>
 							<option>Email</option>

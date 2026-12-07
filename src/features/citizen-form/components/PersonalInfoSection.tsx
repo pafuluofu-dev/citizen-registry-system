@@ -121,12 +121,10 @@ export function PersonalInfoSection() {
 				<Input {...register('personal.nationality')} />
 			</FormField>
 			<div className='md:col-span-2 lg:col-span-3 mt-2 pt-4 border-slate-100 border-t'>
-
 				<FormSectionHeader title='Дополнительные контактные сведения' />
 			</div>
 
 			<FormField label='Группа крови'>
-
 				<Input {...register('personal.bloodGroup')} />
 			</FormField>
 
@@ -138,17 +136,14 @@ export function PersonalInfoSection() {
 			</FormField>
 
 			<FormField label='Экстренный контакт'>
-
 				<Input {...register('personal.emergencyContactName')} />
 			</FormField>
 
 			<FormField label='Адрес регистрации'>
-
 				<Input {...register('personal.registrationPlace')} />
 			</FormField>
 
 			<FormField label='Адрес проживания'>
-
 				<Input {...register('personal.residencePlace')} />
 			</FormField>
 			<div className='md:col-span-2 lg:col-span-3'>

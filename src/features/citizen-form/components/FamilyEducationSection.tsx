@@ -14,7 +14,6 @@ export function FamilyEducationSection() {
 
 	return (
 		<div className='space-y-6'>
-
 			<section>
 				<FormSectionHeader
 					title='Родственники'
@@ -50,7 +49,10 @@ export function FamilyEducationSection() {
 							<Input {...form.register(`relatives.${index}.fullName`)} />
 						</FormField>
 
-						<FormField label='Дата рождения'>
+						<FormField
+							label='Дата рождения'
+							error={form.formState.errors.relatives?.[index]?.birthDate?.message}
+							required>
 							<Input
 								type='date'
 								{...form.register(`relatives.${index}.birthDate`)}
