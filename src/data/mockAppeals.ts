@@ -1,14 +1,7 @@
 import type { Citizen } from '../types/citizen';
 import type { Appeal, AppealKind, AppealPriority, AppealStatus } from '../types/appeal';
 import { createSeededRandom } from '../utils/seededRandom';
-
-function dateString(date: Date): string {
-	const year = date.getFullYear();
-	const month = String(date.getMonth() + 1).padStart(2, '0');
-	const day = String(date.getDate()).padStart(2, '0');
-
-	return `${year}-${month}-${day}`;
-}
+import { toLocalDateString } from '../utils/citizen';
 
 function validateCount(count: number): void {
 	if (!Number.isInteger(count) || count < 0) {
@@ -76,7 +69,7 @@ export function generateAppeals(
 		dueDate.setDate(today.getDate() + dueOffset);
 		const created = new Date(today);
 		created.setDate(today.getDate() - (1 + Math.floor(random() * 20)));
-		const completedAt = status === 'Исполнено' ? dateString(today) : null;
+		const completedAt = status === 'Исполнено' ? toLocalDateString(today) : null;
 		const summaryOptions = summaries[kind];
 
 		return {
@@ -86,8 +79,8 @@ export function generateAppeals(
 			kind,
 			status,
 			priority,
-			dueDate: dateString(dueDate),
-			createdAt: dateString(created),
+			dueDate: toLocalDateString(dueDate),
+			createdAt: toLocalDateString(created),
 			completedAt,
 			registrar: 'Гаврилова Н.А.',
 			assignee: assignees[Math.floor(random() * assignees.length)]!,
@@ -98,13 +91,13 @@ export function generateAppeals(
 						id: `file-${recordIndex}-1`,
 						name: 'Заявление.pdf',
 						size: 240_000 + Math.floor(random() * 90_000),
-						uploadedAt: dateString(created),
+						uploadedAt: toLocalDateString(created),
 					}]
 				: [],
 			history: [
 				{
 					id: `history-${recordIndex}-1`,
-					date: dateString(created),
+					date: toLocalDateString(created),
 					actor: 'Гаврилова Н.А.',
 					action: 'Обращение зарегистрировано',
 					comment: 'Поступившие сведения приняты к рассмотрению.',

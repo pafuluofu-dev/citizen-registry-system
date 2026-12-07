@@ -57,7 +57,6 @@ export function readSettings(): GeneralSettings {
 			notifications: parsed.notifications ?? true,
 		};
 	} catch {
-
 		return { ...DEFAULT_GENERAL_SETTINGS };
 	}
 }

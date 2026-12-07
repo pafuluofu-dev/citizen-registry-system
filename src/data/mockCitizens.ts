@@ -6,6 +6,7 @@ import type {
 	FamilyMember,
 } from '../types/citizen';
 import { createSeededRandom } from '../utils/seededRandom';
+import { getLocalDateString, toLocalDateString } from '../utils/citizen';
 
 const firstNamesMale = [
 	'Александр',
@@ -238,10 +239,6 @@ const firstNamesMaleLatin = firstNamesMale.map(transliterate);
 const firstNamesFemaleLatin = firstNamesFemale.map(transliterate);
 const lastNamesLatin = lastNames.map(transliterate);
 
-function pad(value: number) {
-	return String(value).padStart(2, '0');
-}
-
 const twoDigitStrings = Array.from({ length: 100 }, (_, value) =>
 	value < 10 ? `0${value}` : String(value),
 );
@@ -257,10 +254,6 @@ const departmentCodes = Array.from(
 	{ length: 450 },
 	(_, index) => `${(index % 90) + 100}-${twoDigitStrings[index % 100]}`,
 );
-
-function dateToString(date: Date) {
-	return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
-}
 
 function validateCount(count: number) {
 	if (!Number.isInteger(count) || count < 0) {
@@ -286,7 +279,7 @@ export function generateCitizens(count = 48, offset = 0): Citizen[] {
 		const date = new Date(today);
 		date.setDate(today.getDate() - daysAgo);
 
-		return dateToString(date);
+		return toLocalDateString(date);
 	});
 	const citizens = new Array<Citizen>(count);
 
@@ -310,7 +303,7 @@ export function generateCitizens(count = 48, offset = 0): Citizen[] {
 			gender === 'Женский'
 				? pick(random, patronymicsFemale)
 				: pick(random, patronymics);
-		const birthYear = 1962 + Math.floor(random() * 44);
+		const birthYear = 1962 + Math.floor(random() * 37);
 		const birthMonth = 1 + Math.floor(random() * 12);
 		const birthDay = 1 + Math.floor(random() * 28);
 		const level = pick(random, educationLevels);
@@ -519,7 +512,7 @@ export function generateCitizens(count = 48, offset = 0): Citizen[] {
 			}] : [],
 			auditLog: [{
 				id: `audit-${recordIndex}-1`,
-				date: dateToString(new Date()),
+				date: getLocalDateString(),
 				actor: 'Система',
 				action: 'Запись создана',
 				comment: 'Данные подготовлены демонстрационным генератором',

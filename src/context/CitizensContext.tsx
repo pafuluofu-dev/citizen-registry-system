@@ -38,7 +38,6 @@ interface CitizensContextValue {
 
 function readInitialCitizens(): InitialCitizensState {
 	if (typeof window === 'undefined') {
-
 		return { citizens: generateCitizens(), storageError: null };
 	}
 

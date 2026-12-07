@@ -30,7 +30,9 @@ function readAppeals(citizens: Citizen[]): Appeal[] {
 				})) as Appeal[];
 			}
 		}
-	} catch {}
+	} catch (error) {
+		console.warn('Не удалось загрузить сохранённые обращения.', error);
+	}
 	return generateAppeals(citizens, 48);
 }
 
@@ -54,7 +56,9 @@ export function AppealsProvider({ children, citizens }: Props) {
 	useEffect(() => {
 		try {
 			window.localStorage.setItem(appealsStorageKey, JSON.stringify(appeals));
-		} catch {}
+		} catch (error) {
+			console.warn('Не удалось сохранить обращения в браузере.', error);
+		}
 	}, [appeals]);
 
 	const createAppeal = useCallback((input: Omit<Appeal, 'id' | 'number' | 'createdAt' | 'completedAt' | 'registrar' | 'assignee' | 'onControl' | 'files' | 'history'>) => {
