@@ -19,7 +19,7 @@ import { ChartCard } from '../features/dashboard/components/ChartCard';
 import { chartPalette } from '../features/dashboard/constants/chartPalette';
 import { useAppeals } from '../context/AppealsContext';
 import { Tabs } from '../components/ui/Tabs';
-import { getLocalDateString } from '../utils/citizen';
+import { getLocalDateString, toLocalDateString } from '../utils/citizen';
 import { getDisciplineRows } from '../utils/discipline';
 
 function getPeriodStartDate(period: string) {
@@ -48,7 +48,7 @@ export function Analytics() {
 		if (period === 'За всё время') return citizens;
 
 		const start = getPeriodStartDate(period);
-		const startDate = `${start.getFullYear()}-${String(start.getMonth() + 1).padStart(2, '0')}-${String(start.getDate()).padStart(2, '0')}`;
+		const startDate = toLocalDateString(start);
 
 		return citizens.filter((citizen) => citizen.registeredAt >= startDate);
 	}, [citizens, period]);

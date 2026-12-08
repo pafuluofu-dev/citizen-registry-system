@@ -13,6 +13,7 @@ import {
 	calculateAge,
 	getCitizenFullName,
 	getDaysUntilNextBirthday,
+	toLocalDateString,
 } from '../utils/citizen.ts';
 import { generateAppeals } from '../data/mockAppeals.ts';
 import { escapeCsvValue } from '../features/citizens/utils/exportCitizensCsv.ts';
@@ -215,7 +216,7 @@ test('citizen name and age helpers return formatted values', () => {
 		today.getMonth(),
 		today.getDate(),
 	);
-	const birthDate = `${birthday.getFullYear()}-${String(birthday.getMonth() + 1).padStart(2, '0')}-${String(birthday.getDate()).padStart(2, '0')}`;
+	const birthDate = toLocalDateString(birthday);
 	assert.equal(calculateAge(birthDate), 30);
 });
 
@@ -320,7 +321,7 @@ test('appeal generator uses existing citizens and includes deadline variants', (
 	);
 
 	const today = new Date();
-	const todayDate = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+	const todayDate = toLocalDateString(today);
 
 	assert.equal(
 		appeals.some((appeal) => appeal.dueDate === todayDate),
@@ -367,8 +368,7 @@ test('calculateAge handles birthday boundaries', () => {
 		today.getDate(),
 	);
 	dateAfterBirthday.setDate(dateAfterBirthday.getDate() + 1);
-	const format = (date: Date) =>
-		`${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+	const format = toLocalDateString;
 
 	assert.equal(calculateAge(format(dateBeforeBirthday)), 30);
 	assert.equal(calculateAge(format(dateAtBirthday)), 30);

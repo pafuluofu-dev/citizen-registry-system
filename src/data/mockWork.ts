@@ -1,10 +1,10 @@
 import type { WorkProject, WorkTask } from '../types/work';
-import { getLocalDateString } from '../utils/citizen';
+import { getLocalDateString, toLocalDateString } from '../utils/citizen';
 
 function dateOffset(days: number) {
 	const date = new Date(`${getLocalDateString()}T12:00:00`);
 	date.setDate(date.getDate() + days);
-	return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+	return toLocalDateString(date);
 }
 
 export const workProjects: WorkProject[] = [

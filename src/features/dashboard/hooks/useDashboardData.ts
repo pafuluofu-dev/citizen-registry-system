@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import type { Citizen } from '../../../types/citizen';
-import { calculateAge } from '../../../utils/citizen';
+import { calculateAge, toLocalDateString } from '../../../utils/citizen';
 import { chartPalette } from '../constants/chartPalette';
 
 function getLastSixCalendarMonths() {
@@ -8,7 +8,7 @@ function getLastSixCalendarMonths() {
 
 	return Array.from({ length: 6 }, (_, index) => {
 		const date = new Date(now.getFullYear(), now.getMonth() - 5 + index, 1);
-		const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+		const key = toLocalDateString(date).slice(0, 7);
 
 		return {
 			key,
@@ -128,5 +128,5 @@ export function useDashboardData(citizens: Citizen[]) {
 function getCurrentMonthKey() {
 	const now = new Date();
 
-	return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+	return toLocalDateString(now).slice(0, 7);
 }
