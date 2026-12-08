@@ -7,7 +7,10 @@ import {
 	type RecordCollectionName,
 } from '../../citizen-form/recordCollections';
 
-function collectionSummary(citizen: Citizen, collectionName: RecordCollectionName) {
+function collectionSummary(
+	citizen: Citizen,
+	collectionName: RecordCollectionName,
+) {
 	const collection = recordCollections.find(
 		({ name }) => name === collectionName,
 	);
@@ -16,7 +19,10 @@ function collectionSummary(citizen: Citizen, collectionName: RecordCollectionNam
 	return records
 		.map((record) =>
 			collection.fields
-				.map((field) => `${field.label}: ${String(getRecordFieldValue(record, field.name) ?? '')}`)
+				.map(
+					(field) =>
+						`${field.label}: ${String(getRecordFieldValue(record, field.name) ?? '')}`,
+				)
 				.filter((value) => !value.endsWith(': '))
 				.join(', '),
 		)

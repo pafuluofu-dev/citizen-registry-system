@@ -17,7 +17,9 @@ import { getLocalDateString } from '../utils/citizen';
 const appealsStorageKey = 'registry-appeals';
 
 function createRecordId(prefix: string) {
-	const suffix = globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+	const suffix =
+		globalThis.crypto?.randomUUID?.() ??
+		`${Date.now()}-${Math.random().toString(36).slice(2)}`;
 	return `${prefix}-${suffix}`;
 }
 
@@ -101,9 +103,14 @@ interface Props {
 	datasetRevision: number;
 }
 
-export function AppealsProvider({ children, citizens, datasetRevision }: Props) {
+export function AppealsProvider({
+	children,
+	citizens,
+	datasetRevision,
+}: Props) {
 	const [appeals, setAppeals] = useState<Appeal[]>(() => readAppeals(citizens));
-	const [syncedDatasetRevision, setSyncedDatasetRevision] = useState(datasetRevision);
+	const [syncedDatasetRevision, setSyncedDatasetRevision] =
+		useState(datasetRevision);
 	if (syncedDatasetRevision !== datasetRevision) {
 		setSyncedDatasetRevision(datasetRevision);
 		setAppeals(generateAppeals(citizens, 48));

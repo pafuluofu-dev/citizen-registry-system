@@ -50,7 +50,9 @@ export function CitizenExtendedRecordsSection({
 												<InfoField
 													key={`${String(record.id ?? index)}-${field.name}`}
 													label={field.label}
-									value={renderValue(getRecordFieldValue(record, field.name))}
+													value={renderValue(
+														getRecordFieldValue(record, field.name),
+													)}
 													numeric={'type' in field && field.type === 'number'}
 												/>
 											))}

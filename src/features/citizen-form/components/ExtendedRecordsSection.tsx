@@ -1,8 +1,4 @@
-import {
-	useFieldArray,
-	useFormContext,
-	type Path,
-} from 'react-hook-form';
+import { useFieldArray, useFormContext, type Path } from 'react-hook-form';
 import { Plus, Trash2 } from 'lucide-react';
 import { Button } from '../../../components/ui/Button';
 import { FormField } from '../../../components/ui/FormField';
@@ -31,10 +27,10 @@ function CollectionEditor({ collection }: { collection: Collection }) {
 						variant='outline'
 						size='sm'
 						onClick={() =>
-						append({
+							append({
 								id: `${collection.name}-${Date.now()}`,
 								...collection.empty,
-						})
+							})
 						}>
 						<Plus size={14} /> Добавить запись
 					</Button>

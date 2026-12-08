@@ -23,7 +23,9 @@ function PortalProviders({ children }: { children: ReactNode }) {
 	const { citizens, datasetRevision } = useCitizens();
 
 	return (
-		<AppealsProvider citizens={citizens} datasetRevision={datasetRevision}>
+		<AppealsProvider
+			citizens={citizens}
+			datasetRevision={datasetRevision}>
 			{children}
 		</AppealsProvider>
 	);

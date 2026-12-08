@@ -454,9 +454,9 @@ export function generateCitizens(count = 48, offset = 0): Citizen[] {
 							rank: 'Рядовой',
 							category: 'Годный',
 							validUntil: '2028-12-31',
-						branch: 'Сухопутные войска',
-						serviceStartDate: `${birthYear + 18}-06-01`,
-						serviceEndDate: `${birthYear + 19}-06-01`,
+							branch: 'Сухопутные войска',
+							serviceStartDate: `${birthYear + 18}-06-01`,
+							serviceEndDate: `${birthYear + 19}-06-01`,
 						},
 					]
 				:	[],
@@ -471,8 +471,8 @@ export function generateCitizens(count = 48, offset = 0): Citizen[] {
 							startDate: '2026-01-01',
 							endDate: '2026-12-31',
 							status: 'Назначена',
-						decisionNumber: `РЕШ-${recordIndex}-2026`,
-						paymentBasis: 'Заявление гражданина',
+							decisionNumber: `РЕШ-${recordIndex}-2026`,
+							paymentBasis: 'Заявление гражданина',
 						},
 					]
 				:	[],
