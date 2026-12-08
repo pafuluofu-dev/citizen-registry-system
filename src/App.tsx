@@ -20,9 +20,13 @@ import { useCitizens } from './context/CitizensContext';
 import { ProjectsTasks } from './pages/ProjectsTasks';
 
 function PortalProviders({ children }: { children: ReactNode }) {
-	const { citizens } = useCitizens();
+	const { citizens, datasetRevision } = useCitizens();
 
-	return <AppealsProvider citizens={citizens}>{children}</AppealsProvider>;
+	return (
+		<AppealsProvider citizens={citizens} datasetRevision={datasetRevision}>
+			{children}
+		</AppealsProvider>
+	);
 }
 
 function EditCitizenFormRoute() {

@@ -34,6 +34,7 @@ interface CitizensContextValue {
 	storageError: string | null;
 	generationDuration: number | null;
 	isGenerating: boolean;
+	datasetRevision: number;
 }
 
 function readInitialCitizens(): InitialCitizensState {
@@ -75,6 +76,7 @@ export function CitizensProvider({ children }: { children: ReactNode }) {
 		null,
 	);
 	const [isGenerating, setIsGenerating] = useState(false);
+	const [datasetRevision, setDatasetRevision] = useState(0);
 
 	useEffect(() => {
 		if (typeof window === 'undefined') return;
@@ -124,7 +126,7 @@ export function CitizensProvider({ children }: { children: ReactNode }) {
 	}, []);
 	const regenerateCitizens = useCallback((count: number) => {
 		setIsGenerating(true);
-		window.setTimeout(async () => {
+		const generate = async () => {
 			const startedAt = performance.now();
 
 			try {
@@ -132,6 +134,7 @@ export function CitizensProvider({ children }: { children: ReactNode }) {
 				setGenerationDuration(Math.round(performance.now() - startedAt));
 				startTransition(() => {
 					setCitizens(generated);
+					setDatasetRevision((revision) => revision + 1);
 					setStorageBlocked(false);
 					setStorageError(null);
 					setIsGenerating(false);
@@ -141,7 +144,9 @@ export function CitizensProvider({ children }: { children: ReactNode }) {
 				setStorageError(`Не удалось сформировать демо-набор: ${detail}`);
 				setIsGenerating(false);
 			}
-		}, 0);
+		};
+
+		void generate();
 	}, []);
 	const resetStorage = useCallback(() => {
 		try {
@@ -149,6 +154,7 @@ export function CitizensProvider({ children }: { children: ReactNode }) {
 			setStorageError(null);
 			setStorageBlocked(false);
 			setCitizens(generateCitizens());
+			setDatasetRevision((revision) => revision + 1);
 		} catch (error) {
 			const detail = getErrorMessage(error, 'Неизвестная ошибка сброса.');
 			setStorageError(`Не удалось сбросить локальные данные: ${detail}`);
@@ -166,6 +172,7 @@ export function CitizensProvider({ children }: { children: ReactNode }) {
 			storageError,
 			generationDuration,
 			isGenerating,
+			datasetRevision,
 		}),
 		[
 			citizens,
@@ -177,6 +184,7 @@ export function CitizensProvider({ children }: { children: ReactNode }) {
 			storageError,
 			generationDuration,
 			isGenerating,
+			datasetRevision,
 		],
 	);
 

@@ -15,6 +15,12 @@ import type { Citizen } from '../types/citizen';
 import { getLocalDateString } from '../utils/citizen';
 
 const appealsStorageKey = 'registry-appeals';
+
+function createRecordId(prefix: string) {
+	const suffix = globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+	return `${prefix}-${suffix}`;
+}
+
 const appealSchema = z.object({
 	id: z.string(),
 	number: z.string(),
@@ -92,18 +98,28 @@ const AppealsContext = createContext<AppealsContextValue | null>(null);
 interface Props {
 	children: ReactNode;
 	citizens: Citizen[];
+	datasetRevision: number;
 }
 
-export function AppealsProvider({ children, citizens }: Props) {
+export function AppealsProvider({ children, citizens, datasetRevision }: Props) {
 	const [appeals, setAppeals] = useState<Appeal[]>(() => readAppeals(citizens));
+	const [syncedDatasetRevision, setSyncedDatasetRevision] = useState(datasetRevision);
+	if (syncedDatasetRevision !== datasetRevision) {
+		setSyncedDatasetRevision(datasetRevision);
+		setAppeals(generateAppeals(citizens, 48));
+	}
 
 	useEffect(() => {
 		try {
-			window.localStorage.setItem(appealsStorageKey, JSON.stringify(appeals));
+			if (citizens.length > 500) {
+				window.localStorage.removeItem(appealsStorageKey);
+			} else {
+				window.localStorage.setItem(appealsStorageKey, JSON.stringify(appeals));
+			}
 		} catch (error) {
 			console.warn('Не удалось сохранить обращения в браузере.', error);
 		}
-	}, [appeals]);
+	}, [appeals, citizens.length]);
 
 	const createAppeal = useCallback(
 		(
@@ -120,11 +136,14 @@ export function AppealsProvider({ children, citizens }: Props) {
 				| 'history'
 			>,
 		) => {
+			const createdAt = getLocalDateString();
+			const appealId = createRecordId('appeal-new');
+			const historyId = createRecordId('history-new');
+
 			setAppeals((current) => {
-				const createdAt = getLocalDateString();
 				const appeal: Appeal = {
 					...input,
-					id: `appeal-new-${Date.now()}`,
+					id: appealId,
 					number: getNextAppealNumber(current, createdAt),
 					createdAt,
 					completedAt: null,
@@ -134,7 +153,7 @@ export function AppealsProvider({ children, citizens }: Props) {
 					files: [],
 					history: [
 						{
-							id: `history-new-${Date.now()}`,
+							id: historyId,
 							date: createdAt,
 							actor: 'Гаврилова Н.А.',
 							action: 'Обращение зарегистрировано',
@@ -149,15 +168,19 @@ export function AppealsProvider({ children, citizens }: Props) {
 	);
 
 	const addHistory = useCallback(
-		(appeal: Appeal, action: string, comment: string): Appeal => {
-			const date = getLocalDateString();
-
+		(
+			appeal: Appeal,
+			action: string,
+			comment: string,
+			id: string,
+			date: string,
+		): Appeal => {
 			return {
 				...appeal,
 				history: [
 					...appeal.history,
 					{
-						id: `history-${Date.now()}-${appeal.history.length}`,
+						id,
 						date,
 						actor:
 							appeal.assignee === 'Не назначен' ?
@@ -174,6 +197,9 @@ export function AppealsProvider({ children, citizens }: Props) {
 
 	const updateStatus = useCallback(
 		(id: string, status: Appeal['status']) => {
+			const historyId = createRecordId('history');
+			const date = getLocalDateString();
+
 			setAppeals((current) =>
 				current.map((appeal) => {
 					if (appeal.id !== id) return appeal;
@@ -187,7 +213,7 @@ export function AppealsProvider({ children, citizens }: Props) {
 						{
 							...appeal,
 							status,
-							completedAt: status === 'Исполнено' ? getLocalDateString() : null,
+							completedAt: status === 'Исполнено' ? date : null,
 							assignee:
 								appeal.assignee === 'Не назначен' ?
 									'Гаврилова Н.А.'
@@ -195,6 +221,8 @@ export function AppealsProvider({ children, citizens }: Props) {
 						},
 						action,
 						`Статус обращения изменён на «${status}».`,
+						historyId,
+						date,
 					);
 				}),
 			);
@@ -204,6 +232,9 @@ export function AppealsProvider({ children, citizens }: Props) {
 
 	const toggleControl = useCallback(
 		(id: string) => {
+			const historyId = createRecordId('history');
+			const date = getLocalDateString();
+
 			setAppeals((current) =>
 				current.map((appeal) =>
 					appeal.id === id ?
@@ -213,6 +244,8 @@ export function AppealsProvider({ children, citizens }: Props) {
 							appeal.onControl ? 'Контроль снят.' : (
 								'Обращение поставлено на контроль.'
 							),
+							historyId,
+							date,
 						)
 					:	appeal,
 				),
