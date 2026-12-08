@@ -1,6 +1,10 @@
 import type { Citizen } from '../../../../types/citizen';
 import { InfoField } from './InfoField';
-import { recordCollections } from '../../../citizen-form/recordCollections';
+import {
+	getCitizenRecords,
+	getRecordFieldValue,
+	recordCollections,
+} from '../../../citizen-form/recordCollections';
 
 const auditFields = [
 	{ name: 'date', label: 'Дата' },
@@ -23,9 +27,7 @@ export function CitizenExtendedRecordsSection({
 	return (
 		<div className='space-y-7'>
 			{recordCollections.map((collection) => {
-				const records = citizen[collection.name] as unknown as Array<
-					Record<string, unknown>
-				>;
+				const records = getCitizenRecords(citizen, collection.name);
 				return (
 					<section key={collection.name}>
 						<h3 className='mb-2 font-semibold text-slate-800'>
@@ -48,7 +50,7 @@ export function CitizenExtendedRecordsSection({
 												<InfoField
 													key={`${String(record.id ?? index)}-${field.name}`}
 													label={field.label}
-													value={renderValue(record[field.name])}
+									value={renderValue(getRecordFieldValue(record, field.name))}
 													numeric={'type' in field && field.type === 'number'}
 												/>
 											))}

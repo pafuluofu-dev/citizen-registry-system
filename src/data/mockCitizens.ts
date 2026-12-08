@@ -437,6 +437,10 @@ export function generateCitizens(count = 48, offset = 0): Citizen[] {
 							issueDate: `${2022 + Math.floor(random() * 3)}-05-20`,
 							expiryDate: `${2027 + Math.floor(random() * 3)}-05-20`,
 							number: `ПК-${recordIndex}-2026`,
+							program: 'Управление государственными проектами',
+							specialty: 'Проектное управление',
+							hours: 72,
+							deliveryMode: 'Очная',
 						},
 					]
 				:	[],
@@ -450,6 +454,9 @@ export function generateCitizens(count = 48, offset = 0): Citizen[] {
 							rank: 'Рядовой',
 							category: 'Годный',
 							validUntil: '2028-12-31',
+						branch: 'Сухопутные войска',
+						serviceStartDate: `${birthYear + 18}-06-01`,
+						serviceEndDate: `${birthYear + 19}-06-01`,
 						},
 					]
 				:	[],
@@ -464,6 +471,8 @@ export function generateCitizens(count = 48, offset = 0): Citizen[] {
 							startDate: '2026-01-01',
 							endDate: '2026-12-31',
 							status: 'Назначена',
+						decisionNumber: `РЕШ-${recordIndex}-2026`,
+						paymentBasis: 'Заявление гражданина',
 						},
 					]
 				:	[],
@@ -475,6 +484,8 @@ export function generateCitizens(count = 48, offset = 0): Citizen[] {
 					amount: 12_000 + Math.floor(random() * 20) * 500,
 					status: 'Принята',
 					authority: 'ФНС России',
+					taxPeriod: '2025 год',
+					documentNumber: `НД-${recordIndex}-2025`,
 				},
 			],
 			vehicles:
@@ -487,6 +498,8 @@ export function generateCitizens(count = 48, offset = 0): Citizen[] {
 							model: 'Vesta',
 							registrationNumber: `А${100 + Math.floor(random() * 900)}АА77`,
 							vin: `XTA210001${String(recordIndex).padStart(7, '0')}`,
+							productionYear: 2018 + Math.floor(random() * 8),
+							ownershipType: 'Собственность',
 						},
 					]
 				:	[],
@@ -500,6 +513,9 @@ export function generateCitizens(count = 48, offset = 0): Citizen[] {
 							cadastralNumber: `77:${recordIndex}:100`,
 							area: 45 + Math.floor(random() * 50),
 							ownershipShare: pick(random, [0.25, 0.5, 1]),
+							ownershipType: 'Собственность',
+							acquisitionDate: `${2015 + Math.floor(random() * 10)}-09-01`,
+							usePurpose: 'Для проживания',
 						},
 					]
 				:	[],
@@ -512,6 +528,8 @@ export function generateCitizens(count = 48, offset = 0): Citizen[] {
 							accountNumber: `408178100999100${String(recordIndex).padStart(7, '0')}`,
 							bik: '044525999',
 							currency: 'RUB',
+							accountType: 'Текущий',
+							openedAt: `${2018 + Math.floor(random() * 8)}-02-15`,
 						},
 					]
 				:	[],
@@ -523,6 +541,8 @@ export function generateCitizens(count = 48, offset = 0): Citizen[] {
 					date: '2026-03-15',
 					result: 'Признаки патологии не выявлены',
 					nextDate: '2027-03-15',
+					doctor: 'Терапевт',
+					organizationPhone: '+7 495 000-00-00',
 				},
 			],
 			vaccinations: [
@@ -532,6 +552,8 @@ export function generateCitizens(count = 48, offset = 0): Citizen[] {
 					date: '2025-10-10',
 					dose: 'Первая доза',
 					clinic: 'Городская поликлиника',
+					series: `ВАК-${recordIndex}-25`,
+					manufacturer: 'НПО «Микроген»',
 				},
 			],
 			awards:
@@ -543,6 +565,8 @@ export function generateCitizens(count = 48, offset = 0): Citizen[] {
 							issuer: 'Администрация региона',
 							date: '2025-06-12',
 							number: `Б-${recordIndex}`,
+							description: 'За добросовестный труд',
+							documentNumber: `ПР-${recordIndex}-25`,
 						},
 					]
 				:	[],
@@ -556,6 +580,8 @@ export function generateCitizens(count = 48, offset = 0): Citizen[] {
 							authority: 'Государственная административная комиссия',
 							status: 'Исполнено',
 							amount: 1500,
+							caseNumber: `ДЕЛО-${recordIndex}-25`,
+							appealDate: '2025-09-10',
 						},
 					]
 				:	[],

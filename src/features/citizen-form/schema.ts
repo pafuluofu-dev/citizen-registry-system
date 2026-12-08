@@ -144,6 +144,10 @@ export const citizenFormSchema = z.object({
 			issueDate: z.string(),
 			expiryDate: z.string(),
 			number: z.string(),
+			program: z.string().optional(),
+			specialty: z.string().optional(),
+			hours: z.number().optional(),
+			deliveryMode: z.string().optional(),
 		}),
 	),
 	militaryRecords: z.array(
@@ -154,6 +158,9 @@ export const citizenFormSchema = z.object({
 			rank: z.string(),
 			category: z.string(),
 			validUntil: z.string(),
+			branch: z.string().optional(),
+			serviceStartDate: z.string().optional(),
+			serviceEndDate: z.string().optional(),
 		}),
 	),
 	benefitPayments: z.array(
@@ -165,6 +172,8 @@ export const citizenFormSchema = z.object({
 			startDate: z.string(),
 			endDate: z.string(),
 			status: z.string(),
+			decisionNumber: z.string().optional(),
+			paymentBasis: z.string().optional(),
 		}),
 	),
 	taxRecords: z.array(
@@ -175,6 +184,8 @@ export const citizenFormSchema = z.object({
 			amount: z.number(),
 			status: z.string(),
 			authority: z.string(),
+			taxPeriod: z.string().optional(),
+			documentNumber: z.string().optional(),
 		}),
 	),
 	vehicles: z.array(
@@ -185,6 +196,8 @@ export const citizenFormSchema = z.object({
 			model: z.string(),
 			registrationNumber: z.string(),
 			vin: z.string(),
+			productionYear: z.number().optional(),
+			ownershipType: z.string().optional(),
 		}),
 	),
 	properties: z.array(
@@ -195,6 +208,9 @@ export const citizenFormSchema = z.object({
 			cadastralNumber: z.string(),
 			area: z.number(),
 			ownershipShare: z.number(),
+			ownershipType: z.string().optional(),
+			acquisitionDate: z.string().optional(),
+			usePurpose: z.string().optional(),
 		}),
 	),
 	bankAccounts: z.array(
@@ -204,6 +220,8 @@ export const citizenFormSchema = z.object({
 			accountNumber: z.string(),
 			bik: z.string(),
 			currency: z.string(),
+			accountType: z.string().optional(),
+			openedAt: z.string().optional(),
 		}),
 	),
 	medicalRecords: z.array(
@@ -214,6 +232,8 @@ export const citizenFormSchema = z.object({
 			date: z.string(),
 			result: z.string(),
 			nextDate: z.string(),
+			doctor: z.string().optional(),
+			organizationPhone: z.string().optional(),
 		}),
 	),
 	vaccinations: z.array(
@@ -223,6 +243,8 @@ export const citizenFormSchema = z.object({
 			date: z.string(),
 			dose: z.string(),
 			clinic: z.string(),
+			series: z.string().optional(),
+			manufacturer: z.string().optional(),
 		}),
 	),
 	awards: z.array(
@@ -232,6 +254,8 @@ export const citizenFormSchema = z.object({
 			issuer: z.string(),
 			date: z.string(),
 			number: z.string(),
+			description: z.string().optional(),
+			documentNumber: z.string().optional(),
 		}),
 	),
 	penalties: z.array(
@@ -242,6 +266,8 @@ export const citizenFormSchema = z.object({
 			authority: z.string(),
 			status: z.string(),
 			amount: z.number(),
+			caseNumber: z.string().optional(),
+			appealDate: z.string().optional(),
 		}),
 	),
 	auditLog: z.array(

@@ -1,7 +1,6 @@
 import {
 	useFieldArray,
 	useFormContext,
-	type FieldArrayPath,
 	type Path,
 } from 'react-hook-form';
 import { Plus, Trash2 } from 'lucide-react';
@@ -17,8 +16,10 @@ type Collection = (typeof recordCollections)[number];
 function CollectionEditor({ collection }: { collection: Collection }) {
 	const { control, register, getFieldState, formState } =
 		useFormContext<CitizenFormData>();
-	const name = collection.name as FieldArrayPath<CitizenFormData>;
-	const { fields, append, remove } = useFieldArray({ control, name });
+	const { fields, append, remove } = useFieldArray({
+		control,
+		name: collection.name,
+	});
 
 	return (
 		<section className='mt-5'>
@@ -30,10 +31,10 @@ function CollectionEditor({ collection }: { collection: Collection }) {
 						variant='outline'
 						size='sm'
 						onClick={() =>
-							append({
+						append({
 								id: `${collection.name}-${Date.now()}`,
 								...collection.empty,
-							} as never)
+						})
 						}>
 						<Plus size={14} /> Добавить запись
 					</Button>

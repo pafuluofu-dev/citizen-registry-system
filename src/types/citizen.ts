@@ -107,6 +107,10 @@ export interface Certification {
 	issueDate: string;
 	expiryDate: string;
 	number: string;
+	program?: string;
+	specialty?: string;
+	hours?: number;
+	deliveryMode?: string;
 }
 
 export interface MilitaryRecord {
@@ -116,6 +120,9 @@ export interface MilitaryRecord {
 	rank: string;
 	category: string;
 	validUntil: string;
+	branch?: string;
+	serviceStartDate?: string;
+	serviceEndDate?: string;
 }
 
 export interface BenefitPayment {
@@ -126,6 +133,8 @@ export interface BenefitPayment {
 	startDate: string;
 	endDate: string;
 	status: string;
+	decisionNumber?: string;
+	paymentBasis?: string;
 }
 
 export interface TaxRecord {
@@ -135,6 +144,8 @@ export interface TaxRecord {
 	amount: number;
 	status: string;
 	authority: string;
+	taxPeriod?: string;
+	documentNumber?: string;
 }
 
 export interface Vehicle {
@@ -144,6 +155,8 @@ export interface Vehicle {
 	model: string;
 	registrationNumber: string;
 	vin: string;
+	productionYear?: number;
+	ownershipType?: string;
 }
 
 export interface Property {
@@ -153,6 +166,9 @@ export interface Property {
 	cadastralNumber: string;
 	area: number;
 	ownershipShare: number;
+	ownershipType?: string;
+	acquisitionDate?: string;
+	usePurpose?: string;
 }
 
 export interface BankAccount {
@@ -161,6 +177,8 @@ export interface BankAccount {
 	accountNumber: string;
 	bik: string;
 	currency: string;
+	accountType?: string;
+	openedAt?: string;
 }
 
 export interface MedicalRecord {
@@ -170,6 +188,8 @@ export interface MedicalRecord {
 	date: string;
 	result: string;
 	nextDate: string;
+	doctor?: string;
+	organizationPhone?: string;
 }
 
 export interface Vaccination {
@@ -178,6 +198,8 @@ export interface Vaccination {
 	date: string;
 	dose: string;
 	clinic: string;
+	series?: string;
+	manufacturer?: string;
 }
 
 export interface Award {
@@ -186,6 +208,8 @@ export interface Award {
 	issuer: string;
 	date: string;
 	number: string;
+	description?: string;
+	documentNumber?: string;
 }
 
 export interface Penalty {
@@ -195,6 +219,8 @@ export interface Penalty {
 	authority: string;
 	status: string;
 	amount: number;
+	caseNumber?: string;
+	appealDate?: string;
 }
 
 export interface AuditLogEntry {

@@ -1,19 +1,22 @@
 import type { Citizen } from '../../../types/citizen';
 import { getCitizenFullName, getLocalDateString } from '../../../utils/citizen';
-import { recordCollections } from '../../citizen-form/recordCollections';
+import {
+	getCitizenRecords,
+	getRecordFieldValue,
+	recordCollections,
+	type RecordCollectionName,
+} from '../../citizen-form/recordCollections';
 
-function collectionSummary(citizen: Citizen, collectionName: string) {
+function collectionSummary(citizen: Citizen, collectionName: RecordCollectionName) {
 	const collection = recordCollections.find(
 		({ name }) => name === collectionName,
 	);
 	if (!collection) return '';
-	const records = citizen[collection.name] as unknown as Array<
-		Record<string, unknown>
-	>;
+	const records = getCitizenRecords(citizen, collection.name);
 	return records
 		.map((record) =>
 			collection.fields
-				.map((field) => `${field.label}: ${String(record[field.name] ?? '')}`)
+				.map((field) => `${field.label}: ${String(getRecordFieldValue(record, field.name) ?? '')}`)
 				.filter((value) => !value.endsWith(': '))
 				.join(', '),
 		)

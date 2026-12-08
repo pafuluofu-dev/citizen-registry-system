@@ -1,3 +1,5 @@
+import type { Citizen } from '../../types/citizen';
+
 export const recordCollections = [
 	{
 		name: 'certifications',
@@ -8,8 +10,12 @@ export const recordCollections = [
 			{ name: 'issueDate', label: 'Дата выдачи', type: 'date' },
 			{ name: 'expiryDate', label: 'Действует до', type: 'date' },
 			{ name: 'number', label: 'Номер' },
+			{ name: 'program', label: 'Программа обучения' },
+			{ name: 'specialty', label: 'Специальность' },
+			{ name: 'hours', label: 'Часы обучения', type: 'number' },
+			{ name: 'deliveryMode', label: 'Формат обучения' },
 		],
-		empty: { name: '', issuer: '', issueDate: '', expiryDate: '', number: '' },
+		empty: { name: '', issuer: '', issueDate: '', expiryDate: '', number: '', program: '', specialty: '', hours: 0, deliveryMode: '' },
 	},
 	{
 		name: 'militaryRecords',
@@ -20,6 +26,9 @@ export const recordCollections = [
 			{ name: 'rank', label: 'Звание' },
 			{ name: 'category', label: 'Категория' },
 			{ name: 'validUntil', label: 'Действует до', type: 'date' },
+			{ name: 'branch', label: 'Род войск' },
+			{ name: 'serviceStartDate', label: 'Начало службы', type: 'date' },
+			{ name: 'serviceEndDate', label: 'Окончание службы', type: 'date' },
 		],
 		empty: {
 			registrationNumber: '',
@@ -27,6 +36,9 @@ export const recordCollections = [
 			rank: '',
 			category: '',
 			validUntil: '',
+			branch: '',
+			serviceStartDate: '',
+			serviceEndDate: '',
 		},
 	},
 	{
@@ -39,6 +51,8 @@ export const recordCollections = [
 			{ name: 'startDate', label: 'Начало', type: 'date' },
 			{ name: 'endDate', label: 'Окончание', type: 'date' },
 			{ name: 'status', label: 'Статус' },
+			{ name: 'decisionNumber', label: 'Номер решения' },
+			{ name: 'paymentBasis', label: 'Основание выплаты' },
 		],
 		empty: {
 			category: '',
@@ -47,6 +61,8 @@ export const recordCollections = [
 			startDate: '',
 			endDate: '',
 			status: '',
+			decisionNumber: '',
+			paymentBasis: '',
 		},
 	},
 	{
@@ -58,6 +74,8 @@ export const recordCollections = [
 			{ name: 'amount', label: 'Сумма', type: 'number' },
 			{ name: 'status', label: 'Статус' },
 			{ name: 'authority', label: 'Орган' },
+			{ name: 'taxPeriod', label: 'Налоговый период' },
+			{ name: 'documentNumber', label: 'Номер документа' },
 		],
 		empty: {
 			year: new Date().getFullYear(),
@@ -65,6 +83,8 @@ export const recordCollections = [
 			amount: 0,
 			status: '',
 			authority: '',
+			taxPeriod: '',
+			documentNumber: '',
 		},
 	},
 	{
@@ -76,8 +96,10 @@ export const recordCollections = [
 			{ name: 'model', label: 'Модель' },
 			{ name: 'registrationNumber', label: 'Госномер' },
 			{ name: 'vin', label: 'VIN' },
+			{ name: 'productionYear', label: 'Год выпуска', type: 'number' },
+			{ name: 'ownershipType', label: 'Право владения' },
 		],
-		empty: { type: '', brand: '', model: '', registrationNumber: '', vin: '' },
+		empty: { type: '', brand: '', model: '', registrationNumber: '', vin: '', productionYear: 0, ownershipType: '' },
 	},
 	{
 		name: 'properties',
@@ -88,6 +110,9 @@ export const recordCollections = [
 			{ name: 'cadastralNumber', label: 'Кадастровый номер' },
 			{ name: 'area', label: 'Площадь, м²', type: 'number' },
 			{ name: 'ownershipShare', label: 'Доля владения', type: 'number' },
+			{ name: 'ownershipType', label: 'Право владения' },
+			{ name: 'acquisitionDate', label: 'Дата приобретения', type: 'date' },
+			{ name: 'usePurpose', label: 'Назначение объекта' },
 		],
 		empty: {
 			type: '',
@@ -95,6 +120,9 @@ export const recordCollections = [
 			cadastralNumber: '',
 			area: 0,
 			ownershipShare: 1,
+			ownershipType: '',
+			acquisitionDate: '',
+			usePurpose: '',
 		},
 	},
 	{
@@ -105,8 +133,10 @@ export const recordCollections = [
 			{ name: 'accountNumber', label: 'Счёт' },
 			{ name: 'bik', label: 'БИК' },
 			{ name: 'currency', label: 'Валюта' },
+			{ name: 'accountType', label: 'Тип счёта' },
+			{ name: 'openedAt', label: 'Дата открытия', type: 'date' },
 		],
-		empty: { bankName: '', accountNumber: '', bik: '', currency: 'RUB' },
+		empty: { bankName: '', accountNumber: '', bik: '', currency: 'RUB', accountType: '', openedAt: '' },
 	},
 	{
 		name: 'medicalRecords',
@@ -117,6 +147,8 @@ export const recordCollections = [
 			{ name: 'date', label: 'Дата', type: 'date' },
 			{ name: 'result', label: 'Результат' },
 			{ name: 'nextDate', label: 'Следующий осмотр', type: 'date' },
+			{ name: 'doctor', label: 'Лечащий специалист' },
+			{ name: 'organizationPhone', label: 'Телефон организации' },
 		],
 		empty: {
 			type: '',
@@ -124,6 +156,8 @@ export const recordCollections = [
 			date: '',
 			result: '',
 			nextDate: '',
+			doctor: '',
+			organizationPhone: '',
 		},
 	},
 	{
@@ -134,8 +168,10 @@ export const recordCollections = [
 			{ name: 'date', label: 'Дата', type: 'date' },
 			{ name: 'dose', label: 'Доза' },
 			{ name: 'clinic', label: 'Место проведения' },
+			{ name: 'series', label: 'Серия препарата' },
+			{ name: 'manufacturer', label: 'Производитель' },
 		],
-		empty: { name: '', date: '', dose: '', clinic: '' },
+		empty: { name: '', date: '', dose: '', clinic: '', series: '', manufacturer: '' },
 	},
 	{
 		name: 'awards',
@@ -145,8 +181,10 @@ export const recordCollections = [
 			{ name: 'issuer', label: 'Кем выдана' },
 			{ name: 'date', label: 'Дата', type: 'date' },
 			{ name: 'number', label: 'Номер' },
+			{ name: 'description', label: 'Основание награждения' },
+			{ name: 'documentNumber', label: 'Номер документа' },
 		],
-		empty: { name: '', issuer: '', date: '', number: '' },
+		empty: { name: '', issuer: '', date: '', number: '', description: '', documentNumber: '' },
 	},
 	{
 		name: 'penalties',
@@ -157,7 +195,22 @@ export const recordCollections = [
 			{ name: 'authority', label: 'Орган' },
 			{ name: 'status', label: 'Статус' },
 			{ name: 'amount', label: 'Сумма', type: 'number' },
+			{ name: 'caseNumber', label: 'Номер дела' },
+			{ name: 'appealDate', label: 'Дата обжалования', type: 'date' },
 		],
-		empty: { type: '', date: '', authority: '', status: '', amount: 0 },
+		empty: { type: '', date: '', authority: '', status: '', amount: 0, caseNumber: '', appealDate: '' },
 	},
 ] as const;
+
+export type RecordCollectionName = (typeof recordCollections)[number]['name'];
+
+export function getCitizenRecords<K extends RecordCollectionName>(
+	citizen: Citizen,
+	collectionName: K,
+) {
+	return citizen[collectionName];
+}
+
+export function getRecordFieldValue(record: object, fieldName: string) {
+	return Reflect.get(record, fieldName);
+}
