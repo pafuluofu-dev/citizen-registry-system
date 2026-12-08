@@ -1,4 +1,4 @@
-import { useDeferredValue, useEffect, useMemo, useState } from 'react';
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import type { Citizen } from '../../../types/citizen';
 import { calculateAge, getCitizenFullName } from '../../../utils/citizen';
@@ -25,19 +25,30 @@ export function useCitizenFilters(citizens: Citizen[]) {
 	const [searchParams, setSearchParams] = useSearchParams();
 	const queryFromUrl = searchParams.get('q') ?? '';
 	const [queryInput, setQueryInput] = useState(queryFromUrl);
-	const [syncedQuery, setSyncedQuery] = useState(queryFromUrl);
-	if (syncedQuery !== queryFromUrl) {
-		setSyncedQuery(queryFromUrl);
-		setQueryInput(queryFromUrl);
-	}
+	const syncedQuery = useRef(queryFromUrl);
+	const lastWrittenQuery = useRef<string | null>(null);
 	const [filters, setFilters] = useState(initialFilters);
 	const currentFilters = { ...filters, query: queryInput };
 	const deferredQuery = useDeferredValue(currentFilters.query);
 
 	useEffect(() => {
+		if (syncedQuery.current === queryFromUrl) return;
+
+		syncedQuery.current = queryFromUrl;
+		if (lastWrittenQuery.current === queryFromUrl) {
+			lastWrittenQuery.current = null;
+			return;
+		}
+
+		lastWrittenQuery.current = null;
+		setQueryInput(queryFromUrl);
+	}, [queryFromUrl]);
+
+	useEffect(() => {
 		if (queryInput === queryFromUrl) return;
 
 		const timeoutId = window.setTimeout(() => {
+			lastWrittenQuery.current = queryInput;
 			setSearchParams(
 				(current) => {
 					const next = new URLSearchParams(current);
